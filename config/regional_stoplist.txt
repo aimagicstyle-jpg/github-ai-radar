@@ -1,0 +1,87 @@
+# Региональный стоп-лист (проверяется ТОЛЬКО в name, description и topics,
+# а НЕ внутри большого README — чтобы не вырезать универсальные платформы вроде n8n).
+# Намеренно исключены короткие двусмысленные слова: line, pix, lark, grab, us, cn, jp, in.
+
+# Китай / Тайвань / Гонконг
+wechat
+wxwork
+wecom
+feishu
+larksuite
+dingtalk
+qqbot
+qq-bot
+bilibili
+xiaohongshu
+douyin
+zhihu
+weibo
+taobao
+alipay
+fapiao
+12306
+gov.cn
+jd-com
+meituan
+yuque
+weread
+
+# Япония / Корея
+line-bot
+linebot
+rakuten
+mercari
+yahoo-japan
+paypay
+kakaotalk
+naver
+coupang
+qiita
+zenn
+mynumber
+etax
+
+# Индия / ЮВА / Ближний Восток
+upi-payment
+razorpay
+paytm
+aadhaar
+irctc
+swiggy
+zomato
+flipkart
+tokopedia
+shopee
+gojek
+zatca
+gst-india
+
+# Африка / Латинская Америка
+mpesa
+m-pesa
+paystack
+flutterwave
+boleto
+nf-e
+mercadolibre
+mercadopago
+afip
+dian
+pix-payment
+
+# Узко-западные локальные налоги, банки и госуслуги
+irs-tax
+401k
+turbotax
+quickbooks-us
+plaid-api
+zelle
+venmo
+gov.uk
+hmrc
+nhs
+elster
+datev
+ksef
+medicaid
+medicare

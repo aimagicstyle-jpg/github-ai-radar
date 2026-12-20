@@ -1,0 +1,48 @@
+{
+  "version": "3.2",
+  "bonus_policy": {
+    "mode": "on_top",
+    "max_bonus_total": 5,
+    "bonus_min_score": 7,
+    "priority_order": [
+      "polygraphy",
+      "1c",
+      "ru"
+    ],
+    "hide_section_if_empty": true,
+    "add_beacons_to_30s_summary": true,
+    "fallback_to_compact_card_on_llm_limit": true
+  },
+  "topic_rotation": {
+    "use_weekly_rotation": false,
+    "note": "Сейчас активен ваш текущий config/topics.txt. Ротацию topics_weekly_rotation.json оставляем выключенной до проверки удобства."
+  },
+  "lanes": {
+    "ru": {
+      "enabled": true,
+      "min_stars": 12,
+      "lookback_days": 21,
+      "per_page": 10
+    },
+    "1c": {
+      "enabled": true,
+      "min_stars": 5,
+      "lookback_days": 30,
+      "per_page": 10,
+      "allowed_configs": [
+        "ERP",
+        "KA",
+        "UNF",
+        "Polygraphy"
+      ],
+      "exclude_other_configs": true
+    },
+    "polygraphy": {
+      "enabled": true,
+      "min_stars": 3,
+      "lookback_days": 30,
+      "per_page": 10
+    },
+    "search_pacing_seconds": 2.6
+  }
+}

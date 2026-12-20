@@ -1,0 +1,9 @@
+# Запросы для бонусной полосы «Россия» (track="ru").
+# Строго <= 4 операторов OR в строке (ограничение GitHub REST Search API — не более 5).
+# Коллектор добавит: stars:>=12 pushed:>=YYYY-MM-DD archived:false fork:false
+
+topic:russia
+topic:russian
+gosuslugi OR fns OR egrul OR ofd OR diadoc
+sbp OR yookassa OR wildberries OR ozon OR yandex-market
+gigachat OR yandexgpt OR vk-bot OR ru-nlp

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "version": "3.2",
+    "note": "ВЫКЛЮЧЕНО ПО УМОЛЧАНИЮ (enabled: false). Сейчас используется ваш текущий config/topics.txt. Подключите позже, когда оцените удобство текущих выпусков.",
+    "fallback_to_global_if_empty": true,
+    "daily_total_dossier_cap": 14,
+    "enabled": false,
+    "max_bonus_on_top": 5
+  },
+  "days": {
+    "0": {
+      "label": "Понедельник — ИИ-агенты, навыки и MCP",
+      "topics": [
+        "agent-skills claude-skills skill-md",
+        "mcp mcp-server model-context-protocol",
+        "multi-agent agent-orchestration langgraph",
+        "agent-harness ai-agent-runtime",
+        "token-optimization context-engineering",
+        "llm-gateway model-routing ai-proxy",
+        "agent-memory local-memory knowledge-graph",
+        "prompts prompt-engineering system-prompts"
+      ]
+    },
+    "1": {
+      "label": "Вторник — Локальный ИИ, голос, видео и графика",
+      "topics": [
+        "local-llm ollama inference-engine",
+        "speech-to-text whisper meeting-notes transcription",
+        "text-to-speech voice-cloning video-dubbing",
+        "video-generation ai-video remotion ffmpeg",
+        "image-generation comfyui image-editing upscaling"
+      ]
+    },
+    "2": {
+      "label": "Среда — Документы, RAG, базы знаний и аналитика",
+      "topics": [
+        "ocr pdf-parser document-parsing docling",
+        "rag semantic-search document-qa",
+        "web-scraping web-crawler crawl4ai data-extraction",
+        "note-taking knowledge-base local-first second-brain",
+        "business-intelligence data-visualization spreadsheet dashboard",
+        "diagrams mermaid diagram-as-code presentations"
+      ]
+    },
+    "3": {
+      "label": "Четверг — Автоматизация рутины, боты и бизнес-процессы",
+      "topics": [
+        "workflow-automation n8n dify no-code",
+        "browser-automation playwright computer-use",
+        "telegram-bot chatbot notification-system",
+        "email-automation scheduling calendar",
+        "crm project-management erp open-source-business"
+      ]
+    },
+    "4": {
+      "label": "Пятница — Разработка, CLI, безопасность и Self-Hosted",
+      "topics": [
+        "ai-coding coding-agent claude-code cursor",
+        "code-search codebase-indexing ast",
+        "cli terminal developer-tools productivity",
+        "testing code-review qa-automation",
+        "security privacy pentest secrets-scanner",
+        "self-hosted homelab immich media-server",
+        "vpn wireguard networking adblock",
+        "home-assistant smart-home iot desktop-app windows-tools tauri"
+      ]
+    },
+    "5": {
+      "label": "Суббота — Здоровье, спорт, личный бюджет и обучение",
+      "topics": [
+        "wearables health-tracking sleep-tracking fitness",
+        "quantified-self habit-tracker nutrition workout-tracker",
+        "personal-finance budgeting expense-tracker",
+        "resume job-search career-ops interview-preparation",
+        "spaced-repetition language-learning learning-resources"
+      ]
+    }
+  }
+}

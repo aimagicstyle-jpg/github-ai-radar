@@ -1,0 +1,12 @@
+# Запросы для бонусной полосы «Полиграфия и типографии» (track="polygraphy").
+# Покрывает и 1С:Полиграфия, и любые самостоятельные решения (препресс, флексопечать,
+# спуск полос, PDF preflight, CMYK/Pantone, цветоделение, web-to-print, АСУ типографии).
+# Ложные совпадения (3D-печать, термопринтеры чеков, fingerprint, pretty-print) режет фильтр.
+# Строго <= 4 операторов OR в строке.
+# Коллектор добавит: stars:>=3 pushed:>=YYYY-MM-DD archived:false fork:false
+
+"1С:Полиграфия" OR "1C:Polygraphy" OR "Полиграфия 2"
+полиграфия OR типография OR флексопечать OR "допечатная подготовка"
+topic:prepress
+flexography OR flexo OR "pdf imposition" OR "pdf preflight" OR "offset printing"
+"print shop" OR "web-to-print" OR "color separation" OR "спуск полос" OR cmyk

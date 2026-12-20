@@ -1,0 +1,56 @@
+# Жёсткий стоп-лист: трейдинг, биржа, крипта, форекс, кванты (для всех полос).
+# Намеренно НЕ включены общие слова finance, money, budget, bank, акция,
+# чтобы не отсекать личные трекеры расходов и семейного бюджета.
+
+trading
+trader
+trade-bot
+trading-bot
+algotrading
+algo-trading
+quant
+quantitative
+stock
+stocks
+stock-market
+equity
+equities
+forex
+fx-trading
+crypto
+cryptocurrency
+bitcoin
+btc
+eth
+ethereum
+solana
+binance
+bybit
+okx
+coinbase
+defi
+web3
+nft
+blockchain
+memecoin
+polymarket
+arbitrage
+backtest
+backtesting
+candlestick
+hedge-fund
+portfolio-management
+options-pricing
+ticker
+alpaca
+metatrader
+mt4
+mt5
+orderbook
+market-maker
+алготрейдинг
+форекс
+криптовалют
+криптовалюта
+криптобот
+торговый бот

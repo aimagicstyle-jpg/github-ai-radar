@@ -1,0 +1,14 @@
+# Запросы для бонусной полосы «1С» (track="1c").
+# Строго ТОЛЬКО: 1С:ERP, Комплексная автоматизация (КА 2.5), 1С:УНФ (3.0)
+# + универсальные 1С/BSL/OneScript + ИИ/MCP-инструменты (применимые к этим конфигурациям).
+# ЗУП, БП/Бухгалтерия, ДО, УТ, Розница, УПП отсекаются фильтром onec_other_config.
+# Строго <= 4 операторов OR в строке.
+# Коллектор добавит: stars:>=5 pushed:>=YYYY-MM-DD archived:false fork:false
+
+language:BSL
+topic:1c-enterprise
+topic:onescript
+"1С:ERP" OR "1C:ERP" OR "1c-erp" OR "1С:УНФ" OR "1C:UNF"
+"Комплексная автоматизация" OR "1c-ka" OR "1c-unf" OR "УНФ 3.0" OR "КА 2.5"
+1c mcp
+1c (llm OR claude OR gemini OR agent OR skill)
