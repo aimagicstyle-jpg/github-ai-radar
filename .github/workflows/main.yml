@@ -1,0 +1,99 @@
+name: Daily GitHub AI Radar
+
+on:
+  schedule:
+    - cron: '15 4 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Тестовый прогон без отправки в Telegram'
+        required: false
+        default: 'false'
+        type: boolean
+      force:
+        description: 'Игнорировать защиту от повторной отправки сегодня'
+        required: false
+        default: 'false'
+        type: boolean
+
+concurrency:
+  group: radar-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily radar
+        id: radar_step
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FLAGS="--mode daily"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then FLAGS="$FLAGS --force"; fi
+          python -m src.run $FLAGS
+
+      - name: Commit updated JSON state
+        id: commit_step
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: update daily radar state [skip ci]"
+          PUSHED=0
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"; then
+              PUSHED=1
+              break
+            fi
+            sleep 3
+          done
+          if [ "$PUSHED" -ne 1 ]; then
+            echo "ERROR: Failed to push updated JSON state after 3 attempts"
+            exit 1
+          fi
+
+      - name: Alert Telegram on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          COMMIT_OUTCOME: ${{ steps.commit_step.outcome }}
+        run: |
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$COMMIT_OUTCOME" = "failure" ]; then
+            NOTE="Посты уже могли уйти в канал, но не сохранился файл состояния в Git (не перезапускайте без проверки, чтобы не было дубля)."
+          else
+            NOTE="Сбой произошёл на этапе сбора или анализа. Проверьте лог запуска."
+          fi
+          MSG=$'⚠️ <b>GitHub AI Radar (утренний выпуск) завершился с ошибкой.</b>\n'"${NOTE}"$'\nЛог: <a href="'"${RUN_URL}"$'">Открыть Actions</a>'
+          curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHANNEL_ID}" \
+            -d "parse_mode=HTML" \
+            --data-urlencode "text=${MSG}"
