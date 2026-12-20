@@ -1,1 +1,9 @@
-{}
+{
+  "ollama/ollama": {
+    "last_announced_release": "v0.40.25"
+  },
+  "open-webui/open-webui": {
+    "last_announced_release": "v0.14.3",
+    "last_spotlight_at": "2026-12-20"
+  }
+}

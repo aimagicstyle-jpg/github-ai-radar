@@ -1,1 +1,92 @@
-{}
+{
+  "andrewngcanton-gif/mcp-superassistant-g": {
+    "bucket": "mainstream",
+    "description": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP — read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP SuperAssistant fork with WebCodex & RTK support.",
+    "full_name": "andrewngcanton-gif/MCP-SuperAssistant-G",
+    "last_release_tag": "v0.3.4",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 996,
+    "score": 8,
+    "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G"
+  },
+  "binkljinokef/tesla-stock": {
+    "bucket": "personal",
+    "description": "tesla stock analysis CLI: open-source Python tool for TSLA price action, RSI(14), SMA20/50, annualised volatility and max drawdown from bundled daily OHLCV data. Works with --csv on any ticker.",
+    "full_name": "binkljinokef/tesla-stock",
+    "last_release_tag": "v0.1.0",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 107,
+    "score": 7,
+    "url": "https://github.com/binkljinokef/tesla-stock"
+  },
+  "debpalash/voicestudio": {
+    "bucket": "mainstream",
+    "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+    "full_name": "debpalash/VoiceStudio",
+    "last_release_tag": "v0.6.2-beta.1",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 130981,
+    "score": 9,
+    "url": "https://github.com/debpalash/VoiceStudio"
+  },
+  "fastrepl/anarlog": {
+    "bucket": "mainstream",
+    "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+    "full_name": "fastrepl/anarlog",
+    "last_release_tag": "desktop_v2.0.20",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 11470,
+    "score": 8,
+    "url": "https://github.com/fastrepl/anarlog"
+  },
+  "fernandob1985/micro": {
+    "bucket": "personal",
+    "description": "Tracks activity, calories and sleep with a minimalist interface in the Windows fitness app Micro.",
+    "full_name": "Fernandob1985/micro",
+    "last_release_tag": "v0.2.0",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 190,
+    "score": 8,
+    "url": "https://github.com/Fernandob1985/micro"
+  },
+  "ollama/ollama": {
+    "bucket": "evergreen",
+    "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+    "full_name": "ollama/ollama",
+    "last_release_tag": "v0.40.25",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 190844,
+    "score": 9,
+    "url": "https://github.com/ollama/ollama"
+  },
+  "open-webui/open-webui": {
+    "bucket": "evergreen",
+    "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+    "full_name": "open-webui/open-webui",
+    "last_release_tag": "v0.14.3",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 161585,
+    "score": 9,
+    "url": "https://github.com/open-webui/open-webui"
+  },
+  "sevenbt/nemo-assistant": {
+    "bucket": "personal",
+    "description": "Local-first floating desktop AI assistant for Windows — selection actions, OCR, notes, and a tool-calling agent.",
+    "full_name": "SevenBT/nemo-assistant",
+    "last_release_tag": "v0.3.0",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 177,
+    "score": 7,
+    "url": "https://github.com/SevenBT/nemo-assistant"
+  },
+  "walidboulanouar/freefall": {
+    "bucket": "mainstream",
+    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+    "full_name": "walidboulanouar/freefall",
+    "last_release_tag": "v0.3.0",
+    "last_shown_at": "2026-12-20",
+    "last_shown_stars": 35546,
+    "score": 8,
+    "url": "https://github.com/walidboulanouar/freefall"
+  }
+}

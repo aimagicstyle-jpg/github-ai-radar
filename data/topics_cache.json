@@ -1,1 +1,58 @@
-{}
+{
+  "Автоматизация рутины и личные сценарии продуктивности": {
+    "hash": "41b1c3c69ea23e52",
+    "queries": [
+      "personal automation script",
+      "productivity tools workflow",
+      "routine task automation"
+    ],
+    "stop_words": [
+      "enterprise",
+      "corporate",
+      "business",
+      "commercial"
+    ]
+  },
+  "Аналитика данных, работа с документами и таблицами": {
+    "hash": "e74e15fa9217451e",
+    "queries": [
+      "data analysis tool",
+      "spreadsheet processing python",
+      "document parser automation"
+    ],
+    "stop_words": [
+      "bigdata",
+      "enterprise",
+      "hadoop",
+      "oracle"
+    ]
+  },
+  "Здоровье, сон, трекинг нагрузок и биометрия": {
+    "hash": "b6f1bc549d22eaa4",
+    "queries": [
+      "health tracking dashboard",
+      "sleep tracker app",
+      "biometric data analysis"
+    ],
+    "stop_words": [
+      "hospital",
+      "clinical",
+      "pharmaceutical",
+      "medical"
+    ]
+  },
+  "Личное использование ИИ, агенты и расширения для Gemini, ChatGPT, Claude": {
+    "hash": "a5481c915fe3808b",
+    "queries": [
+      "chatgpt chrome extension",
+      "ai agent python assistant",
+      "claude gemini wrapper"
+    ],
+    "stop_words": [
+      "enterprise",
+      "corporate",
+      "commercial",
+      "marketing"
+    ]
+  }
+}

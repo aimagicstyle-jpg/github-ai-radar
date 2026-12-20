@@ -1,1 +1,19 @@
-{}
+{
+  "daily:2026-12-20": {
+    "digest_date": "2026-12-20",
+    "digest_type": "daily",
+    "items": [
+      "debpalash/VoiceStudio",
+      "walidboulanouar/freefall",
+      "fastrepl/anarlog",
+      "andrewngcanton-gif/MCP-SuperAssistant-G",
+      "Fernandob1985/micro",
+      "SevenBT/nemo-assistant",
+      "binkljinokef/tesla-stock",
+      "ollama/ollama",
+      "open-webui/open-webui"
+    ],
+    "sent_at": "2026-12-20T16:22:50+00:00",
+    "status": "sent"
+  }
+}
