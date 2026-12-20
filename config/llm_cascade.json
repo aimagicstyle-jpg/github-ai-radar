@@ -1,0 +1,40 @@
+{
+  "pacing_seconds": 13.0,
+  "request_timeout_seconds": 90,
+  "transient_retry_delay_seconds": 3.0,
+  "rpm_429_retry_delay_seconds": 25.0,
+  "max_tokens": 4096,
+  "providers": [
+    {
+      "name": "google_ai_studio",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "api_key_env": "GEMINI_API_KEY",
+      "triage_models": [
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash"
+      ],
+      "models": [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite"
+      ],
+      "extra_headers": {}
+    },
+    {
+      "name": "openrouter_free",
+      "base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "triage_models": [
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "qwen/qwen-2.5-72b-instruct:free"
+      ],
+      "models": [
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "qwen/qwen-2.5-72b-instruct:free"
+      ],
+      "extra_headers": {
+        "HTTP-Referer": "https://github.com/personal-github-ai-radar",
+        "X-Title": "Personal GitHub AI Radar"
+      }
+    }
+  ]
+}

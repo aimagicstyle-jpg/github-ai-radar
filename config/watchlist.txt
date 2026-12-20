@@ -1,0 +1,19 @@
+# «Золотой фонд» — проверенные лидеры GitHub (owner/repo, по одному на строку).
+# 1) Если у любого проекта из списка вышел новый релиз за 48 часов — он сразу попадёт в сводку.
+# 2) Дополнительно бот берёт 1 ещё не разобранный проект в день в рубрику «База дня» (без повторов 180 дней).
+# Вы можете добавлять или убирать строки прямо с телефона.
+
+ollama/ollama
+open-webui/open-webui
+n8n-io/n8n
+langgenius/dify
+browser-use/browser-use
+cline/cline
+All-Hands-AI/OpenHands
+ggml-org/llama.cpp
+modelcontextprotocol/servers
+continuedev/continue
+khoj-ai/khoj
+Comfy-Org/ComfyUI
+danielmiessler/fabric
+yt-dlp/yt-dlp
