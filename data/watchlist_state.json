@@ -1,6 +1,10 @@
 {
+  "n8n-io/n8n": {
+    "last_announced_release": "n8n@3.6.8"
+  },
   "ollama/ollama": {
-    "last_announced_release": "v0.40.25"
+    "last_announced_release": "v0.40.25",
+    "last_spotlight_at": "2026-12-20"
   },
   "open-webui/open-webui": {
     "last_announced_release": "v0.14.3",

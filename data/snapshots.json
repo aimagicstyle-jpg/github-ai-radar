@@ -2,22 +2,22 @@
   "1jehuang/jcode": {
     "2026-12-20": {
       "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
-      "forks": 2710,
+      "forks": 2717,
       "full_name": "1jehuang/jcode",
       "latest_release": "v1.11.7",
       "open_issues": 774,
-      "stars": 22913,
+      "stars": 22954,
       "url": "https://github.com/1jehuang/jcode"
     }
   },
   "ag-ui-protocol/ag-ui": {
     "2026-12-20": {
       "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
-      "forks": 2057,
+      "forks": 2059,
       "full_name": "ag-ui-protocol/ag-ui",
       "latest_release": "release/2026-12-18",
-      "open_issues": 376,
-      "stars": 23201,
+      "open_issues": 378,
+      "stars": 23231,
       "url": "https://github.com/ag-ui-protocol/ag-ui"
     }
   },
@@ -35,11 +35,11 @@
   "antirez/ds4": {
     "2026-12-20": {
       "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
-      "forks": 2456,
+      "forks": 2457,
       "full_name": "antirez/ds4",
       "latest_release": "",
       "open_issues": 346,
-      "stars": 24977,
+      "stars": 24994,
       "url": "https://github.com/antirez/ds4"
     }
   },
@@ -79,11 +79,11 @@
   "clipy-recorder/clipy": {
     "2026-12-20": {
       "description": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
-      "forks": 4850,
+      "forks": 4851,
       "full_name": "clipy-recorder/clipy",
       "latest_release": "",
       "open_issues": 121,
-      "stars": 4348,
+      "stars": 4354,
       "url": "https://github.com/clipy-recorder/clipy"
     }
   },
@@ -93,7 +93,7 @@
       "forks": 1788,
       "full_name": "Covex-Code/covex-neuron",
       "latest_release": "",
-      "open_issues": 15,
+      "open_issues": 13,
       "stars": 3460,
       "url": "https://github.com/Covex-Code/covex-neuron"
     }
@@ -123,11 +123,11 @@
   "el4cteo/fast-anything": {
     "2026-12-20": {
       "description": "Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
-      "forks": 639,
+      "forks": 641,
       "full_name": "EL4CTEO/fast-anything",
       "latest_release": "",
       "open_issues": 6,
-      "stars": 8023,
+      "stars": 8033,
       "url": "https://github.com/EL4CTEO/fast-anything"
     }
   },
@@ -138,7 +138,7 @@
       "full_name": "EL4CTEO/rust-blender-mcp",
       "latest_release": "",
       "open_issues": 4,
-      "stars": 1648,
+      "stars": 1652,
       "url": "https://github.com/EL4CTEO/rust-blender-mcp"
     }
   },
@@ -149,29 +149,29 @@
       "full_name": "EricTechPro/jarvis",
       "latest_release": "",
       "open_issues": 36,
-      "stars": 624,
+      "stars": 625,
       "url": "https://github.com/EricTechPro/jarvis"
     }
   },
   "esp-dect/esp-dect": {
     "2026-12-20": {
       "description": "ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
-      "forks": 4,
+      "forks": 5,
       "full_name": "ESP-DECT/esp-dect",
       "latest_release": "",
       "open_issues": 2,
-      "stars": 103,
+      "stars": 116,
       "url": "https://github.com/gianklug/esp-dect"
     }
   },
   "facebookincubator/origami-oss": {
     "2026-12-20": {
       "description": "Origami Open Source Software repository. Origami Studio is Meta's macOS design and prototyping tool for turning interface ideas into interactive experiences. Its purpose is to help designers explore, demonstrate and test how a product should behave o",
-      "forks": 48,
+      "forks": 49,
       "full_name": "facebookincubator/origami-oss",
       "latest_release": "",
       "open_issues": 0,
-      "stars": 617,
+      "stars": 621,
       "url": "https://github.com/facebookincubator/origami-oss"
     }
   },
@@ -200,55 +200,55 @@
   "google/gnm": {
     "2026-12-20": {
       "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
-      "forks": 353,
+      "forks": 361,
       "full_name": "google/GNM",
       "latest_release": "",
       "open_issues": 15,
-      "stars": 3763,
+      "stars": 3867,
       "url": "https://github.com/google/GNM"
     }
   },
   "hitxueliang/cancel-without-pain": {
     "2026-12-20": {
       "description": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
-      "forks": 0,
+      "forks": 4,
       "full_name": "hitxueliang/cancel-without-pain",
       "latest_release": "",
       "open_issues": 0,
-      "stars": 12,
+      "stars": 53,
       "url": "https://github.com/hitxueliang/cancel-without-pain"
     }
   },
   "hiveforensics-ai/knolo-core": {
     "2026-12-20": {
       "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
-      "forks": 300,
+      "forks": 302,
       "full_name": "HiveForensics-AI/knolo-core",
       "latest_release": "v5.5.1",
       "open_issues": 27,
-      "stars": 661,
+      "stars": 694,
       "url": "https://github.com/HiveForensics-AI/knolo-core"
     }
   },
   "hridaya423/kelvin": {
     "2026-12-20": {
       "description": "PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents.",
-      "forks": 54,
+      "forks": 55,
       "full_name": "hridaya423/kelvin",
       "latest_release": "",
-      "open_issues": 0,
-      "stars": 643,
+      "open_issues": 1,
+      "stars": 649,
       "url": "https://github.com/hridaya423/kelvin"
     }
   },
   "immich-app/immich": {
     "2026-12-20": {
       "description": "High performance self-hosted photo and video management solution.",
-      "forks": 7974,
+      "forks": 7975,
       "full_name": "immich-app/immich",
       "latest_release": "v4.0.0",
-      "open_issues": 472,
-      "stars": 122728,
+      "open_issues": 473,
+      "stars": 122792,
       "url": "https://github.com/immich-app/immich"
     }
   },
@@ -259,18 +259,18 @@
       "full_name": "ktataa/patchbay",
       "latest_release": "",
       "open_issues": 0,
-      "stars": 33,
+      "stars": 36,
       "url": "https://github.com/ktataa/patchbay"
     }
   },
   "leonxlnx/cinetic": {
     "2026-12-20": {
       "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
-      "forks": 419,
+      "forks": 425,
       "full_name": "Leonxlnx/cinetic",
       "latest_release": "v3.0.0",
       "open_issues": 3,
-      "stars": 6350,
+      "stars": 6462,
       "url": "https://github.com/Leonxlnx/cinetic"
     }
   },
@@ -291,8 +291,8 @@
       "forks": 430,
       "full_name": "Misakago/langcore-live2d-studio",
       "latest_release": "",
-      "open_issues": 75,
-      "stars": 3765,
+      "open_issues": 65,
+      "stars": 3770,
       "url": "https://github.com/Misakago/langcore-live2d-studio"
     }
   },
@@ -302,19 +302,19 @@
       "forks": 1107,
       "full_name": "nexu-io/opengame",
       "latest_release": "",
-      "open_issues": 247,
-      "stars": 7318,
+      "open_issues": 251,
+      "stars": 7320,
       "url": "https://github.com/nexu-io/opengame"
     }
   },
   "openhackai/openhack": {
     "2026-12-20": {
       "description": "The #1 Open Source Pentest Harness",
-      "forks": 498,
+      "forks": 508,
       "full_name": "openhackai/OpenHack",
       "latest_release": "v2.1.1",
       "open_issues": 18,
-      "stars": 2571,
+      "stars": 2661,
       "url": "https://github.com/openhackai/OpenHack"
     }
   },
@@ -324,7 +324,7 @@
       "forks": 187,
       "full_name": "QwinkleTee/fastsh",
       "latest_release": "",
-      "open_issues": 37,
+      "open_issues": 39,
       "stars": 2724,
       "url": "https://github.com/QwinkleTee/fastsh"
     }
@@ -332,22 +332,22 @@
   "saadkamal/opensky": {
     "2026-12-20": {
       "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-      "forks": 933,
+      "forks": 934,
       "full_name": "saadkamal/opensky",
       "latest_release": "",
-      "open_issues": 223,
-      "stars": 6480,
+      "open_issues": 83,
+      "stars": 6509,
       "url": "https://github.com/saadkamal/opensky"
     }
   },
   "sai2fast/zword": {
     "2026-12-20": {
       "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
-      "forks": 515,
+      "forks": 519,
       "full_name": "sai2fast/zword",
       "latest_release": "",
       "open_issues": 26,
-      "stars": 4253,
+      "stars": 4313,
       "url": "https://github.com/sai2fast/zword"
     }
   },
@@ -365,22 +365,22 @@
   "sickn33/agentic-awesome-skills": {
     "2026-12-20": {
       "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-      "forks": 7633,
+      "forks": 7635,
       "full_name": "sickn33/agentic-awesome-skills",
-      "latest_release": "v22.8.0",
+      "latest_release": "v22.9.0",
       "open_issues": 1,
-      "stars": 52553,
+      "stars": 52599,
       "url": "https://github.com/sickn33/agentic-awesome-skills"
     }
   },
   "snailsploit/claude-red": {
     "2026-12-20": {
       "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR ",
-      "forks": 1835,
+      "forks": 1837,
       "full_name": "SnailSploit/Claude-Red",
       "latest_release": "v0.3.0",
       "open_issues": 13,
-      "stars": 12799,
+      "stars": 12829,
       "url": "https://github.com/SnailSploit/Claude-Red"
     }
   },
@@ -390,8 +390,8 @@
       "forks": 275,
       "full_name": "sresarehumantoo/ARTEX-CC",
       "latest_release": "",
-      "open_issues": 53,
-      "stars": 634,
+      "open_issues": 54,
+      "stars": 635,
       "url": "https://github.com/sresarehumantoo/ARTEX-CC"
     }
   },
@@ -412,8 +412,8 @@
       "forks": 21,
       "full_name": "V3sr/chonk.cpp",
       "latest_release": "v1.2.1",
-      "open_issues": 2,
-      "stars": 277,
+      "open_issues": 4,
+      "stars": 279,
       "url": "https://github.com/V3sr/chonk.cpp"
     }
   },
@@ -431,22 +431,22 @@
   "wrong-nebula/sculta": {
     "2026-12-20": {
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-      "forks": 2578,
+      "forks": 2580,
       "full_name": "wrong-nebula/sculta",
       "latest_release": "",
       "open_issues": 306,
-      "stars": 33795,
+      "stars": 33848,
       "url": "https://github.com/wrong-nebula/sculta"
     }
   },
   "zigzagboi1/v14.00-v14.23-research": {
     "2026-12-20": {
       "description": "Open-source PS5 14.00 Kernal R/W V14.00-14.23 jailbreak research. Kernel R/W Is Complete. Clone it and build your own.",
-      "forks": 175,
+      "forks": 176,
       "full_name": "ZigZagBoi1/V14.00-v14.23-Research",
       "latest_release": "marhen-v0.1",
       "open_issues": 2,
-      "stars": 874,
+      "stars": 895,
       "url": "https://github.com/ZigZagBoi1/V14.00-v14.23-Research"
     }
   }
