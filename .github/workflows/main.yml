@@ -2,7 +2,7 @@ name: Daily GitHub AI Radar
 
 on:
   schedule:
-    - cron: '15 4 * * 1-6'
+    - cron: '0 4 * * 1-6'
   workflow_dispatch:
     inputs:
       dry_run:
