@@ -1,6 +1,10 @@
 {
+  "khoj-ai/khoj": {
+    "last_announced_release": "2.0.0"
+  },
   "n8n-io/n8n": {
-    "last_announced_release": "n8n@3.6.8"
+    "last_announced_release": "n8n@3.6.8",
+    "last_spotlight_at": "2026-12-21"
   },
   "ollama/ollama": {
     "last_announced_release": "v0.40.25",

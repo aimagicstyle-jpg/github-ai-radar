@@ -9,6 +9,16 @@
     "score": 8,
     "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G"
   },
+  "antirez/ds4": {
+    "bucket": "mainstream",
+    "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+    "full_name": "antirez/ds4",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 25112,
+    "score": 9,
+    "url": "https://github.com/antirez/ds4"
+  },
   "binkljinokef/tesla-stock": {
     "bucket": "personal",
     "description": "tesla stock analysis CLI: open-source Python tool for TSLA price action, RSI(14), SMA20/50, annualised volatility and max drawdown from bundled daily OHLCV data. Works with --csv on any ticker.",
@@ -38,6 +48,16 @@
     "last_shown_stars": 130981,
     "score": 9,
     "url": "https://github.com/debpalash/VoiceStudio"
+  },
+  "erictechpro/jarvis": {
+    "bucket": "personal",
+    "description": "Talk to your computer like Jarvis. It sees your screen, points, draws, clicks and calls tools, all grounded in your second brain.",
+    "full_name": "EricTechPro/jarvis",
+    "last_release_tag": "v0.2.12",
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 626,
+    "score": 8,
+    "url": "https://github.com/EricTechPro/jarvis"
   },
   "fastrepl/anarlog": {
     "bucket": "mainstream",
@@ -69,13 +89,33 @@
     "score": 9,
     "url": "https://github.com/immich-app/immich"
   },
+  "khoj-ai/khoj": {
+    "bucket": "evergreen",
+    "description": "Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)",
+    "full_name": "khoj-ai/khoj",
+    "last_release_tag": "2.0.0",
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 38507,
+    "score": 9,
+    "url": "https://github.com/khoj-ai/khoj"
+  },
+  "leonxlnx/cinetic": {
+    "bucket": "mainstream",
+    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "full_name": "Leonxlnx/cinetic",
+    "last_release_tag": "v3.0.0",
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 7293,
+    "score": 8,
+    "url": "https://github.com/Leonxlnx/cinetic"
+  },
   "n8n-io/n8n": {
     "bucket": "evergreen",
     "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
     "full_name": "n8n-io/n8n",
     "last_release_tag": "stable",
-    "last_shown_at": "2026-12-20",
-    "last_shown_stars": 214770,
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 214809,
     "score": 9,
     "url": "https://github.com/n8n-io/n8n"
   },
@@ -129,6 +169,16 @@
     "score": 9,
     "url": "https://github.com/sickn33/agentic-awesome-skills"
   },
+  "sol1560/captae": {
+    "bucket": "personal",
+    "description": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
+    "full_name": "sol1560/Captae",
+    "last_release_tag": "v0.5.0",
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 2568,
+    "score": 7,
+    "url": "https://github.com/sol1560/Captae"
+  },
   "walidboulanouar/freefall": {
     "bucket": "mainstream",
     "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
@@ -138,5 +188,15 @@
     "last_shown_stars": 35546,
     "score": 8,
     "url": "https://github.com/walidboulanouar/freefall"
+  },
+  "wrong-nebula/sculta": {
+    "bucket": "mainstream",
+    "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+    "full_name": "wrong-nebula/sculta",
+    "last_release_tag": "v0.4.7",
+    "last_shown_at": "2026-12-21",
+    "last_shown_stars": 34344,
+    "score": 8,
+    "url": "https://github.com/wrong-nebula/sculta"
   }
 }
