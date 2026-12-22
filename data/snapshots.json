@@ -17,6 +17,26 @@
       "open_issues": 775,
       "stars": 23164,
       "url": "https://github.com/1jehuang/jcode"
+    },
+    "2026-12-22": {
+      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "forks": 2763,
+      "full_name": "1jehuang/jcode",
+      "latest_release": "v1.11.7",
+      "open_issues": 793,
+      "stars": 23503,
+      "url": "https://github.com/1jehuang/jcode"
+    }
+  },
+  "affaan-m/ecc": {
+    "2026-12-22": {
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "forks": 47664,
+      "full_name": "affaan-m/ECC",
+      "latest_release": "v2.2.3",
+      "open_issues": 120,
+      "stars": 326415,
+      "url": "https://github.com/affaan-m/ECC"
     }
   },
   "ag-ui-protocol/ag-ui": {
@@ -88,6 +108,15 @@
       "open_issues": 3,
       "stars": 3037,
       "url": "https://github.com/beautifulrem/tdl-next"
+    },
+    "2026-12-22": {
+      "description": "A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.",
+      "forks": 66,
+      "full_name": "beautifulrem/tdl-next",
+      "latest_release": "",
+      "open_issues": 4,
+      "stars": 3042,
+      "url": "https://github.com/beautifulrem/tdl-next"
     }
   },
   "binkljinokef/tesla-stock": {
@@ -119,6 +148,26 @@
       "open_issues": 0,
       "stars": 188,
       "url": "https://github.com/Bit-group61/global-mapper"
+    },
+    "2026-12-22": {
+      "description": "Blue Marble Geographics offers Global Mapper as a GIS data conversion and mapping tool for Windows users, with terrain analysis and format support across vector and raster datasets.",
+      "forks": 0,
+      "full_name": "Bit-group61/global-mapper",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 188,
+      "url": "https://github.com/Bit-group61/global-mapper"
+    }
+  },
+  "bndrwe/bob": {
+    "2026-12-22": {
+      "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
+      "forks": 254,
+      "full_name": "Bndrwe/bob",
+      "latest_release": "",
+      "open_issues": 61,
+      "stars": 2883,
+      "url": "https://github.com/Bndrwe/bob"
     }
   },
   "clipy-recorder/clipy": {
@@ -150,6 +199,26 @@
       "open_issues": 13,
       "stars": 3459,
       "url": "https://github.com/Covex-Code/covex-neuron"
+    },
+    "2026-12-22": {
+      "description": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
+      "forks": 1780,
+      "full_name": "Covex-Code/covex-neuron",
+      "latest_release": "",
+      "open_issues": 11,
+      "stars": 3452,
+      "url": "https://github.com/Covex-Code/covex-neuron"
+    }
+  },
+  "day50-dev/unrefuse": {
+    "2026-12-22": {
+      "description": "Pi, Claude Code and OpenCode plugin that automates switching when you hit refusals, with an optional confirmation. ",
+      "forks": 0,
+      "full_name": "day50-dev/unrefuse",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 6,
+      "url": "https://github.com/day50-dev/unrefuse"
     }
   },
   "debpalash/voicestudio": {
@@ -181,6 +250,26 @@
       "open_issues": 0,
       "stars": 189,
       "url": "https://github.com/debram1999/jmp-pro"
+    },
+    "2026-12-22": {
+      "description": "Jmp Pro is statistical discovery software from JMP, a SAS company, used for data analysis and visualization on Windows, with custom DOE design and predictive modeling tools.",
+      "forks": 0,
+      "full_name": "debram1999/jmp-pro",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 189,
+      "url": "https://github.com/debram1999/jmp-pro"
+    }
+  },
+  "deepseek-ai/3fs": {
+    "2026-12-22": {
+      "description": " A high-performance distributed file system designed to address the challenges of AI training and inference workloads. ",
+      "forks": 1269,
+      "full_name": "deepseek-ai/3FS",
+      "latest_release": "",
+      "open_issues": 139,
+      "stars": 11747,
+      "url": "https://github.com/deepseek-ai/3FS"
     }
   },
   "el4cteo/fast-anything": {
@@ -220,6 +309,15 @@
       "latest_release": "",
       "open_issues": 4,
       "stars": 1667,
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp"
+    },
+    "2026-12-22": {
+      "description": "Blender MCP, in Rust. 20x faster tool calls.",
+      "forks": 128,
+      "full_name": "EL4CTEO/rust-blender-mcp",
+      "latest_release": "",
+      "open_issues": 5,
+      "stars": 1684,
       "url": "https://github.com/EL4CTEO/rust-blender-mcp"
     }
   },
@@ -281,6 +379,15 @@
       "open_issues": 0,
       "stars": 637,
       "url": "https://github.com/facebookincubator/origami-oss"
+    },
+    "2026-12-22": {
+      "description": "Origami Open Source Software repository. Origami Studio is Meta's macOS design and prototyping tool for turning interface ideas into interactive experiences. Its purpose is to help designers explore, demonstrate and test how a product should behave o",
+      "forks": 54,
+      "full_name": "facebookincubator/origami-oss",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 660,
+      "url": "https://github.com/facebookincubator/origami-oss"
     }
   },
   "fastrepl/anarlog": {
@@ -305,6 +412,28 @@
       "url": "https://github.com/Fernandob1985/micro"
     }
   },
+  "future-agi/omega": {
+    "2026-12-22": {
+      "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+      "forks": 90,
+      "full_name": "future-agi/omega",
+      "latest_release": "",
+      "open_issues": 114,
+      "stars": 2679,
+      "url": "https://github.com/future-agi/omega"
+    }
+  },
+  "githubnext/pdd-kit": {
+    "2026-12-22": {
+      "description": "PDD Kit makes formal verification practical for software engineers by giving coding agents the skills and tools to specify, prove, and ship verified software.",
+      "forks": 38,
+      "full_name": "githubnext/pdd-kit",
+      "latest_release": "",
+      "open_issues": 12,
+      "stars": 680,
+      "url": "https://github.com/githubnext/pdd-kit"
+    }
+  },
   "google/gnm": {
     "2026-12-20": {
       "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
@@ -322,6 +451,15 @@
       "latest_release": "",
       "open_issues": 17,
       "stars": 4655,
+      "url": "https://github.com/google/GNM"
+    },
+    "2026-12-22": {
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "forks": 623,
+      "full_name": "google/GNM",
+      "latest_release": "",
+      "open_issues": 14,
+      "stars": 7107,
       "url": "https://github.com/google/GNM"
     }
   },
@@ -343,6 +481,15 @@
       "open_issues": 0,
       "stars": 180,
       "url": "https://github.com/hitxueliang/cancel-without-pain"
+    },
+    "2026-12-22": {
+      "description": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
+      "forks": 17,
+      "full_name": "hitxueliang/cancel-without-pain",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 231,
+      "url": "https://github.com/hitxueliang/cancel-without-pain"
     }
   },
   "hiveforensics-ai/knolo-core": {
@@ -363,6 +510,26 @@
       "open_issues": 28,
       "stars": 926,
       "url": "https://github.com/HiveForensics-AI/knolo-core"
+    },
+    "2026-12-22": {
+      "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "forks": 371,
+      "full_name": "HiveForensics-AI/knolo-core",
+      "latest_release": "v5.5.1",
+      "open_issues": 40,
+      "stars": 1251,
+      "url": "https://github.com/HiveForensics-AI/knolo-core"
+    }
+  },
+  "hkuds/vibe-trading": {
+    "2026-12-22": {
+      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "forks": 6711,
+      "full_name": "HKUDS/Vibe-Trading",
+      "latest_release": "v0.1.21",
+      "open_issues": 38,
+      "stars": 41874,
+      "url": "https://github.com/HKUDS/Vibe-Trading"
     }
   },
   "hridaya423/kelvin": {
@@ -383,6 +550,26 @@
       "open_issues": 2,
       "stars": 714,
       "url": "https://github.com/hridaya423/kelvin"
+    },
+    "2026-12-22": {
+      "description": "PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents.",
+      "forks": 71,
+      "full_name": "hridaya423/kelvin",
+      "latest_release": "",
+      "open_issues": 8,
+      "stars": 797,
+      "url": "https://github.com/hridaya423/kelvin"
+    }
+  },
+  "huskerminion/techo5": {
+    "2026-12-22": {
+      "description": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
+      "forks": 229,
+      "full_name": "HuskerMinion/techo5",
+      "latest_release": "v1.6.86",
+      "open_issues": 43,
+      "stars": 1804,
+      "url": "https://github.com/HuskerMinion/techo5"
     }
   },
   "immich-app/immich": {
@@ -394,6 +581,28 @@
       "open_issues": 473,
       "stars": 122792,
       "url": "https://github.com/immich-app/immich"
+    }
+  },
+  "jayspiffy/gameassetstudio": {
+    "2026-12-22": {
+      "description": "Spiffy Asset Studio (formerly Game Asset Studio): free, open-source local AI 2D game art. Sprites, Wan 2.2 animation, autotiles, normal-map lighting, game audio, Godot 4 & Unity export and 127 MCP tools.",
+      "forks": 77,
+      "full_name": "JaySpiffy/GameAssetStudio",
+      "latest_release": "",
+      "open_issues": 1,
+      "stars": 548,
+      "url": "https://github.com/JaySpiffy/GameAssetStudio"
+    }
+  },
+  "joasasantos/artex-arsenal-kit": {
+    "2026-12-22": {
+      "description": "Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform installer for Windows, macOS and Linux.",
+      "forks": 179,
+      "full_name": "JoasASantos/artex-arsenal-kit",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 454,
+      "url": "https://github.com/JoasASantos/artex-arsenal-kit"
     }
   },
   "ktataa/patchbay": {
@@ -456,6 +665,17 @@
       "url": "https://github.com/LightningTruss/Uncensored-AI-Generation"
     }
   },
+  "mengto/skills": {
+    "2026-12-22": {
+      "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+      "forks": 1363,
+      "full_name": "MengTo/Skills",
+      "latest_release": "bw",
+      "open_issues": 10,
+      "stars": 12629,
+      "url": "https://github.com/MengTo/Skills"
+    }
+  },
   "misakago/langcore-live2d-studio": {
     "2026-12-20": {
       "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
@@ -473,6 +693,15 @@
       "latest_release": "",
       "open_issues": 66,
       "stars": 3798,
+      "url": "https://github.com/Misakago/langcore-live2d-studio"
+    },
+    "2026-12-22": {
+      "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
+      "forks": 442,
+      "full_name": "Misakago/langcore-live2d-studio",
+      "latest_release": "",
+      "open_issues": 57,
+      "stars": 3852,
       "url": "https://github.com/Misakago/langcore-live2d-studio"
     }
   },
@@ -494,6 +723,26 @@
       "open_issues": 249,
       "stars": 7343,
       "url": "https://github.com/nexu-io/opengame"
+    },
+    "2026-12-22": {
+      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to ",
+      "forks": 1122,
+      "full_name": "nexu-io/opengame",
+      "latest_release": "",
+      "open_issues": 312,
+      "stars": 7418,
+      "url": "https://github.com/nexu-io/opengame"
+    }
+  },
+  "nvidia/garak": {
+    "2026-12-22": {
+      "description": "the LLM vulnerability scanner",
+      "forks": 1843,
+      "full_name": "NVIDIA/garak",
+      "latest_release": "v0.18.0",
+      "open_issues": 373,
+      "stars": 12060,
+      "url": "https://github.com/NVIDIA/garak"
     }
   },
   "openhackai/openhack": {
@@ -514,6 +763,15 @@
       "open_issues": 20,
       "stars": 3159,
       "url": "https://github.com/openhackai/OpenHack"
+    },
+    "2026-12-22": {
+      "description": "The #1 Open Source Pentest Harness",
+      "forks": 694,
+      "full_name": "openhackai/OpenHack",
+      "latest_release": "v2.1.1",
+      "open_issues": 27,
+      "stars": 4302,
+      "url": "https://github.com/openhackai/OpenHack"
     }
   },
   "qwinkletee/fastsh": {
@@ -533,6 +791,15 @@
       "latest_release": "",
       "open_issues": 42,
       "stars": 2740,
+      "url": "https://github.com/QwinkleTee/fastsh"
+    },
+    "2026-12-22": {
+      "description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
+      "forks": 194,
+      "full_name": "QwinkleTee/fastsh",
+      "latest_release": "",
+      "open_issues": 50,
+      "stars": 2782,
       "url": "https://github.com/QwinkleTee/fastsh"
     }
   },
@@ -565,6 +832,26 @@
       "open_issues": 29,
       "stars": 4626,
       "url": "https://github.com/sai2fast/zword"
+    },
+    "2026-12-22": {
+      "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+      "forks": 604,
+      "full_name": "sai2fast/zword",
+      "latest_release": "",
+      "open_issues": 36,
+      "stars": 4878,
+      "url": "https://github.com/sai2fast/zword"
+    }
+  },
+  "scenario-labs/skills": {
+    "2026-12-22": {
+      "description": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unre",
+      "forks": 546,
+      "full_name": "scenario-labs/skills",
+      "latest_release": "skills-v0.64.0",
+      "open_issues": 28,
+      "stars": 5807,
+      "url": "https://github.com/scenario-labs/skills"
     }
   },
   "sevenbt/nemo-assistant": {
@@ -586,6 +873,15 @@
       "latest_release": "v22.9.0",
       "open_issues": 1,
       "stars": 52599,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "2026-12-22": {
+      "description": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "forks": 7722,
+      "full_name": "sickn33/agentic-awesome-skills",
+      "latest_release": "v23.0.0",
+      "open_issues": 0,
+      "stars": 53631,
       "url": "https://github.com/sickn33/agentic-awesome-skills"
     }
   },
@@ -658,6 +954,15 @@
       "open_issues": 0,
       "stars": 189,
       "url": "https://github.com/st4rrepo/quest-toad-data-point-5"
+    },
+    "2026-12-22": {
+      "description": "Quest Toad Data Point 5 is a database query and analysis tool that lets data professionals connect to multiple sources and build reports from Windows.",
+      "forks": 0,
+      "full_name": "st4rrepo/quest-toad-data-point-5",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 189,
+      "url": "https://github.com/st4rrepo/quest-toad-data-point-5"
     }
   },
   "v3sr/chonk.cpp": {
@@ -700,6 +1005,17 @@
       "open_issues": 317,
       "stars": 34344,
       "url": "https://github.com/wrong-nebula/sculta"
+    }
+  },
+  "zhulinsen/daily_stock_analysis": {
+    "2026-12-22": {
+      "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+      "forks": 60290,
+      "full_name": "ZhuLinsen/daily_stock_analysis",
+      "latest_release": "v3.37.0",
+      "open_issues": 34,
+      "stars": 78294,
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
     }
   },
   "zigzagboi1/v14.00-v14.23-research": {

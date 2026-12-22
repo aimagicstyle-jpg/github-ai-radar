@@ -1,4 +1,14 @@
 {
+  "affaan-m/ecc": {
+    "bucket": "mainstream",
+    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "full_name": "affaan-m/ECC",
+    "last_release_tag": "v2.2.3",
+    "last_shown_at": "2026-12-22",
+    "last_shown_stars": 326416,
+    "score": 9,
+    "url": "https://github.com/affaan-m/ECC"
+  },
   "andrewngcanton-gif/mcp-superassistant-g": {
     "bucket": "mainstream",
     "description": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP — read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP SuperAssistant fork with WebCodex & RTK support.",
@@ -79,6 +89,16 @@
     "score": 8,
     "url": "https://github.com/Fernandob1985/micro"
   },
+  "huskerminion/techo5": {
+    "bucket": "personal",
+    "description": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
+    "full_name": "HuskerMinion/techo5",
+    "last_release_tag": "v1.6.86",
+    "last_shown_at": "2026-12-22",
+    "last_shown_stars": 1804,
+    "score": 8,
+    "url": "https://github.com/HuskerMinion/techo5"
+  },
   "immich-app/immich": {
     "bucket": "personal",
     "description": "High performance self-hosted photo and video management solution.",
@@ -98,6 +118,16 @@
     "last_shown_stars": 38507,
     "score": 9,
     "url": "https://github.com/khoj-ai/khoj"
+  },
+  "langgenius/dify": {
+    "bucket": "evergreen",
+    "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "full_name": "langgenius/dify",
+    "last_release_tag": "1.21.0",
+    "last_shown_at": "2026-12-22",
+    "last_shown_stars": 163499,
+    "score": 9,
+    "url": "https://github.com/langgenius/dify"
   },
   "leonxlnx/cinetic": {
     "bucket": "mainstream",
@@ -139,6 +169,26 @@
     "score": 9,
     "url": "https://github.com/open-webui/open-webui"
   },
+  "openhands/openhands": {
+    "bucket": "evergreen",
+    "description": "🙌 OpenHands: AI-Driven Development",
+    "full_name": "OpenHands/OpenHands",
+    "last_release_tag": "v1.58.0",
+    "last_shown_at": "2026-12-22",
+    "last_shown_stars": 96071,
+    "score": 9,
+    "url": "https://github.com/All-Hands-AI/OpenHands"
+  },
+  "qwinkletee/fastsh": {
+    "bucket": "personal",
+    "description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
+    "full_name": "QwinkleTee/fastsh",
+    "last_release_tag": "v1.6.0",
+    "last_shown_at": "2026-12-22",
+    "last_shown_stars": 2782,
+    "score": 8,
+    "url": "https://github.com/QwinkleTee/fastsh"
+  },
   "saadkamal/opensky": {
     "bucket": "mainstream",
     "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
@@ -161,11 +211,11 @@
   },
   "sickn33/agentic-awesome-skills": {
     "bucket": "mainstream",
-    "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+    "description": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
     "full_name": "sickn33/agentic-awesome-skills",
-    "last_release_tag": "v22.9.0",
-    "last_shown_at": "2026-12-20",
-    "last_shown_stars": 52600,
+    "last_release_tag": "v23.0.0",
+    "last_shown_at": "2026-12-22",
+    "last_shown_stars": 53631,
     "score": 9,
     "url": "https://github.com/sickn33/agentic-awesome-skills"
   },
