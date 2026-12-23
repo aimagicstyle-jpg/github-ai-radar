@@ -6,6 +6,10 @@
   "danielmiessler/fabric": {
     "last_announced_release": "v1.4.625"
   },
+  "google-gemini/gemini-cli": {
+    "last_announced_release": "v0.74.1",
+    "last_spotlight_at": "2026-12-23"
+  },
   "khoj-ai/khoj": {
     "last_announced_release": "2.0.0"
   },

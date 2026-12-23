@@ -46,14 +46,19 @@
     "digest_date": "2026-12-23",
     "digest_type": "daily",
     "items": [
-      "NVIDIA/NOCA",
-      "codeWithNitish01/OpenUltron",
-      "mr-karan/paraph",
-      "germondai/trawl",
-      "danielmiessler/Fabric",
-      "browser-use/browser-use"
+      "lymvista/DeskDive",
+      "web-casa/divemakeup",
+      "BOT-HARI-01/opendive",
+      "itsflownium/mercury-hermes-rust-rewrite",
+      "narmi924/slipwing",
+      "google-gemini/gemini-cli",
+      "markusthiel/lumio",
+      "imgly/codesign",
+      "kcgdz/mcp-print",
+      "artificia1/recto-studio",
+      "danielrosehill/KDP-Publishing-Plugin"
     ],
-    "sent_at": "2026-12-23T03:27:08+00:00",
+    "sent_at": "2026-12-23T17:54:35+00:00",
     "status": "sent"
   }
 }

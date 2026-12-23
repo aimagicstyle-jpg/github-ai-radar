@@ -29,6 +29,26 @@
     "score": 9,
     "url": "https://github.com/antirez/ds4"
   },
+  "artificia1/recto-studio": {
+    "bucket": "bonus",
+    "description": "Open-source desktop publishing for books, magazines, and catalogs. Design locally, export PDF and EPUB, exchange IDML, and automate publishing with MCP.",
+    "full_name": "artificia1/recto-studio",
+    "last_release_tag": "v1.7.0-rc.1",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 18,
+    "score": 9,
+    "url": "https://github.com/artificia1/recto-studio"
+  },
+  "bot-hari-01/opendive": {
+    "bucket": "personal",
+    "description": "Open-source Skydive alternative: a voice and screen desktop agent for Linux, macOS, and Windows. Gemini Live, OpenAI Realtime, OpenRouter, local Whisper. TypeScript + Electron.",
+    "full_name": "BOT-HARI-01/opendive",
+    "last_release_tag": "v0.4.0",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 131,
+    "score": 9,
+    "url": "https://github.com/BOT-HARI-01/opendive"
+  },
   "browser-use/browser-use": {
     "bucket": "evergreen",
     "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
@@ -68,6 +88,16 @@
     "last_shown_stars": 45008,
     "score": 9,
     "url": "https://github.com/danielmiessler/fabric"
+  },
+  "danielrosehill/kdp-publishing-plugin": {
+    "bucket": "bonus",
+    "description": "Claude Code plugin: typeset a print-ready Amazon KDP paperback with Typst. Trim geometry biased to KDP's US standard sizes, a full-wrap cover built last from the interior's measured extent, mechanical pre-flight, and an upload folder. Production only — it does not write your book.",
+    "full_name": "danielrosehill/KDP-Publishing-Plugin",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 5,
+    "score": 9,
+    "url": "https://github.com/danielrosehill/KDP-Publishing-Plugin"
   },
   "debpalash/voicestudio": {
     "bucket": "mainstream",
@@ -119,6 +149,26 @@
     "score": 7,
     "url": "https://github.com/germondai/trawl"
   },
+  "google-gemini/gemini-cli": {
+    "bucket": "evergreen",
+    "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+    "full_name": "google-gemini/gemini-cli",
+    "last_release_tag": "v0.74.1",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 110206,
+    "score": 9,
+    "url": "https://github.com/google-gemini/gemini-cli"
+  },
+  "imgly/codesign": {
+    "bucket": "bonus",
+    "description": "CoDesign gives AI agents like Claude Code, Codex and PI a real design engine for genuine, editable designs, not flat images. Bring in what you have: InDesign, Photoshop, PowerPoint and PDF files stay editable. Exports print PDFs (CMYK, bleed) and videos. Every design opens in a built-in editor for m",
+    "full_name": "imgly/codesign",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 51,
+    "score": 10,
+    "url": "https://github.com/imgly/codesign"
+  },
   "immich-app/immich": {
     "bucket": "personal",
     "description": "High performance self-hosted photo and video management solution.",
@@ -128,6 +178,26 @@
     "last_shown_stars": 122793,
     "score": 9,
     "url": "https://github.com/immich-app/immich"
+  },
+  "itsflownium/mercury-hermes-rust-rewrite": {
+    "bucket": "personal",
+    "description": "Mercury: a fast, native Rust rewrite of the Hermes Agent desktop app. A cross-platform AI agent for Windows, macOS and Linux with persistent memory and reviewable skill changes, no Electron.",
+    "full_name": "itsflownium/mercury-hermes-rust-rewrite",
+    "last_release_tag": "v0.5.0",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 238,
+    "score": 8,
+    "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite"
+  },
+  "kcgdz/mcp-print": {
+    "bucket": "bonus",
+    "description": "MCP server for professional print & color workflows — 2400+ Pantone colors, CMYK/RGB, ink estimation, ICC profiles, spot color separation, barcode coverage, and more. 100% offline.",
+    "full_name": "kcgdz/mcp-print",
+    "last_release_tag": "v0.7.0",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 25,
+    "score": 10,
+    "url": "https://github.com/kcgdz/mcp-print"
   },
   "khoj-ai/khoj": {
     "bucket": "evergreen",
@@ -159,6 +229,26 @@
     "score": 8,
     "url": "https://github.com/Leonxlnx/cinetic"
   },
+  "lymvista/deskdive": {
+    "bucket": "mainstream",
+    "description": "Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + MCP.",
+    "full_name": "lymvista/DeskDive",
+    "last_release_tag": "v0.4.2",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 5758,
+    "score": 9,
+    "url": "https://github.com/lymvista/DeskDive"
+  },
+  "markusthiel/lumio": {
+    "bucket": "bonus",
+    "description": "Self-hosted client galleries for photographers — proofing, image selection, print shop, AI tagging. GDPR-native, your data stays with you. A source-available alternative to Pixieset & Picdrop.",
+    "full_name": "markusthiel/lumio",
+    "last_release_tag": "v1.2.0",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 94,
+    "score": 10,
+    "url": "https://github.com/markusthiel/lumio"
+  },
   "mr-karan/paraph": {
     "bucket": "personal",
     "description": "Google Docs-style collaboration for Markdown, self-hosted. Real-time co-editing, comments, suggest mode and approvals, with MCP for AI agents. One Rust binary.",
@@ -178,6 +268,16 @@
     "last_shown_stars": 214809,
     "score": 9,
     "url": "https://github.com/n8n-io/n8n"
+  },
+  "narmi924/slipwing": {
+    "bucket": "personal",
+    "description": "Let any AI agent work in your Windows apps and browser in the background. A Windows build of agent-desktop and agent-browser.",
+    "full_name": "narmi924/slipwing",
+    "last_release_tag": "v0.6.0",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 160,
+    "score": 8,
+    "url": "https://github.com/narmi924/slipwing"
   },
   "nvidia/noca": {
     "bucket": "mainstream",
@@ -258,6 +358,16 @@
     "last_shown_stars": 2568,
     "score": 7,
     "url": "https://github.com/sol1560/Captae"
+  },
+  "web-casa/divemakeup": {
+    "bucket": "mainstream",
+    "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+    "full_name": "web-casa/divemakeup",
+    "last_release_tag": "v0.8.0",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 1385,
+    "score": 8,
+    "url": "https://github.com/web-casa/divemakeup"
   },
   "wrong-nebula/sculta": {
     "bucket": "mainstream",
