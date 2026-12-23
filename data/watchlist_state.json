@@ -1,4 +1,11 @@
 {
+  "browser-use/browser-use": {
+    "last_announced_release": "1.0.12",
+    "last_spotlight_at": "2026-12-23"
+  },
+  "danielmiessler/fabric": {
+    "last_announced_release": "v1.4.625"
+  },
   "khoj-ai/khoj": {
     "last_announced_release": "2.0.0"
   },

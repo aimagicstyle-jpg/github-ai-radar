@@ -41,5 +41,19 @@
     ],
     "sent_at": "2026-12-22T05:43:05+00:00",
     "status": "sent"
+  },
+  "daily:2026-12-23": {
+    "digest_date": "2026-12-23",
+    "digest_type": "daily",
+    "items": [
+      "NVIDIA/NOCA",
+      "codeWithNitish01/OpenUltron",
+      "mr-karan/paraph",
+      "germondai/trawl",
+      "danielmiessler/Fabric",
+      "browser-use/browser-use"
+    ],
+    "sent_at": "2026-12-23T03:27:08+00:00",
+    "status": "sent"
   }
 }

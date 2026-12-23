@@ -39,6 +39,16 @@
     "score": 7,
     "url": "https://github.com/binkljinokef/tesla-stock"
   },
+  "browser-use/browser-use": {
+    "bucket": "evergreen",
+    "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
+    "full_name": "browser-use/browser-use",
+    "last_release_tag": "1.0.12",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 124141,
+    "score": 9,
+    "url": "https://github.com/browser-use/browser-use"
+  },
   "clipy-recorder/clipy": {
     "bucket": "personal",
     "description": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
@@ -48,6 +58,26 @@
     "last_shown_stars": 4354,
     "score": 8,
     "url": "https://github.com/clipy-recorder/clipy"
+  },
+  "codewithnitish01/openultron": {
+    "bucket": "mainstream",
+    "description": "Your own voice AI assistant for Windows and Android, for $0. Talk to it, or let Pilot use your PC or phone for you. Asks before anything risky. Free AI keys or fully offline. Open source, built on Stanford's OpenJarvis.",
+    "full_name": "codeWithNitish01/OpenUltron",
+    "last_release_tag": "android-v1.0.4-test",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 3138,
+    "score": 8,
+    "url": "https://github.com/codeWithNitish01/OpenUltron"
+  },
+  "danielmiessler/fabric": {
+    "bucket": "evergreen",
+    "description": "Fabric is an open-source framework for augmenting humans using AI. It provides a modular system for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.",
+    "full_name": "danielmiessler/Fabric",
+    "last_release_tag": "v1.4.625",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 45008,
+    "score": 9,
+    "url": "https://github.com/danielmiessler/fabric"
   },
   "debpalash/voicestudio": {
     "bucket": "mainstream",
@@ -88,6 +118,16 @@
     "last_shown_stars": 190,
     "score": 8,
     "url": "https://github.com/Fernandob1985/micro"
+  },
+  "germondai/trawl": {
+    "bucket": "personal",
+    "description": "Web scraping engine with apps for macOS, Windows, Linux and Android. CLI, TypeScript SDK, Docker, MCP and a FlareSolverr-compatible API.",
+    "full_name": "germondai/trawl",
+    "last_release_tag": "v2.0.1",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 1368,
+    "score": 7,
+    "url": "https://github.com/germondai/trawl"
   },
   "huskerminion/techo5": {
     "bucket": "personal",
@@ -139,6 +179,16 @@
     "score": 8,
     "url": "https://github.com/Leonxlnx/cinetic"
   },
+  "mr-karan/paraph": {
+    "bucket": "personal",
+    "description": "Google Docs-style collaboration for Markdown, self-hosted. Real-time co-editing, comments, suggest mode and approvals, with MCP for AI agents. One Rust binary.",
+    "full_name": "mr-karan/paraph",
+    "last_release_tag": "v0.3.3",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 104,
+    "score": 8,
+    "url": "https://github.com/mr-karan/paraph"
+  },
   "n8n-io/n8n": {
     "bucket": "evergreen",
     "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
@@ -148,6 +198,16 @@
     "last_shown_stars": 214809,
     "score": 9,
     "url": "https://github.com/n8n-io/n8n"
+  },
+  "nvidia/noca": {
+    "bucket": "mainstream",
+    "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+    "full_name": "NVIDIA/NOCA",
+    "last_release_tag": "v0.0.2-dev-v1",
+    "last_shown_at": "2026-12-23",
+    "last_shown_stars": 9099,
+    "score": 9,
+    "url": "https://github.com/NVIDIA/NOCA"
   },
   "ollama/ollama": {
     "bucket": "evergreen",
