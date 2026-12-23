@@ -100,18 +100,31 @@ class TelegramChannelDelivery:
         *,
         silent: bool = False,
         dry_run: bool = False,
+        reply_markup: dict | None = None,
     ) -> list[int]:
         message_ids: list[int] = []
         chunks = split_html_message(text)
         for idx, chunk in enumerate(chunks):
             chunk_silent = silent or (idx > 0)
+            is_last = idx == len(chunks) - 1
+            chunk_markup = reply_markup if is_last else None
             if dry_run:
                 flag = "SILENT" if chunk_silent else "NOTIFY"
                 print("=" * 60 + f" [{flag}]")
                 print(chunk)
+                if chunk_markup and "inline_keyboard" in chunk_markup:
+                    btns = [
+                        f"[{b.get('text')} -> {b.get('url')}]"
+                        for row in chunk_markup["inline_keyboard"]
+                        for b in row
+                    ]
+                    print("BUTTONS:", " ".join(btns))
                 message_ids.append(1000 + len(message_ids))
                 continue
-            msg_id = self._send_one(chunk, disable_notification=chunk_silent)
+            if chunk_markup is not None:
+                msg_id = self._send_one(chunk, disable_notification=chunk_silent, reply_markup=chunk_markup)
+            else:
+                msg_id = self._send_one(chunk, disable_notification=chunk_silent)
             message_ids.append(msg_id)
             time.sleep(0.8)
         return message_ids
@@ -145,32 +158,37 @@ class TelegramChannelDelivery:
             raise last_exc
         raise RuntimeError("Telegram sendMessage exhausted retries")
 
-    def _send_one(self, text: str, disable_notification: bool = False) -> int:
+    def _send_one(
+        self,
+        text: str,
+        disable_notification: bool = False,
+        reply_markup: dict | None = None,
+    ) -> int:
         if not self.bot_token or not self.channel_id:
             raise ValueError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL_ID must be set")
         url = f"https://api.telegram.org/bot{self.bot_token}/sendMessage"
-        resp = self._post_with_retries(
-            url,
-            {
-                "chat_id": self.channel_id,
-                "text": text,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": True,
-                "disable_notification": disable_notification,
-            },
-        )
+        payload: dict = {
+            "chat_id": self.channel_id,
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+            "disable_notification": disable_notification,
+        }
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        resp = self._post_with_retries(url, payload)
         if not resp.ok:
             logger.warning("Telegram HTML rejected (%s), retrying with link-preserving plain text", resp.text[:200])
             plain = html_to_link_preserving_plain(text)
-            resp2 = self._post_with_retries(
-                url,
-                {
-                    "chat_id": self.channel_id,
-                    "text": plain[:TELEGRAM_MAX_LEN],
-                    "disable_web_page_preview": True,
-                    "disable_notification": disable_notification,
-                },
-            )
+            fallback_payload: dict = {
+                "chat_id": self.channel_id,
+                "text": plain[:TELEGRAM_MAX_LEN],
+                "disable_web_page_preview": True,
+                "disable_notification": disable_notification,
+            }
+            if reply_markup:
+                fallback_payload["reply_markup"] = reply_markup
+            resp2 = self._post_with_retries(url, fallback_payload)
             resp2.raise_for_status()
             return int(resp2.json().get("result", {}).get("message_id", 0))
         return int(resp.json().get("result", {}).get("message_id", 0))

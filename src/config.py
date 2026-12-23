@@ -24,12 +24,15 @@ class Settings:
     data_dir: Path = field(default_factory=lambda: ROOT_DIR / "data")
     config_dir: Path = field(default_factory=lambda: ROOT_DIR / "config")
     prompts_dir: Path = field(default_factory=lambda: ROOT_DIR / "prompts")
+    docs_dir: Path = field(default_factory=lambda: ROOT_DIR / "docs")
 
     telegram_bot_token: str = ""
     telegram_channel_id: str = ""
     github_token: str = ""
     gemini_api_key: str = ""
     openrouter_api_key: str = ""
+    web_hub_url: str = ""
+    enable_telegraph: bool = True
 
     min_quality_score: int = 7
     dedup_days: int = 30
@@ -42,21 +45,39 @@ class Settings:
     max_personal: int = 4
     max_weekly_top: int = 10
     max_weekly_gems: int = 5
-    llm_batch_size: int = 3
+    llm_batch_size: int = 4
+
+    @staticmethod
+    def _infer_github_pages_url() -> str:
+        explicit = os.getenv("RADAR_WEB_URL", "").strip().rstrip("/")
+        if explicit:
+            return explicit
+        gh_repo = os.getenv("GITHUB_REPOSITORY", "").strip()
+        if "/" in gh_repo:
+            owner, repo = gh_repo.split("/", 1)
+            owner_l = owner.lower()
+            if repo.lower() == f"{owner_l}.github.io":
+                return f"https://{owner_l}.github.io"
+            return f"https://{owner_l}.github.io/{repo}"
+        return ""
 
     @classmethod
     def from_env(cls, root_dir: Path | None = None) -> "Settings":
         base = root_dir or ROOT_DIR
+        tg_flag = os.getenv("ENABLE_TELEGRAPH", "true").strip().lower() not in {"0", "false", "no"}
         return cls(
             root_dir=base,
             data_dir=base / "data",
             config_dir=base / "config",
             prompts_dir=base / "prompts",
+            docs_dir=base / "docs",
             telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN", "").strip(),
             telegram_channel_id=os.getenv("TELEGRAM_CHANNEL_ID", "").strip(),
             github_token=os.getenv("GITHUB_TOKEN", "").strip(),
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
             openrouter_api_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
+            web_hub_url=cls._infer_github_pages_url(),
+            enable_telegraph=tg_flag,
             min_quality_score=int(os.getenv("MIN_QUALITY_SCORE", "7")),
             dedup_days=int(os.getenv("DEDUP_DAYS", "30")),
             min_readme_chars=int(os.getenv("MIN_README_CHARS", "300")),

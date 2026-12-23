@@ -13,9 +13,14 @@ from src.models import CandidateDTO
 
 logger = logging.getLogger(__name__)
 
+PRIORITY_ECOSYSTEM_QUERIES: list[tuple[str, str, int]] = [
+    ("gemini OR gemini-live OR google-genai OR ai-studio", "Gemini Ecosystem", 15),
+    ("chatgpt OR openai OR skydive OR realtime-api", "ChatGPT & OpenAI", 15),
+    ("kimi OR moonshot-ai OR kimi-k2", "Kimi & Moonshot", 10),
+]
+
 DEFAULT_MAINSTREAM_QUERIES = [
     "llm OR ai-agent OR mcp-server",
-    "claude OR gemini OR chatgpt tool",
 ]
 
 _UNSAFE_QUERY_CHARS_RE = re.compile(r'["\':;\r\n]+')
@@ -104,17 +109,35 @@ def collect_topic_candidates(
     """Two-window search (fresh <=45d + rising <=180d) avoiding stale mega-repos and noisy sort=updated."""
     collected: list[CandidateDTO] = []
 
+    for q, label, stars_floor in PRIORITY_ECOSYSTEM_QUERIES:
+        try:
+            collected.extend(
+                search_repositories(
+                    q,
+                    github_token=github_token,
+                    days_created=45,
+                    days_pushed=12,
+                    min_stars=stars_floor,
+                    per_page=10,
+                    matched_topic=label,
+                    source="priority_ai_search",
+                )
+            )
+            time.sleep(pacing_seconds)
+        except Exception as exc:
+            logger.warning("Priority AI search failed for '%s': %s", q, exc)
+
     for q in DEFAULT_MAINSTREAM_QUERIES:
         try:
             collected.extend(
                 search_repositories(
                     q,
                     github_token=github_token,
-                    days_created=30,
-                    days_pushed=10,
-                    min_stars=50,
+                    days_created=21,
+                    days_pushed=7,
+                    min_stars=180,
                     per_page=10,
-                    matched_topic="AI Mainstream",
+                    matched_topic="AI Mega-Breakout",
                     source="mainstream_search",
                 )
             )

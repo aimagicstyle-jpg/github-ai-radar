@@ -70,9 +70,9 @@ class CascadeLLMClient:
     @staticmethod
     def _should_trip_circuit(exc: Exception) -> bool:
         if isinstance(exc, requests.HTTPError) and exc.response is not None:
-            return exc.response.status_code in (401, 403, 404, 429)
+            return exc.response.status_code in (400, 401, 403, 404, 429)
         text = str(exc).lower()
-        return any(tok in text for tok in ("429", "quota", "401", "403", "404", "not found"))
+        return any(tok in text for tok in ("429", "quota", "401", "403", "404", "not found", "location is not supported"))
 
     @staticmethod
     def _is_transient(exc: Exception) -> bool:
@@ -109,15 +109,17 @@ class CascadeLLMClient:
                 for attempt in range(2):
                     try:
                         self._pace()
-                        raw_text, usage = self._post_completion(
-                            base_url=provider["base_url"],
-                            api_key=api_key,
-                            model=model,
-                            system_prompt=system_prompt,
-                            user_payload=user_payload,
-                            extra_headers=provider.get("extra_headers") or {},
-                        )
-                        self._last_call_ts = time.monotonic()
+                        try:
+                            raw_text, usage = self._post_completion(
+                                base_url=provider["base_url"],
+                                api_key=api_key,
+                                model=model,
+                                system_prompt=system_prompt,
+                                user_payload=user_payload,
+                                extra_headers=provider.get("extra_headers") or {},
+                            )
+                        finally:
+                            self._last_call_ts = time.monotonic()
                         parsed_dict = extract_json_object(raw_text)
                         validated = response_model.model_validate(parsed_dict)
                         self.usage_log.append(
@@ -195,10 +197,18 @@ class CascadeLLMClient:
             ],
         }
         resp = requests.post(base_url, headers=headers, json=body, timeout=self.timeout)
-        if resp.status_code == 400 and "response_format" in resp.text:
+        if resp.status_code == 400 and "response_format" in body:
             body.pop("response_format", None)
             resp = requests.post(base_url, headers=headers, json=body, timeout=self.timeout)
         resp.raise_for_status()
         data = resp.json()
-        content = data["choices"][0]["message"]["content"]
-        return content, data.get("usage") or {}
+        choices = data.get("choices") or []
+        if not choices:
+            raise ValueError(f"Empty choices in LLM response: {str(data)[:200]}")
+        choice0 = choices[0]
+        content = (choice0.get("message") or {}).get("content")
+        if not content or not str(content).strip():
+            raise ValueError(f"Empty message content (finish_reason={choice0.get('finish_reason')})")
+        if choice0.get("finish_reason") == "length":
+            logger.warning("LLM output hit max_tokens (%d) on model=%s; JSON may be truncated", self.max_tokens, model)
+        return str(content), data.get("usage") or {}

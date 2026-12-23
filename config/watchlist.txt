@@ -5,14 +5,13 @@
 
 ollama/ollama
 open-webui/open-webui
+google-gemini/gemini-cli
 n8n-io/n8n
 langgenius/dify
 browser-use/browser-use
-cline/cline
-All-Hands-AI/OpenHands
+OpenHands/OpenHands
 ggml-org/llama.cpp
 modelcontextprotocol/servers
-continuedev/continue
 khoj-ai/khoj
 Comfy-Org/ComfyUI
 danielmiessler/fabric

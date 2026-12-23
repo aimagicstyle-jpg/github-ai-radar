@@ -6,6 +6,7 @@ import datetime as dt
 import io
 import json
 import sys
+import unittest
 import urllib.error
 from pathlib import Path
 
@@ -26,7 +27,12 @@ from src.filters.bonus_selector import (
     select_bonus_items,
     should_show_bonus_section,
 )
-from src.filters.track_filters import TrackFilterEngine, detect_onec_tags, select_topics_for_weekday
+from src.filters.track_filters import (
+    TrackFilterEngine,
+    detect_ai_ecosystem,
+    detect_onec_tags,
+    select_topics_for_weekday,
+)
 
 
 def run_all() -> None:
@@ -191,7 +197,26 @@ def run_all() -> None:
     assert len(merged) == 1 and merged[0]["track"] == "polygraphy", merged
     assert calls["n"] == total_q, f"Expected {total_q} calls, got {calls['n']}"
 
-    print(f"ALL v3.2 ADDON TESTS PASSED (10/10 groups; total isolated lane queries={total_q}).")
+    # 11. v3.3 Duet filters: Claude-only & macOS-only blocked; multi-AI (Gemini/ChatGPT/Kimi) & Windows pass
+    v_claude = engine.evaluate({"full_name": "org/claude-skills", "description": "Skills pack for Claude Code and Anthropic", "topics": ["claude-code"]})
+    assert not v_claude.allowed and v_claude.reason == "claude_only", v_claude
+
+    v_mac = engine.evaluate({"full_name": "org/freefall", "description": "Voice + screen agent for macOS that works with any model", "topics": []})
+    assert not v_mac.allowed and v_mac.reason == "macos_only", v_mac
+
+    v_win_multi = engine.evaluate({"full_name": "org/opensky", "description": "OpenAI Skydive alternative for macOS, Windows and Linux with Gemini Live and Claude support", "topics": []})
+    assert v_win_multi.allowed, v_win_multi
+    assert detect_ai_ecosystem({"full_name": "moonshot/kimi-win", "description": "Kimi k2 desktop agent for Windows 11"}) == "kimi"
+
+    v_ru_noise = engine.evaluate({"full_name": "stu/ru-diplom", "description": "Дипломная работа на Python", "topics": ["russian"]}, track="ru")
+    assert not v_ru_noise.allowed and v_ru_noise.reason == "ru_noise", v_ru_noise
+
+    print(f"ALL v3.2/v3.3 ADDON TESTS PASSED (11/11 groups; total isolated lane queries={total_q}).")
+
+
+class TestV32Addon(unittest.TestCase):
+    def test_v32_addon_suite(self) -> None:
+        run_all()
 
 
 if __name__ == "__main__":

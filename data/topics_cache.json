@@ -1,58 +1,66 @@
 {
-  "Автоматизация рутины и личные сценарии продуктивности": {
-    "hash": "41b1c3c69ea23e52",
+  "Автоматизация рутины и личные сценарии продуктивности на Windows и Android": {
+    "hash": "91dbf5cbe1993202",
     "queries": [
-      "personal automation script",
-      "productivity tools workflow",
-      "routine task automation"
+      "windows automation tool productivity",
+      "workflow automation cli desktop",
+      "personal assistant local ai"
     ],
     "stop_words": [
-      "enterprise",
-      "corporate",
-      "business",
-      "commercial"
+      "homework",
+      "coursework",
+      "boilerplate"
     ]
   },
-  "Аналитика данных, работа с документами и таблицами": {
-    "hash": "e74e15fa9217451e",
+  "Аналитика данных, работа с документами, PDF и таблицами": {
+    "hash": "dcc58220fa547ebc",
     "queries": [
-      "data analysis tool",
-      "spreadsheet processing python",
-      "document parser automation"
+      "pdf parser markdown ocr",
+      "spreadsheet excel automation python",
+      "document extraction rag local"
     ],
     "stop_words": [
-      "bigdata",
-      "enterprise",
       "hadoop",
-      "oracle"
+      "spark-cluster",
+      "homework"
     ]
   },
   "Здоровье, сон, трекинг нагрузок и биометрия": {
     "hash": "b6f1bc549d22eaa4",
     "queries": [
-      "health tracking dashboard",
-      "sleep tracker app",
-      "biometric data analysis"
+      "health tracking wearable dashboard",
+      "sleep fitness tracker self-hosted",
+      "quantified-self biometrics app"
     ],
     "stop_words": [
       "hospital",
       "clinical",
-      "pharmaceutical",
-      "medical"
+      "pathology"
     ]
   },
-  "Личное использование ИИ, агенты и расширения для Gemini, ChatGPT, Claude": {
-    "hash": "a5481c915fe3808b",
+  "Инструменты, агенты, плагины и интеграции для Gemini, ChatGPT и Kimi (Moonshot AI)": {
+    "hash": "7181af4bb6cd5c4f",
     "queries": [
-      "chatgpt chrome extension",
-      "ai agent python assistant",
-      "claude gemini wrapper"
+      "gemini agent OR gemini-live OR google-genai",
+      "chatgpt desktop OR openai agent tool",
+      "kimi OR moonshot-ai OR kimi-k2"
     ],
     "stop_words": [
-      "enterprise",
-      "corporate",
-      "commercial",
-      "marketing"
+      "homework",
+      "coursework",
+      "leetcode"
+    ]
+  },
+  "Управление компьютером Windows голосом и без мыши, экранные ИИ-агенты и клоны OpenAI Skydive": {
+    "hash": "352a9b7b2176f8b8",
+    "queries": [
+      "skydive OR voice desktop agent windows",
+      "computer-use windows OR screen agent",
+      "voice control desktop llm"
+    ],
+    "stop_words": [
+      "homework",
+      "game-cheat"
     ]
   }
 }

@@ -210,8 +210,8 @@ def _parse_repo_node(base: CandidateDTO, node: dict[str, Any] | None) -> RepoDet
             "created_at": (node.get("createdAt") or base.created_at)[:10],
             "pushed_at": (node.get("pushedAt") or base.pushed_at)[:10],
             "topics": topics or base.topics,
-            "latest_release": releases[0].tag_name if releases else base.latest_release,
-            "latest_release_date": releases[0].published_at if releases else base.latest_release_date,
+            "latest_release": base.latest_release or (releases[0].tag_name if releases else ""),
+            "latest_release_date": base.latest_release_date or (releases[0].published_at if releases else ""),
         }
     )
 

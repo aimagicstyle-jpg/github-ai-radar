@@ -7,9 +7,14 @@ from collections import defaultdict
 from datetime import date
 from typing import Any
 
+from src.filters.track_filters import PRIORITY_ECOSYSTEM_PATTERNS, TrackFilterEngine
 from src.models import CandidateDTO
 
-_AWESOME_NAME_RE = re.compile(r"(^|/)(awesome[-_]|curated[-_]|roadmap)", re.IGNORECASE)
+_AWESOME_NAME_RE = re.compile(
+    r"(^|/)(awesome[-_]|curated[-_]|roadmap)|[-_]awesome([-_]|$)",
+    re.IGNORECASE,
+)
+_NSFW_SPAM_RE = re.compile(r"\bnsfw\b|top-nsfw|uncensored\s+images\s+and\s+videos", re.IGNORECASE)
 _AWESOME_TOPICS = {
     "awesome",
     "awesome-list",
@@ -73,6 +78,7 @@ def merge_candidates(candidates: list[CandidateDTO]) -> list[CandidateDTO]:
 def is_low_signal(
     candidate: CandidateDTO,
     stop_words_by_topic: dict[str, set[str]] | None = None,
+    track_engine: TrackFilterEngine | None = None,
 ) -> tuple[bool, str]:
     if candidate.is_archived:
         return True, "archived"
@@ -81,7 +87,20 @@ def is_low_signal(
     desc = (candidate.description or "").strip()
     if len(desc) < 15:
         return True, "missing_or_short_description"
-    if is_predominantly_cjk(desc):
+    if _NSFW_SPAM_RE.search(f"{candidate.full_name} {desc}"):
+        return True, "nsfw_spam"
+    if (
+        candidate.created_at
+        and candidate.stars >= 100
+        and candidate.forks == 0
+        and candidate.open_issues == 0
+        and candidate.stars_today == 0
+        and candidate.hn_points == 0
+    ):
+        return True, "suspicious_zero_forks_spam"
+
+    is_kimi = bool(re.search(PRIORITY_ECOSYSTEM_PATTERNS["kimi"], f"{candidate.full_name} {desc}", re.IGNORECASE))
+    if not is_kimi and is_predominantly_cjk(desc):
         return True, "cjk_only_description"
     if _AWESOME_NAME_RE.search(candidate.full_name):
         return True, "awesome_list_name"
@@ -89,6 +108,12 @@ def is_low_signal(
     if repo_topics & _AWESOME_TOPICS and not candidate.language:
         return True, "curated_list_without_code"
 
+    if track_engine is not None:
+        verdict = track_engine.evaluate(candidate, track=candidate.track or "global")
+        if not verdict.allowed:
+            return True, verdict.reason
+
+    _BROAD_STOP_WORDS_BAN = {"business", "commercial", "enterprise", "company", "office"}
     if (
         stop_words_by_topic
         and candidate.source == "personal_search"
@@ -96,8 +121,8 @@ def is_low_signal(
     ):
         haystack = f"{candidate.full_name} {desc} {' '.join(candidate.topics)}"
         for sw in stop_words_by_topic[candidate.matched_topic]:
-            sw_clean = sw.strip()
-            if len(sw_clean) < 3:
+            sw_clean = sw.strip().lower()
+            if len(sw_clean) < 3 or sw_clean in _BROAD_STOP_WORDS_BAN:
                 continue
             if re.search(rf"\b{re.escape(sw_clean)}\b", haystack, re.IGNORECASE):
                 return True, f"stop_word:{sw_clean}"
@@ -126,6 +151,10 @@ def is_recently_shown(
     if days_ago >= dedup_days:
         return False, ""
 
+    # Hard minimum 10-day cooldown prevents rapid-tag repos (v22 -> v23) from repeating every 48h
+    if days_ago < 10:
+        return True, f"shown_{days_ago}d_ago_cooldown"
+
     prev_major = _extract_major(record.get("last_release_tag", ""))
     curr_major = _extract_major(candidate.latest_release)
     if prev_major is not None and curr_major is not None and curr_major > prev_major:
@@ -145,11 +174,13 @@ def filter_candidates(
     today: date,
     dedup_days: int = 30,
     stop_words_by_topic: dict[str, set[str]] | None = None,
+    track_engine: TrackFilterEngine | None = None,
 ) -> list[CandidateDTO]:
+    engine = track_engine or TrackFilterEngine()
     merged = merge_candidates(candidates)
     kept: list[CandidateDTO] = []
     for c in merged:
-        low, _ = is_low_signal(c, stop_words_by_topic=stop_words_by_topic)
+        low, _ = is_low_signal(c, stop_words_by_topic=stop_words_by_topic, track_engine=engine)
         if low:
             continue
         dup, _ = is_recently_shown(c, history=history, today=today, dedup_days=dedup_days)

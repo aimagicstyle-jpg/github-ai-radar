@@ -1,11 +1,20 @@
-name: Daily GitHub AI Radar
+name: GitHub AI Radar (Daily & Sunday Duet)
 
 on:
   schedule:
-    - cron: '17 3 * * 1-6'   # 06:17 МСК — основной запуск (вне пика)
-    - cron: '19 4 * * 1-6'   # 07:19 МСК — страховка, если первый слот пропустится
+    - cron: '47 1 * * 1-6'   # Пн–Сб: старт ~04:47 МСК (с учётом очереди GitHub приходит к ~06:30–07:00 МСК)
+    - cron: '17 4 * * 0'     # Вс: ненавязчивая карточка-приглашение «Топ-10 выживших хитов недели» к утреннему кофе
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Режим выпуска (auto = Пн-Сб дневной, Вс недельный)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - daily
+          - weekly
       dry_run:
         description: 'Тестовый прогон без отправки в Telegram'
         required: false
@@ -25,9 +34,9 @@ permissions:
   contents: write
 
 jobs:
-  run-daily:
+  run-radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,7 +50,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run daily radar
+      - name: Run radar pipeline
         id: radar_step
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -49,34 +58,49 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RADAR_WEB_URL: ${{ vars.RADAR_WEB_URL }}
         run: |
-          FLAGS="--mode daily"
+          REQ_MODE="${{ inputs.mode }}"
+          if [ -z "$REQ_MODE" ] || [ "$REQ_MODE" = "auto" ]; then
+            DOW=$(TZ=Europe/Moscow date +%u)
+            if [ "$DOW" = "7" ]; then
+              MODE="weekly"
+            else
+              MODE="daily"
+            fi
+          else
+            MODE="$REQ_MODE"
+          fi
+          FLAGS="--mode $MODE"
           if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
           if [ "${{ inputs.force }}" = "true" ]; then FLAGS="$FLAGS --force"; fi
+          echo "Running GitHub AI Radar with flags: $FLAGS"
           python -m src.run $FLAGS
 
-      - name: Commit updated JSON state
+      - name: Commit updated state and Web Hub
         id: commit_step
         if: github.event_name == 'schedule' || inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.json
+          git add data/*.json docs/
           if git diff --cached --quiet; then
-            echo "No state changes to commit"
+            echo "No state or Web Hub changes to commit"
             exit 0
           fi
-          git commit -m "chore: update daily radar state [skip ci]"
+          git commit -m "chore: update radar state and web hub [skip ci]"
           PUSHED=0
           for i in 1 2 3; do
-            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"; then
+            if git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"; then
               PUSHED=1
               break
             fi
+            git rebase --abort 2>/dev/null || true
             sleep 3
           done
           if [ "$PUSHED" -ne 1 ]; then
-            echo "ERROR: Failed to push updated JSON state after 3 attempts"
+            echo "ERROR: Failed to push updated state after 3 attempts"
             exit 1
           fi
 
@@ -89,11 +113,11 @@ jobs:
         run: |
           RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           if [ "$COMMIT_OUTCOME" = "failure" ]; then
-            NOTE="Посты уже могли уйти в канал, но не сохранился файл состояния в Git (не перезапускайте без проверки, чтобы не было дубля)."
+            NOTE="Пост уже мог уйти в канал, но не сохранились файлы состояния в Git (не перезапускайте без проверки, чтобы не было дубля)."
           else
-            NOTE="Сбой произошёл на этапе сбора или анализа. Проверьте лог запуска."
+            NOTE="Сбой произошёл на этапе сбора или ИИ-анализа. Проверьте лог запуска."
           fi
-          MSG=$'⚠️ <b>GitHub AI Radar (утренний выпуск) завершился с ошибкой.</b>\n'"${NOTE}"$'\nЛог: <a href="'"${RUN_URL}"$'">Открыть Actions</a>'
+          MSG=$'⚠️ <b>GitHub AI Radar завершился с ошибкой.</b>\n'"${NOTE}"$'\nЛог: <a href="'"${RUN_URL}"$'">Открыть Actions</a>'
           curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d "chat_id=${TELEGRAM_CHANNEL_ID}" \
             -d "parse_mode=HTML" \

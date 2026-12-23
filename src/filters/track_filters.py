@@ -95,6 +95,33 @@ POLYGRAPHY_FALSE_POSITIVE_PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("photo-diy", r"3d[-\s]?model|octoprint|slicer"),
 )
 
+# Priority AI ecosystems (user focus: Gemini, ChatGPT/OpenAI, Kimi/Moonshot)
+PRIORITY_ECOSYSTEM_PATTERNS: Dict[str, str] = {
+    "gemini": r"\bgemini\b|google[-\s]?genai|ai[-\s]?studio",
+    "chatgpt": r"\bchatgpt\b|\bopenai\b|\bskydive\b|realtime[-\s]?api|\bcodex\b",
+    "kimi": r"\bkimi\b|\bmoonshot\b|kimi[-\s]?k2",
+}
+
+CLAUDE_ONLY_RE = re.compile(r"\bclaude\b|\banthropic\b|claude[-\s]?code", re.IGNORECASE)
+CLAUDE_COEXIST_ALLOW_RE = re.compile(
+    r"\bgemini\b|\bchatgpt\b|\bopenai\b|\bcodex\b|\bkimi\b|\bmoonshot\b|\bollama\b|\bopenrouter\b|multi[-\s]?model|any\s+model",
+    re.IGNORECASE,
+)
+
+MACOS_ONLY_RE = re.compile(
+    r"\bfor\s+macos\b|\bmacos[-\s]only\b|\bmacos\s+menu\s*bar\b|meta's\s+macos|\bapple\s+silicon\s+only\b|\bios[-\s]only\b|\bfor\s+ios\b",
+    re.IGNORECASE,
+)
+WINDOWS_OR_CROSS_RE = re.compile(
+    r"\bwindows\b|\bwin10\b|\bwin11\b|\bcross[-\s]platform\b|\bmulti[-\s]platform\b|\blinux\b|\bandroid\b",
+    re.IGNORECASE,
+)
+
+WESTERN_HARDWARE_NOISE_RE = re.compile(
+    r"\becho\s+show\b|\bamazon\s+echo\b|\bps5\b.*\bjailbreak\b|\bjailbreak\b.*\bps5\b|\b50\+\s+us/uk/au\b",
+    re.IGNORECASE,
+)
+
 # Unicode ranges considered "foreign non-Latin / non-Cyrillic scripts"
 FOREIGN_SCRIPT_RANGES = (
     (0x4E00, 0x9FFF),  # CJK Unified Ideographs
@@ -201,6 +228,17 @@ def detect_onec_tags(repo: Any, readme_text: str = "") -> Tuple[str, ...]:
     return tuple(tags)
 
 
+def detect_ai_ecosystem(repo: Any, readme_text: str = "") -> str:
+    meta_text, _ = _extract_metadata_text(repo)
+    sample = f"{meta_text} {readme_text[:1200].lower()}"
+    matched = [
+        eco for eco, pat in PRIORITY_ECOSYSTEM_PATTERNS.items() if re.search(pat, sample, re.IGNORECASE)
+    ]
+    if len(matched) > 1:
+        return "multi"
+    return matched[0] if matched else ""
+
+
 def _has_strong_polygraphy_signal(meta_text: str, readme_head: str = "") -> bool:
     sample = f"{meta_text} {readme_head[:1000].lower()}"
     return any(re.search(pat, sample, re.IGNORECASE) for pat in ONEC_TAG_PATTERNS["polygraphy"])
@@ -303,11 +341,34 @@ class TrackFilterEngine:
                 tags = ("polygraphy",) + tags
             return FilterVerdict(allowed=True, reason="ok", onec_tags=tags)
 
-        # 4. Global lane: regional stoplist (metadata-only) + foreign script check
-        if track == "global":
+        # 4. Russian lane: cut coursework/test-tasks + foreign script spam tagged 'russian'
+        if track == "ru":
+            for marker in ONEC_NOISE_SUBSTRINGS:
+                if marker in meta_text:
+                    return FilterVerdict(allowed=False, reason="ru_noise", matched_term=marker.strip())
+            if MACOS_ONLY_RE.search(meta_text) and not WINDOWS_OR_CROSS_RE.search(meta_text):
+                return FilterVerdict(allowed=False, reason="macos_only")
             reg_verdict = self._check_foreign_and_regional(repo, meta_text, topics, readme_text, has_en_readme)
             if reg_verdict is not None:
                 return reg_verdict
+
+        # 5. Global lane: regional stoplist + foreign script (with Kimi grace) + no Claude-only / macOS-only / Western hardware
+        if track == "global":
+            is_kimi = bool(re.search(PRIORITY_ECOSYSTEM_PATTERNS["kimi"], meta_text, re.IGNORECASE))
+            if CLAUDE_ONLY_RE.search(meta_text) and not CLAUDE_COEXIST_ALLOW_RE.search(meta_text):
+                return FilterVerdict(allowed=False, reason="claude_only")
+            if MACOS_ONLY_RE.search(meta_text) and not WINDOWS_OR_CROSS_RE.search(meta_text):
+                return FilterVerdict(allowed=False, reason="macos_only")
+            if WESTERN_HARDWARE_NOISE_RE.search(meta_text):
+                return FilterVerdict(allowed=False, reason="western_hardware")
+            if is_kimi:
+                matched_regional = _match_any_term(meta_text, topics, self.regional_terms)
+                if matched_regional:
+                    return FilterVerdict(allowed=False, reason="regional_only", matched_term=matched_regional)
+            else:
+                reg_verdict = self._check_foreign_and_regional(repo, meta_text, topics, readme_text, has_en_readme)
+                if reg_verdict is not None:
+                    return reg_verdict
 
         return FilterVerdict(allowed=True, reason="ok", onec_tags=detect_onec_tags(repo, readme_text))
 
@@ -319,11 +380,19 @@ def select_topics_for_weekday(
 ) -> Dict[str, Any]:
     """
     Returns rotation dict for weekday_int (0=Mon .. 5=Sat).
-    Respects meta.enabled (False by default in v3.2 until the user decides to turn rotation on).
+    Respects meta.enabled and v32_settings.json -> topic_rotation.use_weekly_rotation.
     """
-    data = json.loads(Path(rotation_path).read_text(encoding="utf-8"))
+    rot_file = Path(rotation_path)
+    data = json.loads(rot_file.read_text(encoding="utf-8"))
     meta = data.get("meta", {})
     enabled = bool(meta.get("enabled", False))
+    v32_path = rot_file.parent / "v32_settings.json"
+    if not enabled and v32_path.exists():
+        try:
+            v32_data = json.loads(v32_path.read_text(encoding="utf-8"))
+            enabled = bool(v32_data.get("topic_rotation", {}).get("use_weekly_rotation", False))
+        except Exception:
+            pass
     if not enabled and not ignore_enabled_flag:
         return {
             "enabled": False,

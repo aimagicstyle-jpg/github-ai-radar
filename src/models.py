@@ -1,4 +1,4 @@
-"""Core data contracts shared across collectors, momentum scoring, filters, LLM, and delivery."""
+"""Core data contracts shared across collectors, momentum scoring, filters, LLM, Web Hub, Telegraph, and delivery."""
 
 from __future__ import annotations
 
@@ -28,6 +28,11 @@ class CandidateDTO(BaseModel):
     hn_points: int = 0
     momentum_score: float = 0.0
     stars_per_day: float = 0.0
+    track: str = "global"
+    onec_tags: list[str] = Field(default_factory=list)
+    ai_ecosystem: str = ""
+    reality_badge: str = ""
+    trend_cluster: str = ""
 
 
 class ReleaseInfo(BaseModel):
@@ -54,10 +59,12 @@ class RepoDetails(BaseModel):
 
 class TriageSelection(BaseModel):
     full_name: str
-    bucket: Literal["mainstream", "personal", "evergreen"]
+    bucket: Literal["mainstream", "personal", "evergreen", "bonus"]
     score: int = Field(ge=1, le=10)
     maturity_label: Literal["Новинка", "Активный рост", "Крупное обновление", "Золотой фонд"]
     reason: str = ""
+    track: str = "global"
+    onec_tags: list[str] = Field(default_factory=list)
 
 
 class TriageResponse(BaseModel):
@@ -65,22 +72,34 @@ class TriageResponse(BaseModel):
 
 
 class DossierContent(BaseModel):
-    why_useful: str
-    setup_and_cost: str
-    feedback_from_issues: str
-    releases_and_alternatives: str
+    why_useful: str = ""
+    setup_and_cost: str = ""
+    feedback_from_issues: str = ""
+    releases_and_alternatives: str = ""
+    how_it_works_steps: list[str] = Field(default_factory=list)
+    under_the_hood: str = ""
+    practical_scenario: str = ""
+    windows_quickstart: str = ""
+    honest_drawbacks: str = ""
+    alternatives_diff: str = ""
 
 
 class AnalyzedProject(BaseModel):
     full_name: str
-    essence: str
-    benefit: str
-    entry_barrier: str
-    dossier: DossierContent
+    essence: str = ""
+    benefit: str = ""
+    entry_barrier: str = ""
+    one_liner: str = ""
+    tech_mechanism: str = ""
+    why_trending: str = ""
+    windows_support: str = ""
+    rf_access: str = ""
+    dossier: DossierContent = Field(default_factory=DossierContent)
 
 
 class BatchDigestResponse(BaseModel):
     highlights_30s: str = ""
+    trend_battle: str = ""
     items: list[AnalyzedProject] = Field(default_factory=list)
 
 
@@ -88,10 +107,13 @@ class WeeklyProjectReview(BaseModel):
     full_name: str
     status_note: str
     essence: str
-    entry_barrier: str
-    quick_dossier: str
+    entry_barrier: str = ""
+    quick_dossier: str = ""
+    verdict_badge: str = ""
+    windows_quickstart: str = ""
 
 
 class WeeklyBatchResponse(BaseModel):
     section_intro: str = ""
+    top_takeaways: list[str] = Field(default_factory=list)
     items: list[WeeklyProjectReview] = Field(default_factory=list)

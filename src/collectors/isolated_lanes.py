@@ -63,12 +63,13 @@ def normalize_search_item(item: Dict[str, Any], track: str) -> Dict[str, Any]:
         "url": item.get("html_url", ""),
         "description": item.get("description") or "",
         "language": item.get("language") or "",
+        "license_spdx": ((item.get("license") or {}).get("spdx_id") or "") if isinstance(item.get("license"), dict) else "",
         "topics": item.get("topics") or [],
         "stars": int(item.get("stargazers_count", 0)),
         "forks": int(item.get("forks_count", 0)),
         "open_issues": int(item.get("open_issues_count", 0)),
-        "created_at": item.get("created_at", ""),
-        "pushed_at": item.get("pushed_at", ""),
+        "created_at": (item.get("created_at") or "")[:10],
+        "pushed_at": (item.get("pushed_at") or "")[:10],
         "source": f"github_search_{track}",
         "track": track,
     }
@@ -95,6 +96,7 @@ def collect_lane(
     per_page: Optional[int] = None,
     pacing_seconds: float = 2.6,
     fetcher: Optional[Callable[[str, Optional[str]], Dict[str, Any]]] = None,
+    today: Optional[dt.date] = None,
 ) -> List[Dict[str, Any]]:
     """
     Collects deduplicated candidates for track in {"ru", "1c", "polygraphy"}.
@@ -119,7 +121,7 @@ def collect_lane(
     for idx, raw_q in enumerate(queries):
         if idx > 0 and pacing_seconds > 0:
             time.sleep(pacing_seconds)
-        full_q = build_search_query(raw_q, min_stars=stars_floor, lookback_days=days_back)
+        full_q = build_search_query(raw_q, min_stars=stars_floor, lookback_days=days_back, today=today)
         params = urllib.parse.urlencode({"q": full_q, "sort": "updated", "order": "desc", "per_page": limit})
         url = f"https://api.github.com/search/repositories?{params}"
         try:
@@ -127,8 +129,14 @@ def collect_lane(
         except urllib.error.HTTPError as exc:
             logger.warning("Lane '%s' query failed (HTTP %s): %s", track, exc.code, raw_q)
             if exc.code in (403, 429):
-                logger.warning("Rate limit reached for lane '%s', stopping further queries.", track)
-                break
+                reset_hdr = exc.headers.get("X-RateLimit-Reset") if exc.headers else None
+                if reset_hdr and str(reset_hdr).isdigit() and pacing_seconds > 0:
+                    wait = max(1, min(65, int(reset_hdr) - int(time.time()) + 2))
+                    logger.warning("Rate limit on lane '%s'; sleeping %ds until reset", track, wait)
+                    time.sleep(wait)
+                else:
+                    logger.warning("Rate limit reached for lane '%s', stopping further queries.", track)
+                    break
             continue
         except Exception as exc:
             logger.warning("Lane '%s' query failed (%s): %s", track, exc, raw_q)
@@ -147,6 +155,7 @@ def collect_all_bonus_lanes(
     token: Optional[str] = None,
     pacing_seconds: Optional[float] = None,
     fetcher: Optional[Callable[[str, Optional[str]], Dict[str, Any]]] = None,
+    today: Optional[dt.date] = None,
 ) -> List[Dict[str, Any]]:
     """
     Convenience wrapper collecting polygraphy -> 1c -> ru with cross-lane deduplication
@@ -160,7 +169,14 @@ def collect_all_bonus_lanes(
             continue
         if idx > 0 and pace > 0:
             time.sleep(pace)
-        items = collect_lane(lane, config_dir=config_dir, token=token, pacing_seconds=pace, fetcher=fetcher)
+        items = collect_lane(
+            lane,
+            config_dir=config_dir,
+            token=token,
+            pacing_seconds=pace,
+            fetcher=fetcher,
+            today=today,
+        )
         for item in items:
             key = item["full_name"].lower()
             if key and key not in merged:

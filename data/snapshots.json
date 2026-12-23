@@ -148,55 +148,6 @@
       "url": "https://github.com/beautifulrem/tdl-next"
     }
   },
-  "binkljinokef/tesla-stock": {
-    "2026-12-20": {
-      "description": "tesla stock analysis CLI: open-source Python tool for TSLA price action, RSI(14), SMA20/50, annualised volatility and max drawdown from bundled daily OHLCV data. Works with --csv on any ticker.",
-      "forks": 8,
-      "full_name": "binkljinokef/tesla-stock",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 107,
-      "url": "https://github.com/binkljinokef/tesla-stock"
-    }
-  },
-  "bit-group61/global-mapper": {
-    "2026-12-20": {
-      "description": "Blue Marble Geographics offers Global Mapper as a GIS data conversion and mapping tool for Windows users, with terrain analysis and format support across vector and raster datasets.",
-      "forks": 0,
-      "full_name": "Bit-group61/global-mapper",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 188,
-      "url": "https://github.com/Bit-group61/global-mapper"
-    },
-    "2026-12-21": {
-      "description": "Blue Marble Geographics offers Global Mapper as a GIS data conversion and mapping tool for Windows users, with terrain analysis and format support across vector and raster datasets.",
-      "forks": 0,
-      "full_name": "Bit-group61/global-mapper",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 188,
-      "url": "https://github.com/Bit-group61/global-mapper"
-    },
-    "2026-12-22": {
-      "description": "Blue Marble Geographics offers Global Mapper as a GIS data conversion and mapping tool for Windows users, with terrain analysis and format support across vector and raster datasets.",
-      "forks": 0,
-      "full_name": "Bit-group61/global-mapper",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 188,
-      "url": "https://github.com/Bit-group61/global-mapper"
-    },
-    "2026-12-23": {
-      "description": "Blue Marble Geographics offers Global Mapper as a GIS data conversion and mapping tool for Windows users, with terrain analysis and format support across vector and raster datasets.",
-      "forks": 0,
-      "full_name": "Bit-group61/global-mapper",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 188,
-      "url": "https://github.com/Bit-group61/global-mapper"
-    }
-  },
   "bndrwe/bob": {
     "2026-12-22": {
       "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
@@ -215,17 +166,6 @@
       "open_issues": 46,
       "stars": 3089,
       "url": "https://github.com/Bndrwe/bob"
-    }
-  },
-  "cicinauramaya/nemesiis-mitigation": {
-    "2026-12-23": {
-      "description": "Automated mitigation, hardening, and remediation tool to protect Microsoft IIS and ASP.NET servers against the NemesIIS (CVE-2026-142748) RCE vulnerability.",
-      "forks": 0,
-      "full_name": "cicinauramaya/NemesIIS-Mitigation",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 493,
-      "url": "https://github.com/cicinauramaya/NemesIIS-Mitigation"
     }
   },
   "clipy-recorder/clipy": {
@@ -288,26 +228,6 @@
       "url": "https://github.com/Covex-Code/covex-neuron"
     }
   },
-  "day50-dev/unrefuse": {
-    "2026-12-22": {
-      "description": "Pi, Claude Code and OpenCode plugin that automates switching when you hit refusals, with an optional confirmation. ",
-      "forks": 0,
-      "full_name": "day50-dev/unrefuse",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 6,
-      "url": "https://github.com/day50-dev/unrefuse"
-    },
-    "2026-12-23": {
-      "description": "Pi, Claude Code and OpenCode plugin that automates switching when you hit refusals, with an optional confirmation. ",
-      "forks": 1,
-      "full_name": "day50-dev/unrefuse",
-      "latest_release": "",
-      "open_issues": 1,
-      "stars": 63,
-      "url": "https://github.com/day50-dev/unrefuse"
-    }
-  },
   "debpalash/voicestudio": {
     "2026-12-20": {
       "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
@@ -317,44 +237,6 @@
       "open_issues": 49,
       "stars": 130981,
       "url": "https://github.com/debpalash/VoiceStudio"
-    }
-  },
-  "debram1999/jmp-pro": {
-    "2026-12-20": {
-      "description": "Jmp Pro is statistical discovery software from JMP, a SAS company, used for data analysis and visualization on Windows, with custom DOE design and predictive modeling tools.",
-      "forks": 0,
-      "full_name": "debram1999/jmp-pro",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/debram1999/jmp-pro"
-    },
-    "2026-12-21": {
-      "description": "Jmp Pro is statistical discovery software from JMP, a SAS company, used for data analysis and visualization on Windows, with custom DOE design and predictive modeling tools.",
-      "forks": 0,
-      "full_name": "debram1999/jmp-pro",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/debram1999/jmp-pro"
-    },
-    "2026-12-22": {
-      "description": "Jmp Pro is statistical discovery software from JMP, a SAS company, used for data analysis and visualization on Windows, with custom DOE design and predictive modeling tools.",
-      "forks": 0,
-      "full_name": "debram1999/jmp-pro",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/debram1999/jmp-pro"
-    },
-    "2026-12-23": {
-      "description": "Jmp Pro is statistical discovery software from JMP, a SAS company, used for data analysis and visualization on Windows, with custom DOE design and predictive modeling tools.",
-      "forks": 0,
-      "full_name": "debram1999/jmp-pro",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/debram1999/jmp-pro"
     }
   },
   "deepseek-ai/3fs": {
@@ -497,44 +379,6 @@
       "url": "https://github.com/gianklug/esp-dect"
     }
   },
-  "facebookincubator/origami-oss": {
-    "2026-12-20": {
-      "description": "Origami Open Source Software repository. Origami Studio is Meta's macOS design and prototyping tool for turning interface ideas into interactive experiences. Its purpose is to help designers explore, demonstrate and test how a product should behave o",
-      "forks": 49,
-      "full_name": "facebookincubator/origami-oss",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 621,
-      "url": "https://github.com/facebookincubator/origami-oss"
-    },
-    "2026-12-21": {
-      "description": "Origami Open Source Software repository. Origami Studio is Meta's macOS design and prototyping tool for turning interface ideas into interactive experiences. Its purpose is to help designers explore, demonstrate and test how a product should behave o",
-      "forks": 52,
-      "full_name": "facebookincubator/origami-oss",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 637,
-      "url": "https://github.com/facebookincubator/origami-oss"
-    },
-    "2026-12-22": {
-      "description": "Origami Open Source Software repository. Origami Studio is Meta's macOS design and prototyping tool for turning interface ideas into interactive experiences. Its purpose is to help designers explore, demonstrate and test how a product should behave o",
-      "forks": 54,
-      "full_name": "facebookincubator/origami-oss",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 660,
-      "url": "https://github.com/facebookincubator/origami-oss"
-    },
-    "2026-12-23": {
-      "description": "Origami Open Source Software repository. Origami Studio is Meta's macOS design and prototyping tool for turning interface ideas into interactive experiences. Its purpose is to help designers explore, demonstrate and test how a product should behave o",
-      "forks": 55,
-      "full_name": "facebookincubator/origami-oss",
-      "latest_release": "",
-      "open_issues": 1,
-      "stars": 667,
-      "url": "https://github.com/facebookincubator/origami-oss"
-    }
-  },
   "fastrepl/anarlog": {
     "2026-12-20": {
       "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
@@ -544,17 +388,6 @@
       "open_issues": 0,
       "stars": 11470,
       "url": "https://github.com/fastrepl/anarlog"
-    }
-  },
-  "fernandob1985/micro": {
-    "2026-12-20": {
-      "description": "Tracks activity, calories and sleep with a minimalist interface in the Windows fitness app Micro.",
-      "forks": 0,
-      "full_name": "Fernandob1985/micro",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 190,
-      "url": "https://github.com/Fernandob1985/micro"
     }
   },
   "future-agi/omega": {
@@ -679,35 +512,6 @@
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     }
   },
-  "hitxueliang/cancel-without-pain": {
-    "2026-12-20": {
-      "description": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
-      "forks": 4,
-      "full_name": "hitxueliang/cancel-without-pain",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 53,
-      "url": "https://github.com/hitxueliang/cancel-without-pain"
-    },
-    "2026-12-21": {
-      "description": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
-      "forks": 14,
-      "full_name": "hitxueliang/cancel-without-pain",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 180,
-      "url": "https://github.com/hitxueliang/cancel-without-pain"
-    },
-    "2026-12-22": {
-      "description": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
-      "forks": 17,
-      "full_name": "hitxueliang/cancel-without-pain",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 231,
-      "url": "https://github.com/hitxueliang/cancel-without-pain"
-    }
-  },
   "hiveforensics-ai/knolo-core": {
     "2026-12-20": {
       "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
@@ -735,26 +539,6 @@
       "open_issues": 40,
       "stars": 1251,
       "url": "https://github.com/HiveForensics-AI/knolo-core"
-    }
-  },
-  "hkuds/vibe-trading": {
-    "2026-12-22": {
-      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
-      "forks": 6711,
-      "full_name": "HKUDS/Vibe-Trading",
-      "latest_release": "v0.1.21",
-      "open_issues": 38,
-      "stars": 41874,
-      "url": "https://github.com/HKUDS/Vibe-Trading"
-    },
-    "2026-12-23": {
-      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
-      "forks": 6757,
-      "full_name": "HKUDS/Vibe-Trading",
-      "latest_release": "v0.1.21",
-      "open_issues": 40,
-      "stars": 42511,
-      "url": "https://github.com/HKUDS/Vibe-Trading"
     }
   },
   "hridaya423/kelvin": {
@@ -793,17 +577,6 @@
       "open_issues": 4,
       "stars": 902,
       "url": "https://github.com/hridaya423/kelvin"
-    }
-  },
-  "huskerminion/techo5": {
-    "2026-12-22": {
-      "description": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
-      "forks": 229,
-      "full_name": "HuskerMinion/techo5",
-      "latest_release": "v1.6.86",
-      "open_issues": 43,
-      "stars": 1804,
-      "url": "https://github.com/HuskerMinion/techo5"
     }
   },
   "immich-app/immich": {
@@ -910,26 +683,6 @@
       "url": "https://github.com/Leonxlnx/cinetic"
     }
   },
-  "lightningtruss/uncensored-ai-generation": {
-    "2026-12-20": {
-      "description": "AI tool for generating uncensored images and videos! Get For Free - https://top-nsfw-ai.pages.dev/",
-      "forks": 1,
-      "full_name": "LightningTruss/Uncensored-AI-Generation",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 634,
-      "url": "https://github.com/LightningTruss/Uncensored-AI-Generation"
-    },
-    "2026-12-21": {
-      "description": "AI tool for generating uncensored images and videos! Get For Free - https://top-nsfw-ai.pages.dev/",
-      "forks": 1,
-      "full_name": "LightningTruss/Uncensored-AI-Generation",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 634,
-      "url": "https://github.com/LightningTruss/Uncensored-AI-Generation"
-    }
-  },
   "lone-lang/lone": {
     "2026-12-23": {
       "description": "The standalone Linux Lisp",
@@ -961,44 +714,6 @@
       "url": "https://github.com/MengTo/Skills"
     }
   },
-  "misakago/langcore-live2d-studio": {
-    "2026-12-20": {
-      "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-      "forks": 430,
-      "full_name": "Misakago/langcore-live2d-studio",
-      "latest_release": "",
-      "open_issues": 65,
-      "stars": 3770,
-      "url": "https://github.com/Misakago/langcore-live2d-studio"
-    },
-    "2026-12-21": {
-      "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-      "forks": 435,
-      "full_name": "Misakago/langcore-live2d-studio",
-      "latest_release": "",
-      "open_issues": 66,
-      "stars": 3798,
-      "url": "https://github.com/Misakago/langcore-live2d-studio"
-    },
-    "2026-12-22": {
-      "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-      "forks": 442,
-      "full_name": "Misakago/langcore-live2d-studio",
-      "latest_release": "",
-      "open_issues": 57,
-      "stars": 3852,
-      "url": "https://github.com/Misakago/langcore-live2d-studio"
-    },
-    "2026-12-23": {
-      "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-      "forks": 447,
-      "full_name": "Misakago/langcore-live2d-studio",
-      "latest_release": "",
-      "open_issues": 59,
-      "stars": 3931,
-      "url": "https://github.com/Misakago/langcore-live2d-studio"
-    }
-  },
   "mr-karan/paraph": {
     "2026-12-23": {
       "description": "Google Docs-style collaboration for Markdown, self-hosted. Real-time co-editing, comments, suggest mode and approvals, with MCP for AI agents. One Rust binary.",
@@ -1019,44 +734,6 @@
       "open_issues": 55,
       "stars": 167480,
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-    }
-  },
-  "nexu-io/opengame": {
-    "2026-12-20": {
-      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to ",
-      "forks": 1107,
-      "full_name": "nexu-io/opengame",
-      "latest_release": "",
-      "open_issues": 251,
-      "stars": 7320,
-      "url": "https://github.com/nexu-io/opengame"
-    },
-    "2026-12-21": {
-      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to ",
-      "forks": 1108,
-      "full_name": "nexu-io/opengame",
-      "latest_release": "",
-      "open_issues": 249,
-      "stars": 7343,
-      "url": "https://github.com/nexu-io/opengame"
-    },
-    "2026-12-22": {
-      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to ",
-      "forks": 1122,
-      "full_name": "nexu-io/opengame",
-      "latest_release": "",
-      "open_issues": 312,
-      "stars": 7418,
-      "url": "https://github.com/nexu-io/opengame"
-    },
-    "2026-12-23": {
-      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to ",
-      "forks": 1128,
-      "full_name": "nexu-io/opengame",
-      "latest_release": "",
-      "open_issues": 316,
-      "stars": 7485,
-      "url": "https://github.com/nexu-io/opengame"
     }
   },
   "nvidia/garak": {
@@ -1228,46 +905,6 @@
       "url": "https://github.com/SevenBT/nemo-assistant"
     }
   },
-  "sickn33/agentic-awesome-skills": {
-    "2026-12-20": {
-      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-      "forks": 7635,
-      "full_name": "sickn33/agentic-awesome-skills",
-      "latest_release": "v22.9.0",
-      "open_issues": 1,
-      "stars": 52599,
-      "url": "https://github.com/sickn33/agentic-awesome-skills"
-    },
-    "2026-12-22": {
-      "description": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-      "forks": 7722,
-      "full_name": "sickn33/agentic-awesome-skills",
-      "latest_release": "v23.0.0",
-      "open_issues": 0,
-      "stars": 53631,
-      "url": "https://github.com/sickn33/agentic-awesome-skills"
-    }
-  },
-  "snailsploit/claude-red": {
-    "2026-12-20": {
-      "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR ",
-      "forks": 1837,
-      "full_name": "SnailSploit/Claude-Red",
-      "latest_release": "v0.3.0",
-      "open_issues": 13,
-      "stars": 12829,
-      "url": "https://github.com/SnailSploit/Claude-Red"
-    },
-    "2026-12-21": {
-      "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR ",
-      "forks": 1851,
-      "full_name": "SnailSploit/Claude-Red",
-      "latest_release": "v0.3.0",
-      "open_issues": 13,
-      "stars": 13077,
-      "url": "https://github.com/SnailSploit/Claude-Red"
-    }
-  },
   "sol1560/captae": {
     "2026-12-21": {
       "description": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
@@ -1277,64 +914,6 @@
       "open_issues": 18,
       "stars": 2568,
       "url": "https://github.com/sol1560/Captae"
-    }
-  },
-  "sresarehumantoo/artex-cc": {
-    "2026-12-20": {
-      "description": "Autonomous penetration testing platform for Claude Code. 71 MCP tools, dual-graph architecture, multi-instance coordination, web UI, recording proxy, and evidence capture.",
-      "forks": 275,
-      "full_name": "sresarehumantoo/ARTEX-CC",
-      "latest_release": "",
-      "open_issues": 54,
-      "stars": 635,
-      "url": "https://github.com/sresarehumantoo/ARTEX-CC"
-    },
-    "2026-12-21": {
-      "description": "Autonomous penetration testing platform for Claude Code. 71 MCP tools, dual-graph architecture, multi-instance coordination, web UI, recording proxy, and evidence capture.",
-      "forks": 276,
-      "full_name": "sresarehumantoo/ARTEX-CC",
-      "latest_release": "",
-      "open_issues": 52,
-      "stars": 636,
-      "url": "https://github.com/sresarehumantoo/ARTEX-CC"
-    }
-  },
-  "st4rrepo/quest-toad-data-point-5": {
-    "2026-12-20": {
-      "description": "Quest Toad Data Point 5 is a database query and analysis tool that lets data professionals connect to multiple sources and build reports from Windows.",
-      "forks": 0,
-      "full_name": "st4rrepo/quest-toad-data-point-5",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/st4rrepo/quest-toad-data-point-5"
-    },
-    "2026-12-21": {
-      "description": "Quest Toad Data Point 5 is a database query and analysis tool that lets data professionals connect to multiple sources and build reports from Windows.",
-      "forks": 0,
-      "full_name": "st4rrepo/quest-toad-data-point-5",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/st4rrepo/quest-toad-data-point-5"
-    },
-    "2026-12-22": {
-      "description": "Quest Toad Data Point 5 is a database query and analysis tool that lets data professionals connect to multiple sources and build reports from Windows.",
-      "forks": 0,
-      "full_name": "st4rrepo/quest-toad-data-point-5",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/st4rrepo/quest-toad-data-point-5"
-    },
-    "2026-12-23": {
-      "description": "Quest Toad Data Point 5 is a database query and analysis tool that lets data professionals connect to multiple sources and build reports from Windows.",
-      "forks": 0,
-      "full_name": "st4rrepo/quest-toad-data-point-5",
-      "latest_release": "",
-      "open_issues": 0,
-      "stars": 189,
-      "url": "https://github.com/st4rrepo/quest-toad-data-point-5"
     }
   },
   "twbs/bootstrap": {
@@ -1381,17 +960,6 @@
       "url": "https://github.com/vunokfertoas/artex"
     }
   },
-  "walidboulanouar/freefall": {
-    "2026-12-20": {
-      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "forks": 6049,
-      "full_name": "walidboulanouar/freefall",
-      "latest_release": "",
-      "open_issues": 2167,
-      "stars": 35544,
-      "url": "https://github.com/walidboulanouar/freefall"
-    }
-  },
   "wrong-nebula/sculta": {
     "2026-12-20": {
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
@@ -1410,28 +978,6 @@
       "open_issues": 317,
       "stars": 34344,
       "url": "https://github.com/wrong-nebula/sculta"
-    }
-  },
-  "zhulinsen/daily_stock_analysis": {
-    "2026-12-22": {
-      "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
-      "forks": 60290,
-      "full_name": "ZhuLinsen/daily_stock_analysis",
-      "latest_release": "v3.37.0",
-      "open_issues": 34,
-      "stars": 78294,
-      "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
-    }
-  },
-  "zigzagboi1/v14.00-v14.23-research": {
-    "2026-12-20": {
-      "description": "Open-source PS5 14.00 Kernal R/W V14.00-14.23 jailbreak research. Kernel R/W Is Complete. Clone it and build your own.",
-      "forks": 176,
-      "full_name": "ZigZagBoi1/V14.00-v14.23-Research",
-      "latest_release": "marhen-v0.1",
-      "open_issues": 2,
-      "stars": 895,
-      "url": "https://github.com/ZigZagBoi1/V14.00-v14.23-Research"
     }
   }
 }

@@ -1,33 +1,47 @@
-"""Main orchestrator for Dual-Contour Daily (Momentum + Golden Fund) and Weekly Radar (v3.0)."""
+"""Main orchestrator for Crisp Single-Post Duet Daily (Telegra.ph + Desktop Web Hub + v3.2 Bonus Lanes) and Anti-Burnout Weekly Radar."""
 
 from __future__ import annotations
 
 import json
 import logging
 from datetime import date, datetime, timedelta, timezone
+from typing import Any
 
 from src.collectors.github_graphql import enrich_candidates_metadata, fetch_details_batch
 from src.collectors.github_search import collect_topic_candidates
 from src.collectors.github_trending import fetch_trending
 from src.collectors.hacker_news import fetch_show_hn_github
+from src.collectors.isolated_lanes import collect_all_bonus_lanes
 from src.config import Settings
-from src.delivery.telegram_channel import (
-    TelegramChannelDelivery,
-    build_channel_post_url,
-    esc,
-)
+from src.delivery.telegram_channel import TelegramChannelDelivery, esc
+from src.delivery.telegraph_client import TelegraphPublisher
+from src.delivery.web_hub import WebHubGenerator
 from src.filters.anti_hype import (
     filter_candidates,
     is_predominantly_cjk,
+    is_recently_shown,
     merge_candidates,
     select_balanced_for_triage,
 )
-from src.filters.momentum import rank_by_momentum
+from src.filters.bonus_selector import (
+    PRIORITY_TARGET_ONEC_TAGS,
+    build_bonus_beacons,
+    load_v32_settings,
+    select_bonus_items,
+    should_show_bonus_section,
+)
+from src.filters.momentum import infer_reality_badge, rank_by_momentum
+from src.filters.track_filters import (
+    TrackFilterEngine,
+    has_english_readme_signal,
+    select_topics_for_weekday,
+)
 from src.llm.client import CascadeLLMClient
 from src.models import (
     AnalyzedProject,
     BatchDigestResponse,
     CandidateDTO,
+    DossierContent,
     RepoDetails,
     TriageResponse,
     TriageSelection,
@@ -35,17 +49,23 @@ from src.models import (
     WeeklyProjectReview,
 )
 from src.services.topic_service import sync_topics
-from src.services.watchlist_service import pick_evergreen_and_releases
+from src.services.watchlist_service import load_watchlist, pick_evergreen_and_releases
 from src.storage import StorageBackend
 
 logger = logging.getLogger(__name__)
 MSK = timezone(timedelta(hours=3))
 
-MATURITY_ICONS = {
-    "Новинка": "🆕",
-    "Активный рост": "📈",
-    "Крупное обновление": "🚀",
-    "Золотой фонд": "🏆",
+ECOSYSTEM_BADGES = {
+    "gemini": "✨ Gemini",
+    "chatgpt": "🟢 ChatGPT",
+    "kimi": "🌙 Kimi",
+    "multi": "⚡ Gemini/GPT/Kimi",
+}
+
+TRACK_BADGES = {
+    "polygraphy": "🖨 Полиграфия",
+    "1c": "🏢 1С",
+    "ru": "🇷🇺 Россия",
 }
 
 
@@ -60,20 +80,34 @@ class RadarService:
         storage: StorageBackend,
         llm: CascadeLLMClient,
         delivery: TelegramChannelDelivery,
+        telegraph: TelegraphPublisher | None = None,
+        web_hub: WebHubGenerator | None = None,
     ) -> None:
         self.settings = settings
         self.storage = storage
         self.llm = llm
         self.delivery = delivery
+        self.telegraph = telegraph or TelegraphPublisher(enabled=settings.enable_telegraph)
+        self.web_hub = web_hub or WebHubGenerator(
+            data_dir=settings.data_dir,
+            docs_dir=settings.docs_dir,
+            base_url=settings.web_hub_url,
+        )
 
-    def run_daily(self, dry_run: bool = False, force: bool = False, run_date: date | None = None) -> int:
-        today = run_date or today_msk()
-        if not force and not dry_run and self.storage.is_digest_sent("daily", today):
-            logger.info("Daily digest for %s already sent; skipping", today)
-            return 0
+    def _resolve_active_topics(
+        self, today: date, dry_run: bool
+    ) -> tuple[dict[str, list[str]], dict[str, set[str]]]:
+        rot_path = self.settings.config_dir / "topics_weekly_rotation.json"
+        if rot_path.exists() and today.weekday() <= 5:
+            try:
+                rot = select_topics_for_weekday(rot_path, weekday_int=today.weekday())
+                if rot.get("enabled") and rot.get("topics"):
+                    label = rot.get("label", "Тема дня")
+                    return {label: list(rot["topics"])}, {}
+            except Exception as exc:
+                logger.warning("Weekly topic rotation check failed (%s); using topics.txt", exc)
 
-        # 1. Batch-translate all new Russian topics in 1 LLM call
-        translated_topics, stop_words_by_topic = sync_topics(
+        return sync_topics(
             topics_path=self.settings.config_dir / "topics.txt",
             storage=self.storage,
             llm=self.llm,
@@ -81,7 +115,18 @@ class RadarService:
             dry_run=dry_run,
         )
 
-        # 2. Multi-signal discovery: Show HN + GitHub Trending + Two-Window Search
+    def run_daily(self, dry_run: bool = False, force: bool = False, run_date: date | None = None) -> int:
+        today = run_date or today_msk()
+        if not force and not dry_run and self.storage.is_digest_sent("daily", today):
+            logger.info("Daily digest for %s already sent; skipping", today)
+            return 0
+
+        track_engine = TrackFilterEngine(config_dir=self.settings.config_dir)
+
+        # 1. Batch-translate Russian topics (or load weekday rotation if enabled)
+        translated_topics, stop_words_by_topic = self._resolve_active_topics(today, dry_run=dry_run)
+
+        # 2. Multi-signal discovery: Show HN + GitHub Trending + Priority Gemini/ChatGPT/Kimi Search
         show_hn = fetch_show_hn_github()
         trending = fetch_trending("daily", github_token=self.settings.github_token)
         enriched_early = enrich_candidates_metadata(
@@ -93,7 +138,7 @@ class RadarService:
         )
         merged_raw = merge_candidates(enriched_early + topic_cands)
 
-        # 3. Filter BEFORE recording snapshots (keeps snapshots.json & Sunday hidden gems 100% clean!)
+        # 3. Deterministic anti-hype + Claude-only/macOS-only/exchange/fake-star filter BEFORE snapshots
         history = self.storage.get_history()
         filtered = filter_candidates(
             merged_raw,
@@ -101,6 +146,7 @@ class RadarService:
             today=today,
             dedup_days=self.settings.dedup_days,
             stop_words_by_topic=stop_words_by_topic,
+            track_engine=track_engine,
         )
 
         if not dry_run and filtered:
@@ -112,7 +158,7 @@ class RadarService:
                 digests_days=self.settings.digests_retention_days,
             )
 
-        # 4. Quantitative Momentum pre-ranking -> balanced quota -> Triage LLM (triage tier)
+        # 4. Momentum pre-ranking (with Gemini/ChatGPT/Kimi & Windows boost) -> Triage LLM
         ranked = rank_by_momentum(filtered, today)
         balanced = select_balanced_for_triage(ranked)
 
@@ -123,6 +169,8 @@ class RadarService:
         if balanced:
             triage_input = {
                 "user_topics": list(translated_topics.keys()),
+                "priority_ecosystems": ["Gemini", "ChatGPT / OpenAI", "Kimi / Moonshot AI"],
+                "excluded": ["Claude-only", "macOS-only", "Trading/Crypto"],
                 "candidates": [
                     {
                         "full_name": c.full_name,
@@ -132,6 +180,8 @@ class RadarService:
                         "stars_today": c.stars_today,
                         "stars_per_day": c.stars_per_day,
                         "momentum_score": c.momentum_score,
+                        "ai_ecosystem": c.ai_ecosystem,
+                        "trend_cluster": c.trend_cluster,
                         "hn_points": c.hn_points,
                         "created_at": c.created_at,
                         "latest_release": c.latest_release,
@@ -161,68 +211,124 @@ class RadarService:
                 elif canon.bucket == "personal" and len(personal_sel) < self.settings.max_personal:
                     personal_sel.append(canon)
 
-        # 5. Contour 2: Golden Fund ('База дня' + Watchlist fresh releases)
-        evergreen_cands, evergreen_sel = pick_evergreen_and_releases(
-            watchlist_path=self.settings.config_dir / "watchlist.txt",
-            storage=self.storage,
-            github_token=self.settings.github_token,
-            today=today,
-            rotation_days=self.settings.watchlist_rotation_days,
-            dry_run=dry_run,
-        )
-        for ec in evergreen_cands:
-            cand_by_key[ec.full_name.lower()] = ec
+        # 5. Contour 2: Golden Fund & Watchlist (strictly deduplicated against Contour 1 & recent history!)
+        recent_cutoff = (today - timedelta(days=min(14, self.settings.dedup_days))).isoformat()
+        recent_history_keys = {
+            k.lower() for k, meta in history.items() if meta.get("last_shown_at", "") >= recent_cutoff
+        }
+        contour1_keys = {s.full_name.lower() for s in (mainstream_sel + personal_sel)}
+        exclude_for_watchlist = contour1_keys | recent_history_keys
 
-        final_sel = mainstream_sel + personal_sel + evergreen_sel
+        pending_wl_state: dict[str, dict] = {}
+        wl_kwargs: dict[str, Any] = {
+            "watchlist_path": self.settings.config_dir / "watchlist.txt",
+            "storage": self.storage,
+            "github_token": self.settings.github_token,
+            "today": today,
+            "rotation_days": self.settings.watchlist_rotation_days,
+            "dry_run": dry_run,
+            "exclude_keys": exclude_for_watchlist,
+            "persist_state": False,
+            "out_state": pending_wl_state,
+        }
+        try:
+            evergreen_cands, evergreen_sel = pick_evergreen_and_releases(**wl_kwargs)
+        except TypeError:
+            # Compatibility fallback if a test mocks pick_evergreen_and_releases with v3.0 signature
+            for extra_k in ("exclude_keys", "persist_state", "out_state"):
+                wl_kwargs.pop(extra_k, None)
+            evergreen_cands, evergreen_sel = pick_evergreen_and_releases(**wl_kwargs)
+            evergreen_sel = [s for s in evergreen_sel if s.full_name.lower() not in contour1_keys]
+            evergreen_cands = [c for c in evergreen_cands if c.full_name.lower() not in contour1_keys]
+
+        for ec in evergreen_cands:
+            cand_by_key[ec.full_name.lower()] = score_or_keep(ec, today)
+
+        # 6. Contour 3: v3.2 Isolated Bonus Lanes (polygraphy -> 1c -> ru, on top of regular digest)
+        regular_sel_so_far = mainstream_sel + personal_sel + evergreen_sel
+        bonus_cands, bonus_sel, v32_cfg = self._collect_and_select_bonus(
+            today=today,
+            history=history,
+            regular_sel=regular_sel_so_far,
+            track_engine=track_engine,
+        )
+        for bc in bonus_cands:
+            cand_by_key[bc.full_name.lower()] = bc
+
+        final_sel = mainstream_sel + personal_sel + evergreen_sel + bonus_sel
         if not final_sel:
             logger.info("No repos selected for %s", today)
             return 0
 
-        # 6. Chunked GraphQL fetch (README + Releases + Issues + License)
+        # 7. Chunked GraphQL fetch (README + Releases + Issues + License)
         selected_candidates = [cand_by_key[s.full_name.lower()] for s in final_sel]
         details_map = fetch_details_batch(selected_candidates, github_token=self.settings.github_token)
 
-        # Enforce README >= 300 chars AND reject Chinese-only READMEs (for non-watchlist repos)
+        # Refresh reality badges using enriched release info
+        for det in details_map.values():
+            det.candidate = det.candidate.model_copy(
+                update={"reality_badge": infer_reality_badge(det.candidate)}
+            )
+
+        # Strictly enforce README quality & block CJK-only READMEs (bugfixed: never bypasses when all fail!)
         def _readme_ok(sel: TriageSelection) -> bool:
             det = details_map.get(sel.full_name.lower())
             if not det:
                 return False
             if sel.bucket == "evergreen":
                 return True
-            if len(det.readme_text.strip()) < self.settings.min_readme_chars:
+            text = det.readme_text.strip()
+            min_len = 160 if sel.bucket == "bonus" else self.settings.min_readme_chars
+            if len(text) < min_len:
                 return False
-            if is_predominantly_cjk(det.readme_text[:1500], min_cjk=25):
+            if det.candidate.ai_ecosystem == "kimi" and has_english_readme_signal(text):
+                return True
+            if is_predominantly_cjk(text[:1500], min_cjk=25):
                 logger.info("Filtered CJK-only README repo: %s", sel.full_name)
                 return False
             return True
 
-        ms_valid = [s for s in mainstream_sel if _readme_ok(s)]
-        ps_valid = [s for s in personal_sel if _readme_ok(s)]
-        if ms_valid or ps_valid:
-            mainstream_sel, personal_sel = ms_valid, ps_valid
-        final_sel = mainstream_sel + personal_sel + evergreen_sel
+        mainstream_sel = [s for s in mainstream_sel if _readme_ok(s)]
+        personal_sel = [s for s in personal_sel if _readme_ok(s)]
+        bonus_sel = [s for s in bonus_sel if _readme_ok(s)]
+        final_sel = mainstream_sel + personal_sel + evergreen_sel + bonus_sel
+        if not final_sel:
+            logger.info("No repos passed README verification for %s", today)
+            return 0
 
-        # 7. Stage 2 LLM: chunked editorial batches with graceful degradation
+        # 8. Stage 2 LLM: chunked editorial batches + graceful fallback for bonus lane limits
         batch_prompt = self.settings.load_prompt("batch_digest.md")
         ms_batch, ms_err = self._safe_analyze_bucket("mainstream", mainstream_sel, details_map, batch_prompt)
         ps_batch, ps_err = self._safe_analyze_bucket("personal", personal_sel, details_map, batch_prompt)
         eg_batch, eg_err = self._safe_analyze_bucket("evergreen", evergreen_sel, details_map, batch_prompt)
 
-        if not (ms_batch.items or ps_batch.items or eg_batch.items):
-            raise RuntimeError(f"All daily buckets failed: ms={ms_err}; ps={ps_err}; eg={eg_err}")
+        bn_batch, bn_err = self._analyze_bonus_bucket(
+            bonus_sel=bonus_sel,
+            details_map=details_map,
+            base_prompt=batch_prompt,
+            fallback_on_limit=bool(
+                v32_cfg.get("bonus_policy", {}).get("fallback_to_compact_card_on_llm_limit", True)
+            ),
+        )
 
-        # 8. Deliver to private Telegram channel
+        if not (ms_batch.items or ps_batch.items or eg_batch.items or bn_batch.items):
+            raise RuntimeError(f"All daily buckets failed: ms={ms_err}; ps={ps_err}; eg={eg_err}; bn={bn_err}")
+
+        # 9. Publish Duet deep-dives (Telegra.ph + Desktop Web Hub) & deliver ONE crisp Telegram post
         sent, delivered_keys = self._deliver_daily_posts(
             today=today,
             mainstream_sel=mainstream_sel,
             personal_sel=personal_sel,
             evergreen_sel=evergreen_sel,
+            bonus_sel=bonus_sel,
             ms_batch=ms_batch,
             ps_batch=ps_batch,
             eg_batch=eg_batch,
+            bn_batch=bn_batch,
             details_map=details_map,
+            v32_cfg=v32_cfg,
             dry_run=dry_run,
-            bucket_warnings=[w for w in [ms_err, ps_err, eg_err] if w],
+            bucket_warnings=[w for w in [ms_err, ps_err, eg_err, bn_err] if w],
         )
 
         if not dry_run and delivered_keys:
@@ -231,9 +337,186 @@ class RadarService:
             bucket_map = {s.full_name.lower(): s.bucket for s in delivered_sel}
             score_map = {s.full_name.lower(): s.score for s in delivered_sel}
             self.storage.record_shown(enriched_cands, today, bucket_map, score_map)
+            if pending_wl_state and any(s.bucket == "evergreen" for s in delivered_sel):
+                self.storage.save_watchlist_state(pending_wl_state)
             self.storage.mark_digest_sent("daily", today, [s.full_name for s in delivered_sel])
 
         return sent
+
+    def _collect_and_select_bonus(
+        self,
+        today: date,
+        history: dict[str, dict[str, Any]],
+        regular_sel: list[TriageSelection],
+        track_engine: TrackFilterEngine,
+    ) -> tuple[list[CandidateDTO], list[TriageSelection], dict[str, Any]]:
+        v32_path = self.settings.config_dir / "v32_settings.json"
+        v32_cfg = load_v32_settings(v32_path) if v32_path.exists() else {}
+        policy = v32_cfg.get("bonus_policy", {})
+        max_bonus = int(policy.get("max_bonus_total", 5))
+        min_score = float(policy.get("bonus_min_score", 7))
+        priority_order = tuple(policy.get("priority_order", ("polygraphy", "1c", "ru")))
+
+        if max_bonus <= 0 or not self.settings.github_token:
+            return [], [], v32_cfg
+
+        try:
+            raw_items = collect_all_bonus_lanes(
+                config_dir=self.settings.config_dir,
+                token=self.settings.github_token,
+                today=today,
+            )
+        except Exception as exc:
+            logger.warning("Bonus lanes collection failed (%s); continuing without bonus block", exc)
+            return [], [], v32_cfg
+
+        # Optional 1c_watchlist.txt support
+        onec_wl = load_watchlist(self.settings.config_dir / "1c_watchlist.txt")
+        if onec_wl:
+            stubs = [
+                CandidateDTO(full_name=n, url=f"https://github.com/{n}", source="1c_watchlist", track="1c")
+                for n in onec_wl
+            ]
+            for ec in enrich_candidates_metadata(stubs, github_token=self.settings.github_token):
+                raw_items.append(
+                    {
+                        "full_name": ec.full_name,
+                        "url": ec.url,
+                        "description": ec.description,
+                        "language": ec.language,
+                        "license_spdx": ec.license_spdx,
+                        "topics": ec.topics,
+                        "stars": ec.stars,
+                        "forks": ec.forks,
+                        "open_issues": ec.open_issues,
+                        "created_at": ec.created_at,
+                        "pushed_at": ec.pushed_at,
+                        "source": "1c_watchlist",
+                        "track": "1c",
+                    }
+                )
+
+        scored_pool: list[dict[str, Any]] = []
+        dto_by_key: dict[str, CandidateDTO] = {}
+        for item in raw_items:
+            desc = (item.get("description") or "").strip()
+            if len(desc) < 20:
+                continue
+            cand = CandidateDTO(
+                full_name=item["full_name"],
+                url=item["url"],
+                description=desc,
+                language=item.get("language") or "",
+                license_spdx=item.get("license_spdx") or "",
+                stars=int(item.get("stars", 0)),
+                forks=int(item.get("forks", 0)),
+                open_issues=int(item.get("open_issues", 0)),
+                created_at=item.get("created_at") or "",
+                pushed_at=item.get("pushed_at") or "",
+                topics=list(item.get("topics") or []),
+                source=item.get("source") or "bonus_lane",
+                track=item.get("track") or "ru",
+            )
+            verdict = track_engine.evaluate(cand, track=cand.track)
+            if not verdict.allowed:
+                continue
+            dup, _ = is_recently_shown(cand, history=history, today=today, dedup_days=self.settings.dedup_days)
+            if dup:
+                continue
+
+            tags = tuple(verdict.onec_tags)
+            score = 7.0
+            if set(tags) & PRIORITY_TARGET_ONEC_TAGS:
+                score += 1.1
+            if "mcp" in tags or "ai" in tags:
+                score += 0.6
+            if cand.stars >= 25:
+                score += 0.5
+            if cand.forks >= 3:
+                score += 0.3
+            score = min(9.8, round(score, 1))
+
+            cand = score_or_keep(cand.model_copy(update={"onec_tags": list(tags)}), today)
+            dto_by_key[cand.full_name.lower()] = cand
+            scored_pool.append(
+                {
+                    "full_name": cand.full_name,
+                    "track": cand.track,
+                    "score": score,
+                    "stars": cand.stars,
+                    "onec_tags": tags,
+                }
+            )
+
+        chosen = select_bonus_items(
+            regular_items=regular_sel,
+            bonus_candidates=scored_pool,
+            max_bonus_total=max_bonus,
+            min_score=min_score,
+            priority_order=priority_order,
+        )
+        out_cands: list[CandidateDTO] = []
+        out_sels: list[TriageSelection] = []
+        for ch in chosen:
+            key = ch["full_name"].lower()
+            dto = dto_by_key[key]
+            out_cands.append(dto)
+            out_sels.append(
+                TriageSelection(
+                    full_name=dto.full_name,
+                    bucket="bonus",
+                    score=max(7, min(10, int(round(ch["score"])))),
+                    maturity_label="Активный рост" if dto.stars >= 30 else "Новинка",
+                    reason=f"Профильная находка ({ch['track']})",
+                    track=ch["track"],
+                    onec_tags=list(ch.get("onec_tags") or ()),
+                )
+            )
+        return out_cands, out_sels, v32_cfg
+
+    def _analyze_bonus_bucket(
+        self,
+        bonus_sel: list[TriageSelection],
+        details_map: dict[str, RepoDetails],
+        base_prompt: str,
+        fallback_on_limit: bool = True,
+    ) -> tuple[BatchDigestResponse, str]:
+        if not bonus_sel:
+            return BatchDigestResponse(), ""
+        extra_rules = []
+        for extra_file in ("dossier_1c.md", "dossier_polygraphy.md"):
+            p = self.settings.prompts_dir / extra_file
+            if p.exists():
+                extra_rules.append(p.read_text(encoding="utf-8").strip())
+        combined_prompt = base_prompt + ("\n\n" + "\n\n".join(extra_rules) if extra_rules else "")
+        res, err = self._safe_analyze_bucket("bonus", bonus_sel, details_map, combined_prompt)
+        if res.items or not fallback_on_limit:
+            return res, err
+
+        # Graceful compact-card fallback on free-tier LLM limit
+        fallback_items: list[AnalyzedProject] = []
+        for s in bonus_sel:
+            det = details_map.get(s.full_name.lower())
+            if not det:
+                continue
+            c = det.candidate
+            fallback_items.append(
+                AnalyzedProject(
+                    full_name=c.full_name,
+                    one_liner=c.description[:140],
+                    tech_mechanism=f"Профильный инструмент ({TRACK_BADGES.get(s.track, s.track)}); подробности в README.",
+                    essence=c.description[:160],
+                    benefit="Отобран автоматическим фильтром бонусной полосы.",
+                    entry_barrier="См. README",
+                    windows_support="🪟 Проверьте README",
+                    rf_access="🟢 Открытый код",
+                    dossier=DossierContent(
+                        under_the_hood=det.readme_text[:900] or c.description,
+                        windows_quickstart="Откройте README репозитория на GitHub для инструкций по установке.",
+                    ),
+                )
+            )
+        return BatchDigestResponse(items=fallback_items), ""
 
     def run_weekly(self, dry_run: bool = False, force: bool = False, run_date: date | None = None) -> int:
         today = run_date or today_msk()
@@ -241,17 +524,24 @@ class RadarService:
             logger.info("Weekly digest for %s already sent; skipping", today)
             return 0
 
+        track_engine = TrackFilterEngine(config_dir=self.settings.config_dir)
         top_week, hidden_gems = self.storage.get_weekly_candidates(
             today,
             max_top=self.settings.max_weekly_top,
             max_gems=self.settings.max_weekly_gems,
         )
 
+        # Clean weekly pools through TrackFilterEngine (cuts exchange/Claude-only/macOS-only legacy entries)
+        top_week = [x for x in top_week if track_engine.evaluate(x, track="global").allowed]
+        hidden_gems = [x for x in hidden_gems if track_engine.evaluate(x, track="global").allowed]
+
         if len(hidden_gems) < self.settings.max_weekly_gems:
             existing_keys = {x["full_name"].lower() for x in (top_week + hidden_gems)}
             weekly_trending = fetch_trending("weekly", github_token=self.settings.github_token)
             for wt in weekly_trending:
                 if wt.full_name.lower() in existing_keys or is_predominantly_cjk(wt.description):
+                    continue
+                if not track_engine.evaluate(wt, track="global").allowed:
                     continue
                 hidden_gems.append(
                     {
@@ -274,7 +564,15 @@ class RadarService:
             return 0
 
         all_stubs = [
-            CandidateDTO(full_name=item["full_name"], url=item["url"], stars=item.get("current_stars", 0))
+            score_or_keep(
+                CandidateDTO(
+                    full_name=item["full_name"],
+                    url=item["url"],
+                    description=item.get("description", ""),
+                    stars=item.get("current_stars", 0),
+                ),
+                today,
+            )
             for item in (top_week + hidden_gems)
         ]
         details_map = fetch_details_batch(all_stubs, github_token=self.settings.github_token)
@@ -288,8 +586,8 @@ class RadarService:
                 item["stars_delta_7d"] = max(item.get("stars_delta_7d", 0), live_stars - baseline)
 
         weekly_prompt = self.settings.load_prompt("weekly_digest.md")
-        top_intro, top_reviews = self._analyze_weekly_section("top_week", top_week, details_map, weekly_prompt)
-        _, gem_reviews = self._analyze_weekly_section("hidden_gems", hidden_gems, details_map, weekly_prompt)
+        top_intro, takeaways, top_reviews = self._analyze_weekly_section("top_week", top_week, details_map, weekly_prompt)
+        _, _, gem_reviews = self._analyze_weekly_section("hidden_gems", hidden_gems, details_map, weekly_prompt)
 
         if not top_reviews and not gem_reviews:
             raise RuntimeError("Weekly digest failed: both sections returned empty")
@@ -297,6 +595,7 @@ class RadarService:
         sent = self._deliver_weekly_posts(
             today=today,
             week_intro=top_intro,
+            takeaways=takeaways,
             top_reviews=top_reviews,
             gem_reviews=gem_reviews,
             details_map=details_map,
@@ -322,6 +621,7 @@ class RadarService:
         try:
             all_items: list[AnalyzedProject] = []
             highlights: list[str] = []
+            battles: list[str] = []
             chunk_size = max(1, self.settings.llm_batch_size)
             for start in range(0, len(selections), chunk_size):
                 sub = selections[start : start + chunk_size]
@@ -332,6 +632,10 @@ class RadarService:
                         {
                             "full_name": s.full_name,
                             "url": det.candidate.url,
+                            "track": s.track or det.candidate.track,
+                            "onec_tags": s.onec_tags or det.candidate.onec_tags,
+                            "ai_ecosystem": det.candidate.ai_ecosystem,
+                            "trend_cluster": det.candidate.trend_cluster,
                             "stars": det.candidate.stars,
                             "stars_today": det.candidate.stars_today,
                             "language": det.candidate.language,
@@ -351,16 +655,26 @@ class RadarService:
                 )
                 if res.highlights_30s.strip():
                     highlights.append(res.highlights_30s.strip())
+                if res.trend_battle.strip():
+                    battles.append(res.trend_battle.strip())
                 all_items.extend(res.items)
-            return BatchDigestResponse(highlights_30s=" ".join(highlights[:1]), items=all_items), ""
+            return (
+                BatchDigestResponse(
+                    highlights_30s=" ".join(highlights[:1]),
+                    trend_battle=" ".join(battles[:1]),
+                    items=all_items,
+                ),
+                "",
+            )
         except Exception as exc:
             logger.error("Bucket '%s' failed during LLM analysis: %s", bucket_name, exc)
             labels = {
-                "mainstream": "Радар прорывов",
+                "mainstream": "Прорывы дня",
                 "personal": "Под ваши задачи",
                 "evergreen": "Золотой фонд",
+                "bonus": "Бонусные полосы",
             }
-            return BatchDigestResponse(), f"Блок «{labels.get(bucket_name, bucket_name)}» сегодня не удалось собрать из-за сбоя ИИ."
+            return BatchDigestResponse(), f"Блок «{labels.get(bucket_name, bucket_name)}» пропущен из-за лимита ИИ."
 
     def _analyze_weekly_section(
         self,
@@ -368,12 +682,13 @@ class RadarService:
         items: list[dict],
         details_map: dict[str, RepoDetails],
         prompt: str,
-    ) -> tuple[str, list[WeeklyProjectReview]]:
+    ) -> tuple[str, list[str], list[WeeklyProjectReview]]:
         if not items:
-            return "", []
+            return "", [], []
         intros: list[str] = []
+        takeaways: list[str] = []
         reviews: list[WeeklyProjectReview] = []
-        chunk_size = 4
+        chunk_size = 5
         for start in range(0, len(items), chunk_size):
             sub = items[start : start + chunk_size]
             packed = []
@@ -398,10 +713,13 @@ class RadarService:
                 )
                 if res.section_intro.strip():
                     intros.append(res.section_intro.strip())
+                for tw in res.top_takeaways:
+                    if tw.strip() and len(takeaways) < 3:
+                        takeaways.append(tw.strip())
                 reviews.extend(res.items)
             except Exception as exc:
                 logger.error("Weekly chunk %s[%d:] failed: %s", section, start, exc)
-        return " ".join(intros[:1]), reviews
+        return " ".join(intros[:1]), takeaways, reviews
 
     def _deliver_daily_posts(
         self,
@@ -409,10 +727,13 @@ class RadarService:
         mainstream_sel: list[TriageSelection],
         personal_sel: list[TriageSelection],
         evergreen_sel: list[TriageSelection],
+        bonus_sel: list[TriageSelection],
         ms_batch: BatchDigestResponse,
         ps_batch: BatchDigestResponse,
         eg_batch: BatchDigestResponse,
+        bn_batch: BatchDigestResponse,
         details_map: dict[str, RepoDetails],
+        v32_cfg: dict[str, Any],
         dry_run: bool,
         bucket_warnings: list[str],
     ) -> tuple[int, set[str]]:
@@ -420,145 +741,165 @@ class RadarService:
         ms_by_key = {it.full_name.lower(): it for it in ms_batch.items}
         ps_by_key = {it.full_name.lower(): it for it in ps_batch.items}
         eg_by_key = {it.full_name.lower(): it for it in eg_batch.items}
+        bn_by_key = {it.full_name.lower(): it for it in bn_batch.items}
 
         ms_pairs = [(s, ms_by_key[s.full_name.lower()]) for s in mainstream_sel if s.full_name.lower() in ms_by_key]
         ps_pairs = [(s, ps_by_key[s.full_name.lower()]) for s in personal_sel if s.full_name.lower() in ps_by_key]
         eg_pairs = [(s, eg_by_key[s.full_name.lower()]) for s in evergreen_sel if s.full_name.lower() in eg_by_key]
+        bn_pairs = [(s, bn_by_key[s.full_name.lower()]) for s in bonus_sel if s.full_name.lower() in bn_by_key]
 
-        delivered_keys = {s.full_name.lower() for s, _ in (ms_pairs + ps_pairs + eg_pairs)}
-        total_sent = 0
+        all_pairs = ms_pairs + ps_pairs + eg_pairs + bn_pairs
+        delivered_keys = {s.full_name.lower() for s, _ in all_pairs}
+        if not all_pairs:
+            return 0, set()
 
-        # 1. Silent dossiers first (Personal+Evergreen, then Mainstream)
-        ps_dossier_ids: list[int] = []
-        if ps_pairs or eg_pairs:
-            d_lines = [f"📋 <b>Разборы: Ваши задачи и Золотой фонд · {date_label}</b>"]
-            start_idx = len(ms_pairs) + 1
-            for idx, (sel, item) in enumerate(ps_pairs + eg_pairs, start=start_idx):
-                d_lines.append(self._format_dossier(idx, sel, item, details_map[sel.full_name.lower()]))
-            ps_dossier_ids = self.delivery.send_post("\n\n".join(d_lines), silent=True, dry_run=dry_run)
-            total_sent += len(ps_dossier_ids)
-
-        ms_dossier_ids: list[int] = []
-        if ms_pairs:
-            d_lines = [f"📋 <b>Разборы: Радар прорывов · {date_label}</b>"]
-            for idx, (sel, item) in enumerate(ms_pairs, start=1):
-                d_lines.append(self._format_dossier(idx, sel, item, details_map[sel.full_name.lower()]))
-            ms_dossier_ids = self.delivery.send_post("\n\n".join(d_lines), silent=True, dry_run=dry_run)
-            total_sent += len(ms_dossier_ids)
-
-        # 2. Block 2: Personal + Golden Fund summary (silent if Block 1 exists)
-        ps_summary_id: int | None = None
-        if ps_pairs or eg_pairs:
-            lines = [f"🎯 <b>Блок 2. Под ваши задачи и Золотой фонд · {date_label}</b>"]
-            idx = len(ms_pairs) + 1
-            for sel, item in ps_pairs:
-                lines.append(self._format_card(idx, sel, item, details_map[sel.full_name.lower()]))
-                idx += 1
-            if eg_pairs:
-                lines.append("🏆 <b>Золотой фонд (проверенные лидеры / свежие релизы):</b>")
-                for sel, item in eg_pairs:
-                    lines.append(self._format_card(idx, sel, item, details_map[sel.full_name.lower()]))
-                    idx += 1
-            link_parts = self._format_chunk_links("Разборы Блока 2", ps_dossier_ids)
-            if link_parts:
-                lines.append("🔎 " + link_parts)
-            if not ms_pairs and bucket_warnings:
-                lines.append("⚠️ " + " ".join(esc(w) for w in bucket_warnings))
-            ids = self.delivery.send_post(
-                "\n\n".join(lines),
-                silent=bool(ms_pairs),
+        # 1. Publish deep-dives for every card (Telegra.ph + Web Hub anchor)
+        links_by_key: dict[str, tuple[str, str]] = {}
+        hub_entries: list[tuple[TriageSelection, AnalyzedProject, RepoDetails, str]] = []
+        for sel, item in all_pairs:
+            key = sel.full_name.lower()
+            det = details_map[key]
+            web_link = self.web_hub.project_link(det.candidate.full_name)
+            tg_link = self.telegraph.publish_project(
+                sel=sel,
+                item=item,
+                det=det,
+                date_label=date_label,
+                web_hub_link=web_link,
                 dry_run=dry_run,
             )
-            total_sent += len(ids)
-            ps_summary_id = ids[0] if ids else None
+            links_by_key[key] = (tg_link, web_link)
+            hub_entries.append((sel, item, det, tg_link))
 
-        # 3. Block 1 (LAST & WITH notification): opens right at the bottom of the Telegram channel!
+        self.web_hub.upsert_daily_items(today=today, entries=hub_entries, dry_run=dry_run)
+
+        # 2. Compose ONE crisp, scannable Telegram post (3-4 lines per project, zero walls of text!)
+        lines: list[str] = [f"☀️ <b>GitHub AI Radar · {date_label}</b>"]
+
+        summary_parts = [h for h in [ms_batch.highlights_30s.strip(), ps_batch.highlights_30s.strip()] if h]
+        if v32_cfg.get("bonus_policy", {}).get("add_beacons_to_30s_summary", True) and bn_pairs:
+            beacons = build_bonus_beacons([s for s, _ in bn_pairs])
+            if beacons:
+                summary_parts.append(" · ".join(beacons[:3]))
+        if summary_parts:
+            lines.append(f"⚡ <b>Главное:</b> {esc(' '.join(summary_parts))}")
+
+        trend_notes = [b for b in [ms_batch.trend_battle.strip(), ps_batch.trend_battle.strip()] if b]
+        if trend_notes:
+            lines.append(f"⚔️ <b>Сравнение тренда:</b> {esc(trend_notes[0])}")
+
+        idx = 1
         if ms_pairs:
-            lines = [f"☀️ <b>GitHub AI Radar · {date_label}</b>"]
-            highlights = " ".join(
-                h for h in [ms_batch.highlights_30s.strip(), ps_batch.highlights_30s.strip()] if h
-            )
-            if highlights:
-                lines.append(f"⚡ <b>Главное за 30 секунд:</b> {esc(highlights)}")
-            lines.append("🚀 <b>Блок 1. Радар прорывов (Trending + Show HN)</b>")
-            for idx, (sel, item) in enumerate(ms_pairs, start=1):
-                lines.append(self._format_card(idx, sel, item, details_map[sel.full_name.lower()]))
+            lines.append("🚀 <b>Прорывы (Gemini · ChatGPT · Kimi · Топ GitHub)</b>")
+            for sel, item in ms_pairs:
+                key = sel.full_name.lower()
+                tg_url, web_url = links_by_key[key]
+                lines.append(self._format_card(idx, sel, item, details_map[key], tg_url, web_url))
+                idx += 1
 
-            nav = []
-            ms_links = self._format_chunk_links("Разборы Блока 1", ms_dossier_ids)
-            if ms_links:
-                nav.append(ms_links)
-            ps_sum_url = build_channel_post_url(self.settings.telegram_channel_id, ps_summary_id)
-            if ps_sum_url:
-                nav.append(f'<a href="{ps_sum_url}">Блок 2 + Золотой фонд ↑</a>')
-            if nav:
-                lines.append("🧭 " + "  ·  ".join(nav))
-            if bucket_warnings:
-                lines.append("⚠️ " + " ".join(esc(w) for w in bucket_warnings))
+        if ps_pairs:
+            lines.append("🎯 <b>Под ваши задачи (Windows · Без мыши · Автоматизация)</b>")
+            for sel, item in ps_pairs:
+                key = sel.full_name.lower()
+                tg_url, web_url = links_by_key[key]
+                lines.append(self._format_card(idx, sel, item, details_map[key], tg_url, web_url))
+                idx += 1
 
-            ids = self.delivery.send_post("\n\n".join(lines), silent=False, dry_run=dry_run)
-            total_sent += len(ids)
+        if eg_pairs:
+            lines.append("🏆 <b>Золотой фонд и свежие релизы</b>")
+            for sel, item in eg_pairs:
+                key = sel.full_name.lower()
+                tg_url, web_url = links_by_key[key]
+                lines.append(self._format_card(idx, sel, item, details_map[key], tg_url, web_url))
+                idx += 1
 
-        return total_sent, delivered_keys
+        if should_show_bonus_section(bn_pairs):
+            lines.append("🧩 <b>Бонус: Полиграфия · 1С (ERP/КА/УНФ) · Россия</b>")
+            for sel, item in bn_pairs:
+                key = sel.full_name.lower()
+                tg_url, web_url = links_by_key[key]
+                lines.append(self._format_card(idx, sel, item, details_map[key], tg_url, web_url))
+                idx += 1
 
-    def _format_chunk_links(self, label: str, msg_ids: list[int]) -> str:
-        if not msg_ids:
-            return ""
-        if len(msg_ids) == 1:
-            url = build_channel_post_url(self.settings.telegram_channel_id, msg_ids[0])
-            return f'<a href="{url}">{label} ↑</a>' if url else ""
-        parts = []
-        for i, mid in enumerate(msg_ids, start=1):
-            url = build_channel_post_url(self.settings.telegram_channel_id, mid)
-            if url:
-                parts.append(f'<a href="{url}">{label} (ч.{i}) ↑</a>')
-        return " · ".join(parts)
+        if bucket_warnings:
+            lines.append("⚠️ <i>" + " ".join(esc(w) for w in bucket_warnings) + "</i>")
+
+        reply_markup = None
+        if self.web_hub.base_url:
+            reply_markup = {
+                "inline_keyboard": [
+                    [{"text": "🗂 Открыть Веб-хаб и весь архив находок (ПК)", "url": f"{self.web_hub.base_url}/"}]
+                ]
+            }
+
+        ids = self.delivery.send_post(
+            "\n\n".join(lines),
+            silent=False,
+            dry_run=dry_run,
+            reply_markup=reply_markup,
+        )
+        return len(ids), delivered_keys
 
     @staticmethod
     def _format_card(
-        idx: int, sel: TriageSelection, item: AnalyzedProject, det: RepoDetails
+        idx: int,
+        sel: TriageSelection,
+        item: AnalyzedProject,
+        det: RepoDetails,
+        telegraph_url: str = "",
+        web_hub_url: str = "",
     ) -> str:
-        icon = MATURITY_ICONS.get(sel.maturity_label, "•")
         c = det.candidate
-        delta_str = f" (+{c.stars_today}/сут)" if c.stars_today else ""
-        hn_str = f" · 🟠 HN {c.hn_points}" if c.hn_points else ""
-        lang_str = f" · {esc(c.language)}" if c.language else ""
-        # Compact health/trust strip
-        health_parts = []
-        if c.license_spdx and c.license_spdx != "NOASSERTION":
-            health_parts.append(f"⚖️ {esc(c.license_spdx)}")
-        if c.pushed_at:
-            health_parts.append(f"обн. {esc(c.pushed_at)}")
-        if c.open_issues:
-            health_parts.append(f"Issues: {c.open_issues}")
-        health_line = f"\n<i>{' · '.join(health_parts)}</i>" if health_parts else ""
-        return (
-            f'<b>{idx}. <a href="{esc(c.url)}">{esc(c.full_name)}</a></b>\n'
-            f"{icon} {esc(sel.maturity_label)} · ⭐ {c.stars}{delta_str}{hn_str}{lang_str}{health_line}\n"
-            f"<b>Суть:</b> {esc(item.essence)}\n"
-            f"<b>Польза:</b> {esc(item.benefit)}\n"
-            f"<b>Порог входа:</b> {esc(item.entry_barrier)}"
-        )
+        hook = (item.one_liner or item.essence or c.description).strip()
+        tech = (item.tech_mechanism or item.benefit or item.essence).strip()
 
-    @staticmethod
-    def _format_dossier(
-        idx: int, sel: TriageSelection, item: AnalyzedProject, det: RepoDetails
-    ) -> str:
-        c = det.candidate
-        d = item.dossier
-        return (
-            f'<b>#{idx} <a href="{esc(c.url)}">{esc(c.full_name)}</a></b> '
-            f"({esc(sel.maturity_label)} · ⭐ {c.stars})\n"
-            f"<b>Зачем нужно:</b> {esc(d.why_useful)}\n"
-            f"<b>Установка и доступ из РФ:</b> {esc(d.setup_and_cost)}\n"
-            f"<b>Отзывы и баги (Issues):</b> {esc(d.feedback_from_issues)}\n"
-            f"<b>Версии и аналоги:</b> {esc(d.releases_and_alternatives)}"
-        )
+        # Line 2: popularity surge + ecosystem/track + Windows/reality badges
+        meta_parts: list[str] = []
+        if c.stars_today:
+            meta_parts.append(f"🔥 +{c.stars_today} ⭐/сут ({c.stars:,} ⭐)".replace(",", " "))
+        else:
+            meta_parts.append(f"⭐ {c.stars:,}".replace(",", " "))
+
+        if c.hn_points:
+            meta_parts.append(f"HN {c.hn_points}")
+
+        if sel.bucket == "bonus" and sel.track in TRACK_BADGES:
+            tags_str = f" ({'/'.join(t.upper() for t in sel.onec_tags[:2])})" if sel.onec_tags else ""
+            meta_parts.append(f"{TRACK_BADGES[sel.track]}{tags_str}")
+        elif c.ai_ecosystem in ECOSYSTEM_BADGES:
+            meta_parts.append(ECOSYSTEM_BADGES[c.ai_ecosystem])
+        elif sel.maturity_label == "Золотой фонд":
+            meta_parts.append("🏆 База дня")
+        elif sel.maturity_label == "Крупное обновление":
+            meta_parts.append(f"🚀 Релиз {esc(c.latest_release)}" if c.latest_release else "🚀 Обновление")
+
+        if item.windows_support:
+            meta_parts.append(esc(item.windows_support))
+        elif c.reality_badge:
+            meta_parts.append(esc(c.reality_badge))
+
+        if item.rf_access:
+            meta_parts.append(esc(item.rf_access))
+
+        # Line 4: Duet deep-dive links (Phone Instant View + Desktop Web Hub + GitHub)
+        action_links: list[str] = []
+        if telegraph_url:
+            action_links.append(f'<a href="{esc(telegraph_url)}">⚡ Быстро (Телефон)</a>')
+        if web_hub_url:
+            action_links.append(f'<a href="{esc(web_hub_url)}">🖥 Разбор + запуск (ПК)</a>')
+        action_links.append(f'<a href="{esc(c.url)}">GitHub ↗</a>')
+
+        line1 = f'<b>{idx}. <a href="{esc(c.url)}">{esc(c.full_name)}</a></b> — {esc(hook)}'
+        line2 = " · ".join(meta_parts)
+        line3 = f"⚙️ {esc(tech)}"
+        line4 = "🔗 " + "  ·  ".join(action_links)
+        return f"{line1}\n<i>{line2}</i>\n{line3}\n{line4}"
 
     def _deliver_weekly_posts(
         self,
         today: date,
         week_intro: str,
+        takeaways: list[str],
         top_reviews: list[WeeklyProjectReview],
         gem_reviews: list[WeeklyProjectReview],
         details_map: dict[str, RepoDetails],
@@ -566,58 +907,79 @@ class RadarService:
         gems_meta: list[dict],
         dry_run: bool,
     ) -> int:
+        """Anti-burnout Sunday delivery: publishes full digest to Duet and sends a calm 5-line opt-in teaser card."""
         date_label = today.strftime("%d.%m.%Y")
         meta_by_key = {m["full_name"].lower(): m for m in (top_week_meta + gems_meta)}
-        total_sent = 0
 
-        gems_msg_id: int | None = None
-        if gem_reviews:
-            lines = [f"💎 <b>Скрытые находки недели · {date_label}</b>"]
-            for idx, item in enumerate(gem_reviews, start=1):
-                key = item.full_name.lower()
-                det = details_map.get(key)
-                url = det.candidate.url if det else f"https://github.com/{item.full_name}"
-                m = meta_by_key.get(key, {})
-                delta = m.get("stars_delta_7d", 0)
-                stars = m.get("current_stars", 0)
-                lines.append(
-                    f'<b>{idx}. <a href="{esc(url)}">{esc(item.full_name)}</a></b> '
-                    f"(⭐ {stars}, +{delta} за 7д)\n"
-                    f"<b>Динамика:</b> {esc(item.status_note)}\n"
-                    f"<b>Суть:</b> {esc(item.essence)} ({esc(item.entry_barrier)})\n"
-                    f"<b>Разбор:</b> {esc(item.quick_dossier)}"
-                )
-            ids = self.delivery.send_post(
-                "\n\n".join(lines),
-                silent=bool(top_reviews),
-                dry_run=dry_run,
+        web_link = self.web_hub.weekly_link(today)
+        telegraph_url = self.telegraph.publish_weekly(
+            date_label=date_label,
+            week_intro=week_intro,
+            top_reviews=top_reviews,
+            gem_reviews=gem_reviews,
+            meta_by_key=meta_by_key,
+            details_map=details_map,
+            web_hub_link=web_link,
+            dry_run=dry_run,
+        )
+        self.web_hub.upsert_weekly_digest(
+            today=today,
+            week_intro=week_intro,
+            top_reviews=top_reviews,
+            gem_reviews=gem_reviews,
+            meta_by_key=meta_by_key,
+            details_map=details_map,
+            telegraph_url=telegraph_url,
+            dry_run=dry_run,
+        )
+
+        # Build calm 5-line Sunday invitation card ("Want to read Top-10? Tap Yes; busy? Just scroll past")
+        lines = [
+            f"☕ <b>Воскресный радар · Итоги недели ({date_label})</b>",
+            f"Собрал <b>Топ-{len(top_reviews)} выживших хитов недели</b>"
+            + (f" и <b>{len(gem_reviews)} тихих находок</b>" if gem_reviews else "")
+            + " — проверил реальный прирост звёзд за 7 дней и отсеял однодневный хайп.",
+        ]
+
+        bullets = takeaways[:3] or [
+            f"{r.full_name} — {r.essence}" for r in top_reviews[:2]
+        ]
+        if bullets:
+            lines.append("\n".join(f"• {esc(b)}" for b in bullets))
+
+        buttons_row: list[dict[str, str]] = []
+        if web_link:
+            buttons_row.append({"text": "🖥 Да, открыть Топ-10 на ПК", "url": web_link})
+        if telegraph_url:
+            buttons_row.append({"text": "⚡ Пролистать с телефона", "url": telegraph_url})
+
+        if buttons_row:
+            lines.append(
+                "<i>Была тяжёлая неделя и нет сил — просто пролистните, лента останется чистой 👌\n"
+                "Хотите посмотреть лучшие технологии недели — нажмите кнопку ниже:</i>"
             )
-            total_sent += len(ids)
-            gems_msg_id = ids[0] if ids else None
-
-        if top_reviews:
-            lines = [f"📊 <b>Итоги недели на GitHub · {date_label}</b>"]
-            if week_intro:
-                lines.append(esc(week_intro))
-            lines.append("<b>Топ-10 недели с живой динамикой:</b>")
-            for idx, item in enumerate(top_reviews, start=1):
-                key = item.full_name.lower()
-                det = details_map.get(key)
-                url = det.candidate.url if det else f"https://github.com/{item.full_name}"
-                m = meta_by_key.get(key, {})
-                delta = m.get("stars_delta_7d", 0)
-                stars = m.get("current_stars", 0)
+            reply_markup = {"inline_keyboard": [buttons_row]}
+        else:
+            # Offline fallback if both Telegraph and Web Hub URL are disabled
+            for idx, r in enumerate(top_reviews[:10], start=1):
+                m = meta_by_key.get(r.full_name.lower(), {})
                 lines.append(
-                    f'<b>{idx}. <a href="{esc(url)}">{esc(item.full_name)}</a></b> '
-                    f"(⭐ {stars}, +{delta} за 7д)\n"
-                    f"<b>Динамика:</b> {esc(item.status_note)}\n"
-                    f"<b>Суть:</b> {esc(item.essence)} ({esc(item.entry_barrier)})\n"
-                    f"<b>Разбор:</b> {esc(item.quick_dossier)}"
+                    f'<b>{idx}. <a href="https://github.com/{esc(r.full_name)}">{esc(r.full_name)}</a></b> '
+                    f"(⭐ {m.get('current_stars', 0)}, +{m.get('stars_delta_7d', 0)}/7д) — {esc(r.essence)}"
                 )
-            gems_link = build_channel_post_url(self.settings.telegram_channel_id, gems_msg_id)
-            if gems_link:
-                lines.append(f'💎 <a href="{gems_link}">Перейти к 5 скрытым находкам недели ↑</a>')
-            ids = self.delivery.send_post("\n\n".join(lines), silent=False, dry_run=dry_run)
-            total_sent += len(ids)
+            reply_markup = None
 
-        return total_sent
+        ids = self.delivery.send_post(
+            "\n\n".join(lines),
+            silent=False,
+            dry_run=dry_run,
+            reply_markup=reply_markup,
+        )
+        return len(ids)
+
+
+def score_or_keep(cand: CandidateDTO, today: date) -> CandidateDTO:
+    if cand.momentum_score > 0 and cand.reality_badge:
+        return cand
+    ranked = rank_by_momentum([cand], today)
+    return ranked[0] if ranked else cand

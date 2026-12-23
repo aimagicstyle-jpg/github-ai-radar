@@ -29,16 +29,6 @@
     "score": 9,
     "url": "https://github.com/antirez/ds4"
   },
-  "binkljinokef/tesla-stock": {
-    "bucket": "personal",
-    "description": "tesla stock analysis CLI: open-source Python tool for TSLA price action, RSI(14), SMA20/50, annualised volatility and max drawdown from bundled daily OHLCV data. Works with --csv on any ticker.",
-    "full_name": "binkljinokef/tesla-stock",
-    "last_release_tag": "v0.1.0",
-    "last_shown_at": "2026-12-20",
-    "last_shown_stars": 107,
-    "score": 7,
-    "url": "https://github.com/binkljinokef/tesla-stock"
-  },
   "browser-use/browser-use": {
     "bucket": "evergreen",
     "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
@@ -129,16 +119,6 @@
     "score": 7,
     "url": "https://github.com/germondai/trawl"
   },
-  "huskerminion/techo5": {
-    "bucket": "personal",
-    "description": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
-    "full_name": "HuskerMinion/techo5",
-    "last_release_tag": "v1.6.86",
-    "last_shown_at": "2026-12-22",
-    "last_shown_stars": 1804,
-    "score": 8,
-    "url": "https://github.com/HuskerMinion/techo5"
-  },
   "immich-app/immich": {
     "bucket": "personal",
     "description": "High performance self-hosted photo and video management solution.",
@@ -193,7 +173,7 @@
     "bucket": "evergreen",
     "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
     "full_name": "n8n-io/n8n",
-    "last_release_tag": "stable",
+    "last_release_tag": "n8n@3.6.8",
     "last_shown_at": "2026-12-21",
     "last_shown_stars": 214809,
     "score": 9,
@@ -237,7 +217,7 @@
     "last_shown_at": "2026-12-22",
     "last_shown_stars": 96071,
     "score": 9,
-    "url": "https://github.com/All-Hands-AI/OpenHands"
+    "url": "https://github.com/OpenHands/OpenHands"
   },
   "qwinkletee/fastsh": {
     "bucket": "personal",
@@ -269,16 +249,6 @@
     "score": 7,
     "url": "https://github.com/SevenBT/nemo-assistant"
   },
-  "sickn33/agentic-awesome-skills": {
-    "bucket": "mainstream",
-    "description": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-    "full_name": "sickn33/agentic-awesome-skills",
-    "last_release_tag": "v23.0.0",
-    "last_shown_at": "2026-12-22",
-    "last_shown_stars": 53631,
-    "score": 9,
-    "url": "https://github.com/sickn33/agentic-awesome-skills"
-  },
   "sol1560/captae": {
     "bucket": "personal",
     "description": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
@@ -288,16 +258,6 @@
     "last_shown_stars": 2568,
     "score": 7,
     "url": "https://github.com/sol1560/Captae"
-  },
-  "walidboulanouar/freefall": {
-    "bucket": "mainstream",
-    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-    "full_name": "walidboulanouar/freefall",
-    "last_release_tag": "v0.3.0",
-    "last_shown_at": "2026-12-20",
-    "last_shown_stars": 35546,
-    "score": 8,
-    "url": "https://github.com/walidboulanouar/freefall"
   },
   "wrong-nebula/sculta": {
     "bucket": "mainstream",

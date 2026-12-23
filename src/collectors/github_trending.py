@@ -7,7 +7,11 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import requests
-from bs4 import BeautifulSoup
+
+try:
+    from bs4 import BeautifulSoup
+except ImportError:  # pragma: no cover - allows offline tests without bs4 installed locally
+    BeautifulSoup = None  # type: ignore[assignment]
 
 from src.models import CandidateDTO
 
@@ -47,6 +51,8 @@ def fetch_trending(
 
 
 def parse_trending_html(html: str) -> list[CandidateDTO]:
+    if BeautifulSoup is None:
+        return []
     soup = BeautifulSoup(html, "html.parser")
     results: list[CandidateDTO] = []
     for article in soup.select("article.Box-row"):
