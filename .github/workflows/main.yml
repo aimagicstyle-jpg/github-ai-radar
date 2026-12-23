@@ -32,11 +32,12 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   run-radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -89,7 +90,9 @@ jobs:
             echo "No state or Web Hub changes to commit"
             exit 0
           fi
-          git commit -m "chore: update radar state and web hub [skip ci]"
+          # No [skip ci] here: it would also block the GitHub Pages rebuild of docs/.
+          # This workflow has no push trigger, so the bot commit cannot loop.
+          git commit -m "chore: update radar state and web hub"
           PUSHED=0
           for i in 1 2 3; do
             if git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"; then
@@ -103,6 +106,17 @@ jobs:
             echo "ERROR: Failed to push updated state after 3 attempts"
             exit 1
           fi
+
+      - name: Request Web Hub rebuild (GitHub Pages)
+        if: success() && steps.commit_step.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || true
 
       - name: Alert Telegram on failure
         if: failure()

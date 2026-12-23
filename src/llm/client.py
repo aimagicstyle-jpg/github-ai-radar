@@ -33,17 +33,18 @@ def extract_json_object(raw_text: str) -> dict[str, Any]:
 class CascadeLLMClient:
     def __init__(self, cascade_config: dict[str, Any]) -> None:
         self.providers: list[dict[str, Any]] = cascade_config.get("providers", [])
-        self.pacing_seconds: float = float(cascade_config.get("pacing_seconds", 13.0))
-        self.timeout: int = int(cascade_config.get("request_timeout_seconds", 90))
+        self.pacing_seconds: float = float(cascade_config.get("pacing_seconds", 4.5))
+        self.timeout: int = int(cascade_config.get("request_timeout_seconds", 55))
         self.transient_retry_delay: float = float(
-            cascade_config.get("transient_retry_delay_seconds", 3.0)
+            cascade_config.get("transient_retry_delay_seconds", 2.0)
         )
         self.rpm_429_retry_delay: float = float(
-            cascade_config.get("rpm_429_retry_delay_seconds", 25.0)
+            cascade_config.get("rpm_429_retry_delay_seconds", 8.0)
         )
-        self.max_tokens: int = int(cascade_config.get("max_tokens", 4096))
+        self.max_tokens: int = int(cascade_config.get("max_tokens", 6144))
         self._last_call_ts: float = 0.0
         self._tripped_models: set[str] = set()
+        self._provider_429_hits: dict[str, int] = {}
         self.usage_log: list[dict[str, Any]] = []
 
     def _pace(self) -> None:
@@ -69,17 +70,22 @@ class CascadeLLMClient:
 
     @staticmethod
     def _should_trip_circuit(exc: Exception) -> bool:
+        if isinstance(exc, requests.Timeout):
+            return True
         if isinstance(exc, requests.HTTPError) and exc.response is not None:
-            return exc.response.status_code in (400, 401, 403, 404, 429)
+            return exc.response.status_code in (400, 401, 403, 404, 429, 502, 503, 504)
         text = str(exc).lower()
-        return any(tok in text for tok in ("429", "quota", "401", "403", "404", "not found", "location is not supported"))
+        return any(
+            tok in text
+            for tok in ("429", "quota", "401", "403", "404", "not found", "timed out", "location is not supported")
+        )
 
     @staticmethod
     def _is_transient(exc: Exception) -> bool:
-        if isinstance(exc, (requests.Timeout, requests.ConnectionError)):
+        if isinstance(exc, requests.ConnectionError) and not isinstance(exc, requests.Timeout):
             return True
         if isinstance(exc, requests.HTTPError) and exc.response is not None:
-            return exc.response.status_code in (500, 502, 503, 504)
+            return exc.response.status_code == 500
         return False
 
     def call_json(
@@ -131,6 +137,7 @@ class CascadeLLMClient:
                                 "status": "ok",
                             }
                         )
+                        self._provider_429_hits[provider["name"]] = 0
                         logger.info(
                             "LLM stage=%s (%s) succeeded via %s (tokens=%s)",
                             stage,
@@ -140,11 +147,15 @@ class CascadeLLMClient:
                         )
                         return validated
                     except Exception as exc:
-                        if attempt == 0 and self._is_429(exc):
-                            delay = self._retry_after_seconds(exc, self.rpm_429_retry_delay)
-                            logger.warning("HTTP 429 on %s — waiting %.1fs before retry", model_key, delay)
-                            time.sleep(delay)
-                            continue
+                        pname = provider["name"]
+                        if self._is_429(exc):
+                            self._provider_429_hits[pname] = self._provider_429_hits.get(pname, 0) + 1
+                            # Only sleep & retry on the very first 429 of this provider; if provider keeps 429ing, fail fast
+                            if attempt == 0 and self._provider_429_hits[pname] <= 1:
+                                delay = min(12.0, self._retry_after_seconds(exc, self.rpm_429_retry_delay))
+                                logger.warning("HTTP 429 on %s — waiting %.1fs before retry", model_key, delay)
+                                time.sleep(delay)
+                                continue
                         if attempt == 0 and self._is_transient(exc):
                             logger.warning("Transient error on %s (%s), retrying once", model_key, exc)
                             time.sleep(self.transient_retry_delay)

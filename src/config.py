@@ -45,7 +45,7 @@ class Settings:
     max_personal: int = 4
     max_weekly_top: int = 10
     max_weekly_gems: int = 5
-    llm_batch_size: int = 4
+    llm_batch_size: int = 2
 
     @staticmethod
     def _infer_github_pages_url() -> str:

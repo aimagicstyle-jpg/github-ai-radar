@@ -127,6 +127,7 @@ def run_all() -> None:
         {"full_name": "maker/klipper-macros", "description": "3D printing Klipper FDM macros for Bambu and Prusa", "topics": ["3d-printing"]},
         {"full_name": "pos/thermal-receipt", "description": "ESC/POS thermal receipt printer driver", "topics": []},
         {"full_name": "sec/fingerprint-lib", "description": "Device fingerprint utility", "topics": []},
+        {"full_name": "markusthiel/lumio", "description": "Self-hosted photo and video gallery for photographers and studios", "topics": []},
     ]:
         v = engine.evaluate(bad_poly, track="polygraphy")
         assert not v.allowed and v.reason == "polygraphy_false_positive", (bad_poly, v)
@@ -211,7 +212,13 @@ def run_all() -> None:
     v_ru_noise = engine.evaluate({"full_name": "stu/ru-diplom", "description": "Дипломная работа на Python", "topics": ["russian"]}, track="ru")
     assert not v_ru_noise.allowed and v_ru_noise.reason == "ru_noise", v_ru_noise
 
-    print(f"ALL v3.2/v3.3 ADDON TESTS PASSED (11/11 groups; total isolated lane queries={total_q}).")
+    # 12. Fast Timeout Circuit Breaker test: requests.Timeout trips circuit immediately without retry delay
+    import requests as _req
+    from src.llm.client import CascadeLLMClient
+    assert CascadeLLMClient._should_trip_circuit(_req.Timeout("read timed out")) is True
+    assert CascadeLLMClient._is_transient(_req.Timeout("read timed out")) is False
+
+    print(f"ALL v3.2/v3.3 ADDON TESTS PASSED (12/12 groups; total isolated lane queries={total_q}).")
 
 
 class TestV32Addon(unittest.TestCase):

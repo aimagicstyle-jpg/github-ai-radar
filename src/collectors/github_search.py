@@ -104,7 +104,7 @@ def search_repositories(
 def collect_topic_candidates(
     translated_topics: dict[str, list[str]],
     github_token: str = "",
-    pacing_seconds: float = 2.1,
+    pacing_seconds: float = 1.4,
 ) -> list[CandidateDTO]:
     """Two-window search (fresh <=45d + rising <=180d) avoiding stale mega-repos and noisy sort=updated."""
     collected: list[CandidateDTO] = []

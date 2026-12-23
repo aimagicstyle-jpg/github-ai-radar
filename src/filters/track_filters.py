@@ -92,7 +92,7 @@ POLYGRAPHY_FALSE_POSITIVE_PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("3d-print", r"\b3d[-\s]?print\w*|\bfdm\b|\bklipper\b|\bmarlin\b|\bbambu\b|\bprusa\b|\bgcode\b|\bstl\b"),
     ("receipt-printer", r"thermal[-\s]?print\w*|receipt[-\s]?print\w*|esc/?pos|pos[-\s]?print\w*|термопринтер|чеков\w*\s+принтер"),
     ("code-print", r"pretty[-\s]?print\w*|print[-\s]?statement|fingerprint|blueprint"),
-    ("photo-diy", r"3d[-\s]?model|octoprint|slicer"),
+    ("photo-diy", r"3d[-\s]?model|octoprint|slicer|photo(?:\s+and\s+video)?\s+gallery|for\s+photographers"),
 )
 
 # Priority AI ecosystems (user focus: Gemini, ChatGPT/OpenAI, Kimi/Moonshot)
