@@ -8,5 +8,5 @@
 "1С:Полиграфия" OR "1C:Polygraphy" OR "Полиграфия 2"
 полиграфия OR типография OR флексопечать OR "допечатная подготовка"
 topic:prepress
-flexography OR flexo OR "pdf imposition" OR "pdf preflight" OR "offset printing"
-"print shop" OR "web-to-print" OR "color separation" OR "спуск полос" OR cmyk
+flexography OR "flexo printing" OR "pdf imposition" OR "pdf preflight" OR "offset printing"
+"web-to-print" OR "color separation" OR "спуск полос" OR "icc profile" OR "cmyk pdf"

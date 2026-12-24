@@ -225,7 +225,19 @@ class TestV33DuetPipeline(unittest.TestCase):
                         TriageSelection(full_name="cn/hidden-cjk", bucket="mainstream", score=8, maturity_label="Новинка"),
                     ]
                 ),
-                # 3. Mainstream editorial batch
+                # 3. Bonus LLM Triage approves genuine prepress tool (runs at Stage 6 before Stage 8 editorial)
+                TriageResponse(
+                    selected=[
+                        TriageSelection(
+                            full_name="org/flexo-imposition",
+                            bucket="bonus",
+                            score=9,
+                            maturity_label="Активный рост",
+                            reason="Настоящий инструмент спуска полос PDF для флексопечати",
+                        )
+                    ]
+                ),
+                # 4. Mainstream editorial batch
                 BatchDigestResponse(
                     highlights_30s="Главный хит — saadkamal/opensky для управления Windows 11 голосом.",
                     items=[
@@ -249,7 +261,7 @@ class TestV33DuetPipeline(unittest.TestCase):
                         )
                     ],
                 ),
-                # 4. Evergreen editorial batch
+                # 5. Evergreen editorial batch
                 BatchDigestResponse(
                     items=[
                         AnalyzedProject(
@@ -261,9 +273,9 @@ class TestV33DuetPipeline(unittest.TestCase):
                         )
                     ]
                 ),
-                # 5. Bonus lane editorial fails -> tests compact card fallback!
+                # 6. Bonus lane editorial fails -> tests compact card fallback!
                 RuntimeError("429 free tier RPD exhausted on bonus"),
-                # 6. Sunday weekly review
+                # 7. Sunday weekly review
                 WeeklyBatchResponse(
                     section_intro="Неделя прошла под знаком экранных агентов для Windows 11.",
                     top_takeaways=["saadkamal/opensky набрал +900 ⭐ и выпустил инсталлятор под Win 11"],

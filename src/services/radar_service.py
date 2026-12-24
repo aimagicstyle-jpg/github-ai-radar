@@ -448,6 +448,48 @@ class RadarService:
                 }
             )
 
+        # Optional AI triage on bonus pool to eliminate homonyms & generic web color pickers
+        if scored_pool:
+            try:
+                bt_payload = {
+                    "candidates": [
+                        {
+                            "full_name": p["full_name"],
+                            "track": p["track"],
+                            "onec_tags": list(p["onec_tags"]),
+                            "stars": p["stars"],
+                            "language": dto_by_key[p["full_name"].lower()].language,
+                            "topics": dto_by_key[p["full_name"].lower()].topics[:6],
+                            "description": dto_by_key[p["full_name"].lower()].description[:240],
+                        }
+                        for p in scored_pool[:24]
+                    ]
+                }
+                bt_res = self.llm.call_json(
+                    system_prompt=self.settings.load_prompt("bonus_triage.md"),
+                    user_payload=json.dumps(bt_payload, ensure_ascii=False),
+                    response_model=TriageResponse,
+                    stage="bonus_triage",
+                    tier="triage",
+                )
+                ai_scores = {
+                    s.full_name.lower(): s.score
+                    for s in bt_res.selected
+                    if s.score >= min_score
+                }
+                scored_pool = [
+                    {**p, "score": float(ai_scores[p["full_name"].lower()])}
+                    for p in scored_pool
+                    if p["full_name"].lower() in ai_scores
+                ]
+            except Exception as exc:
+                logger.warning("Bonus LLM triage skipped (%s); falling back to strict target tags only", exc)
+                scored_pool = [
+                    p
+                    for p in scored_pool
+                    if (set(p["onec_tags"]) & PRIORITY_TARGET_ONEC_TAGS) or p["stars"] >= 40
+                ]
+
         chosen = select_bonus_items(
             regular_items=regular_sel,
             bonus_candidates=scored_pool,
@@ -483,13 +525,9 @@ class RadarService:
     ) -> tuple[BatchDigestResponse, str]:
         if not bonus_sel:
             return BatchDigestResponse(), ""
-        extra_rules = []
-        for extra_file in ("dossier_1c.md", "dossier_polygraphy.md"):
-            p = self.settings.prompts_dir / extra_file
-            if p.exists():
-                extra_rules.append(p.read_text(encoding="utf-8").strip())
-        combined_prompt = base_prompt + ("\n\n" + "\n\n".join(extra_rules) if extra_rules else "")
-        res, err = self._safe_analyze_bucket("bonus", bonus_sel, details_map, combined_prompt)
+        # Use clean JSON-schema base_prompt (already includes 1c & polygraphy field instructions)
+        # without appending legacy plain-Markdown dossier_*.md templates that broke JSON output.
+        res, err = self._safe_analyze_bucket("bonus", bonus_sel, details_map, base_prompt)
         if res.items or not fallback_on_limit:
             return res, err
 

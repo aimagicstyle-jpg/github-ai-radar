@@ -128,6 +128,10 @@ def run_all() -> None:
         {"full_name": "pos/thermal-receipt", "description": "ESC/POS thermal receipt printer driver", "topics": []},
         {"full_name": "sec/fingerprint-lib", "description": "Device fingerprint utility", "topics": []},
         {"full_name": "markusthiel/lumio", "description": "Self-hosted photo and video gallery for photographers and studios", "topics": []},
+        {"full_name": "nroi/flexo", "description": "a central pacman cache", "topics": ["archlinux"]},
+        {"full_name": "delucis/starlight-theme-flexoki", "description": "Starlight theme based on the Flexoki colour palette", "topics": []},
+        {"full_name": "side-codes/anyColorPicker", "description": "Color picker for KMP and CMP — Kotlin Multiplatform, Compose Multiplatform", "topics": []},
+        {"full_name": "omgovich/colord", "description": "A tiny yet powerful JavaScript library for high-performance color manipulations and conversions", "topics": []},
     ]:
         v = engine.evaluate(bad_poly, track="polygraphy")
         assert not v.allowed and v.reason == "polygraphy_false_positive", (bad_poly, v)

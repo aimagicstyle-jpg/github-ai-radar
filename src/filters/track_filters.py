@@ -93,6 +93,19 @@ POLYGRAPHY_FALSE_POSITIVE_PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("receipt-printer", r"thermal[-\s]?print\w*|receipt[-\s]?print\w*|esc/?pos|pos[-\s]?print\w*|термопринтер|чеков\w*\s+принтер"),
     ("code-print", r"pretty[-\s]?print\w*|print[-\s]?statement|fingerprint|blueprint"),
     ("photo-diy", r"3d[-\s]?model|octoprint|slicer|photo(?:\s+and\s+video)?\s+gallery|for\s+photographers"),
+    (
+        "web-ui-color",
+        r"color[-\s]?picker|colour\s+palette|color\s+palette|starlight[-\s]?theme|flexoki|pacman\s+cache|"
+        r"jetpack\s+compose|kotlin\s+multiplatform|manipulate\s+various\s+color|color\s+manipulations\s+and\s+conversions",
+    ),
+)
+
+GENUINE_PRINT_PRODUCTION_RE = re.compile(
+    r"1[cс][:_\-\s]?полиграф|1[cс][:_\-\s]?polygraph|полиграф|типограф|флексопечать|флексограф|flexograph|"
+    r"flexo[-\s]?print|prepress|допечатн|\bimposition\b|спуск\w*\s+полос|\bpreflight\b|цветоделен|"
+    r"color[-\s]separation|offset[-\s]print|офсетн|web[-\s]to[-\s]print|icc[-\s]?profile|pantone|"
+    r"print\s+(?:production|workflow|shop|house)|печатн\w+\s+производств",
+    re.IGNORECASE,
 )
 
 # Priority AI ecosystems (user focus: Gemini, ChatGPT/OpenAI, Kimi/Moonshot)
@@ -323,20 +336,28 @@ class TrackFilterEngine:
             if reg_verdict is not None:
                 return reg_verdict
             tags = detect_onec_tags(repo, readme_text)
-            if not _has_strong_polygraphy_signal(meta_text, readme_text):
-                for fp_label, fp_pat in POLYGRAPHY_FALSE_POSITIVE_PATTERNS:
-                    if re.search(fp_pat, meta_text, re.IGNORECASE):
-                        return FilterVerdict(
-                            allowed=False,
-                            reason="polygraphy_false_positive",
-                            matched_term=fp_label,
-                            onec_tags=tags,
-                        )
-            else:
-                # Even with a loose printing word, block explicit 3D printing repos unless true commercial prepress
-                if re.search(r"\b3d[-\s]?print\w*|\bfdm\b|\bklipper\b|\bmarlin\b", meta_text, re.IGNORECASE):
-                    if not re.search(r"prepress|допечатн|флексо|flexo|cmyk|pantone|imposition|типограф|полиграф", meta_text, re.IGNORECASE):
-                        return FilterVerdict(allowed=False, reason="polygraphy_false_positive", matched_term="3d-print", onec_tags=tags)
+            combined_sample = f"{meta_text} {readme_text[:1000].lower()}"
+            has_genuine_print = bool(GENUINE_PRINT_PRODUCTION_RE.search(combined_sample))
+
+            for fp_label, fp_pat in POLYGRAPHY_FALSE_POSITIVE_PATTERNS:
+                if re.search(fp_pat, meta_text, re.IGNORECASE) and not has_genuine_print:
+                    return FilterVerdict(
+                        allowed=False,
+                        reason="polygraphy_false_positive",
+                        matched_term=fp_label,
+                        onec_tags=tags,
+                    )
+
+            # Reject homonyms (e.g. 'nroi/flexo' pacman cache) that have zero commercial printing context in description/topics/readme
+            desc_and_topics = f"{str(_get_field(repo, 'description') or '')} {' '.join(topics)} {readme_text[:1000]}".lower()
+            if not has_genuine_print and not re.search(r"\bcmyk\b|печат|print", desc_and_topics, re.IGNORECASE):
+                return FilterVerdict(
+                    allowed=False,
+                    reason="polygraphy_false_positive",
+                    matched_term="no_print_context",
+                    onec_tags=tags,
+                )
+
             if "polygraphy" not in tags:
                 tags = ("polygraphy",) + tags
             return FilterVerdict(allowed=True, reason="ok", onec_tags=tags)
