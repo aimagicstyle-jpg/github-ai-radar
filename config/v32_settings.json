@@ -14,8 +14,9 @@
     "fallback_to_compact_card_on_llm_limit": true
   },
   "topic_rotation": {
-    "use_weekly_rotation": false,
-    "note": "Сейчас активен ваш текущий config/topics.txt. Ротацию topics_weekly_rotation.json оставляем выключенной до проверки удобства."
+    "use_weekly_rotation": true,
+    "mode": "append_to_topics_txt",
+    "note": "К базовым темам config/topics.txt каждый день (Пн–Сб) мягко добавляется 1 дополнительная категория дня из topics_weekly_rotation.json."
   },
   "lanes": {
     "ru": {

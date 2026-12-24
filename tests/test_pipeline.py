@@ -372,8 +372,11 @@ class TestV33DuetPipeline(unittest.TestCase):
                 self.assertEqual(sent_daily, 1)  # Exactly ONE crisp daily post (no dossier walls!)
 
                 daily_html, daily_markup = sent_payloads[0]
-                self.assertIn("⚡ Быстро (Телефон)", daily_html)
-                self.assertIn("🖥 Разбор + запуск (ПК)", daily_html)
+                self.assertIn("🎯 <b>Если читать сегодня одно:</b>", daily_html)
+                self.assertIn("📱 Кратко (1 мин)", daily_html)
+                self.assertIn("💻 Подробно", daily_html)
+                self.assertNotIn("🪟", daily_html)
+                self.assertNotIn("↗", daily_html)
                 self.assertIn("https://demo.github.io/radar/#repo=saadkamal--opensky", daily_html)
                 self.assertIn("org/flexo-imposition", daily_html)  # Bonus lane compact fallback rendered!
                 self.assertNotIn("cn/hidden-cjk", daily_html)

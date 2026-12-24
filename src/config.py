@@ -41,11 +41,22 @@ class Settings:
     snapshot_retention_days: int = 60
     history_retention_days: int = 180
     digests_retention_days: int = 90
-    max_mainstream: int = 4
-    max_personal: int = 4
+    max_mainstream: int = 3
+    max_personal: int = 3
     max_weekly_top: int = 10
     max_weekly_gems: int = 5
     llm_batch_size: int = 2
+    github_username: str = ""
+
+    @staticmethod
+    def _infer_github_username() -> str:
+        explicit = os.getenv("GITHUB_USERNAME", "").strip()
+        if explicit:
+            return explicit
+        gh_repo = os.getenv("GITHUB_REPOSITORY", "").strip()
+        if "/" in gh_repo:
+            return gh_repo.split("/", 1)[0].strip()
+        return ""
 
     @staticmethod
     def _infer_github_pages_url() -> str:
@@ -77,6 +88,7 @@ class Settings:
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
             openrouter_api_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
             web_hub_url=cls._infer_github_pages_url(),
+            github_username=cls._infer_github_username(),
             enable_telegraph=tg_flag,
             min_quality_score=int(os.getenv("MIN_QUALITY_SCORE", "7")),
             dedup_days=int(os.getenv("DEDUP_DAYS", "30")),

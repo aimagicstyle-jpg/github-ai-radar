@@ -9,6 +9,7 @@ from typing import Any
 
 from src.collectors.github_graphql import enrich_candidates_metadata, fetch_details_batch
 from src.collectors.github_search import collect_topic_candidates
+from src.collectors.github_stars import extract_starred_taste_topics, fetch_user_starred_repos
 from src.collectors.github_trending import fetch_trending
 from src.collectors.hacker_news import fetch_show_hn_github
 from src.collectors.isolated_lanes import collect_all_bonus_lanes
@@ -96,24 +97,25 @@ class RadarService:
 
     def _resolve_active_topics(
         self, today: date, dry_run: bool
-    ) -> tuple[dict[str, list[str]], dict[str, set[str]]]:
-        rot_path = self.settings.config_dir / "topics_weekly_rotation.json"
-        if rot_path.exists() and today.weekday() <= 5:
-            try:
-                rot = select_topics_for_weekday(rot_path, weekday_int=today.weekday())
-                if rot.get("enabled") and rot.get("topics"):
-                    label = rot.get("label", "Тема дня")
-                    return {label: list(rot["topics"])}, {}
-            except Exception as exc:
-                logger.warning("Weekly topic rotation check failed (%s); using topics.txt", exc)
-
-        return sync_topics(
+    ) -> tuple[dict[str, list[str]], dict[str, set[str]], str]:
+        translated_map, stop_words = sync_topics(
             topics_path=self.settings.config_dir / "topics.txt",
             storage=self.storage,
             llm=self.llm,
             translator_prompt=self.settings.load_prompt("topic_translator.md"),
             dry_run=dry_run,
         )
+        day_theme = ""
+        rot_path = self.settings.config_dir / "topics_weekly_rotation.json"
+        if rot_path.exists() and today.weekday() <= 5:
+            try:
+                rot = select_topics_for_weekday(rot_path, weekday_int=today.weekday())
+                if rot.get("enabled") and rot.get("topics"):
+                    day_theme = str(rot.get("label") or "Тема дня")
+                    translated_map[day_theme] = list(rot["topics"])
+            except Exception as exc:
+                logger.warning("Weekly topic rotation check failed (%s); using topics.txt only", exc)
+        return translated_map, stop_words, day_theme
 
     def run_daily(self, dry_run: bool = False, force: bool = False, run_date: date | None = None) -> int:
         today = run_date or today_msk()
@@ -123,8 +125,16 @@ class RadarService:
 
         track_engine = TrackFilterEngine(config_dir=self.settings.config_dir)
 
-        # 1. Batch-translate Russian topics (or load weekday rotation if enabled)
-        translated_topics, stop_words_by_topic = self._resolve_active_topics(today, dry_run=dry_run)
+        # 1. Batch-translate Russian topics + append weekday bonus category (Mon-Sat)
+        translated_topics, stop_words_by_topic, day_theme = self._resolve_active_topics(today, dry_run=dry_run)
+
+        # 1b. Sync user's GitHub Stars (shared Android <-> Windows 11 shelf & taste signal)
+        starred_repos = (
+            fetch_user_starred_repos(self.settings.github_username, github_token=self.settings.github_token)
+            if self.settings.github_username
+            else []
+        )
+        starred_topics = extract_starred_taste_topics(starred_repos)
 
         # 2. Multi-signal discovery: Show HN + GitHub Trending + Priority Gemini/ChatGPT/Kimi Search
         show_hn = fetch_show_hn_github()
@@ -158,8 +168,8 @@ class RadarService:
                 digests_days=self.settings.digests_retention_days,
             )
 
-        # 4. Momentum pre-ranking (with Gemini/ChatGPT/Kimi & Windows boost) -> Triage LLM
-        ranked = rank_by_momentum(filtered, today)
+        # 4. Momentum pre-ranking (with Gemini/ChatGPT/Kimi, Windows & GitHub Stars taste boost) -> Triage LLM
+        ranked = rank_by_momentum(filtered, today, starred_topics=starred_topics)
         balanced = select_balanced_for_triage(ranked)
 
         mainstream_sel: list[TriageSelection] = []
@@ -329,6 +339,8 @@ class RadarService:
             v32_cfg=v32_cfg,
             dry_run=dry_run,
             bucket_warnings=[w for w in [ms_err, ps_err, eg_err, bn_err] if w],
+            day_theme=day_theme,
+            starred_repos=starred_repos,
         )
 
         if not dry_run and delivered_keys:
@@ -774,6 +786,8 @@ class RadarService:
         v32_cfg: dict[str, Any],
         dry_run: bool,
         bucket_warnings: list[str],
+        day_theme: str = "",
+        starred_repos: list[dict[str, Any]] | None = None,
     ) -> tuple[int, set[str]]:
         date_label = today.strftime("%d.%m.%Y")
         ms_by_key = {it.full_name.lower(): it for it in ms_batch.items}
@@ -809,18 +823,39 @@ class RadarService:
             links_by_key[key] = (tg_link, web_link)
             hub_entries.append((sel, item, det, tg_link))
 
-        self.web_hub.upsert_daily_items(today=today, entries=hub_entries, dry_run=dry_run)
+        self.web_hub.upsert_daily_items(
+            today=today,
+            entries=hub_entries,
+            starred_repos=starred_repos,
+            dry_run=dry_run,
+        )
 
-        # 2. Compose ONE crisp, scannable Telegram post (3-4 lines per project, zero walls of text!)
+        # 2. Compose ONE crisp, metro-friendly Telegram post
         lines: list[str] = [f"☀️ <b>GitHub AI Radar · {date_label}</b>"]
+
+        # "If you read only ONE thing today" spotlight
+        primary_pool = ms_pairs + ps_pairs
+        if primary_pool:
+            top_sel, top_item = max(
+                primary_pool,
+                key=lambda pair: (pair[0].score, details_map[pair[0].full_name.lower()].candidate.momentum_score),
+            )
+            top_key = top_sel.full_name.lower()
+            top_tg, top_web = links_by_key[top_key]
+            top_link = top_tg or top_web or details_map[top_key].candidate.url
+            top_hook = (top_item.one_liner or top_item.essence).strip()
+            lines.append(
+                f'🎯 <b>Если читать сегодня одно:</b> <a href="{esc(top_link)}">{esc(top_sel.full_name)}</a> '
+                f"({top_sel.score}/10) — {esc(top_hook)}"
+            )
 
         summary_parts = [h for h in [ms_batch.highlights_30s.strip(), ps_batch.highlights_30s.strip()] if h]
         if v32_cfg.get("bonus_policy", {}).get("add_beacons_to_30s_summary", True) and bn_pairs:
             beacons = build_bonus_beacons([s for s, _ in bn_pairs])
             if beacons:
-                summary_parts.append(" · ".join(beacons[:3]))
+                summary_parts.append(" · ".join(beacons[:2]))
         if summary_parts:
-            lines.append(f"⚡ <b>Главное:</b> {esc(' '.join(summary_parts))}")
+            lines.append(f"⚡ <b>За 15 сек:</b> {esc(' '.join(summary_parts[:2]))}")
 
         trend_notes = [b for b in [ms_batch.trend_battle.strip(), ps_batch.trend_battle.strip()] if b]
         if trend_notes:
@@ -828,7 +863,7 @@ class RadarService:
 
         idx = 1
         if ms_pairs:
-            lines.append("🚀 <b>Прорывы (Gemini · ChatGPT · Kimi · Топ GitHub)</b>")
+            lines.append("🚀 <b>Прорывы (Gemini · ChatGPT · Kimi · Топ)</b>")
             for sel, item in ms_pairs:
                 key = sel.full_name.lower()
                 tg_url, web_url = links_by_key[key]
@@ -836,7 +871,8 @@ class RadarService:
                 idx += 1
 
         if ps_pairs:
-            lines.append("🎯 <b>Под ваши задачи (Windows · Без мыши · Автоматизация)</b>")
+            theme_note = f" + {day_theme.split('—', 1)[-1].strip()}" if "—" in day_theme else ""
+            lines.append(f"🎯 <b>Под ваши задачи{esc(theme_note)}</b>")
             for sel, item in ps_pairs:
                 key = sel.full_name.lower()
                 tg_url, web_url = links_by_key[key]
@@ -844,19 +880,19 @@ class RadarService:
                 idx += 1
 
         if eg_pairs:
-            lines.append("🏆 <b>Золотой фонд и свежие релизы</b>")
+            lines.append("🏆 <b>Золотой фонд (коротко)</b>")
             for sel, item in eg_pairs:
                 key = sel.full_name.lower()
                 tg_url, web_url = links_by_key[key]
-                lines.append(self._format_card(idx, sel, item, details_map[key], tg_url, web_url))
+                lines.append(self._format_compact_card(idx, sel, item, details_map[key], tg_url, web_url))
                 idx += 1
 
         if should_show_bonus_section(bn_pairs):
-            lines.append("🧩 <b>Бонус: Полиграфия · 1С (ERP/КА/УНФ) · Россия</b>")
+            lines.append("🧩 <b>Бонус: Полиграфия · 1С · РФ</b>")
             for sel, item in bn_pairs:
                 key = sel.full_name.lower()
                 tg_url, web_url = links_by_key[key]
-                lines.append(self._format_card(idx, sel, item, details_map[key], tg_url, web_url))
+                lines.append(self._format_compact_card(idx, sel, item, details_map[key], tg_url, web_url))
                 idx += 1
 
         if bucket_warnings:
@@ -866,7 +902,10 @@ class RadarService:
         if self.web_hub.base_url:
             reply_markup = {
                 "inline_keyboard": [
-                    [{"text": "🗂 Открыть Веб-хаб и весь архив находок (ПК)", "url": f"{self.web_hub.base_url}/"}]
+                    [
+                        {"text": "💻 Веб-хаб и Архив", "url": f"{self.web_hub.base_url}/"},
+                        {"text": "⭐ Мои звёзды", "url": f"{self.web_hub.base_url}/#stars"},
+                    ]
                 ]
             }
 
@@ -879,7 +918,12 @@ class RadarService:
         return len(ids), delivered_keys
 
     @staticmethod
+    def _clean_badges_text(text: str) -> str:
+        return (text or "").replace("🪟", "").replace("↗", "").strip()
+
+    @classmethod
     def _format_card(
+        cls,
         idx: int,
         sel: TriageSelection,
         item: AnalyzedProject,
@@ -888,50 +932,68 @@ class RadarService:
         web_hub_url: str = "",
     ) -> str:
         c = det.candidate
-        hook = (item.one_liner or item.essence or c.description).strip()
-        tech = (item.tech_mechanism or item.benefit or item.essence).strip()
+        hook = cls._clean_badges_text(item.one_liner or item.essence or c.description)
+        tech = cls._clean_badges_text(item.tech_mechanism or item.benefit or item.essence)
+        verdict = item.verdict_tag or ("Попробовать" if sel.score >= 9 else "В копилку")
 
-        # Line 2: popularity surge + ecosystem/track + Windows/reality badges
-        meta_parts: list[str] = []
+        meta_parts: list[str] = [f"{verdict} ({sel.score}/10)"]
         if c.stars_today:
-            meta_parts.append(f"🔥 +{c.stars_today} ⭐/сут ({c.stars:,} ⭐)".replace(",", " "))
+            meta_parts.append(f"+{c.stars_today} ⭐/сут ({c.stars:,} ⭐)".replace(",", " "))
         else:
             meta_parts.append(f"⭐ {c.stars:,}".replace(",", " "))
 
-        if c.hn_points:
-            meta_parts.append(f"HN {c.hn_points}")
-
-        if sel.bucket == "bonus" and sel.track in TRACK_BADGES:
-            tags_str = f" ({'/'.join(t.upper() for t in sel.onec_tags[:2])})" if sel.onec_tags else ""
-            meta_parts.append(f"{TRACK_BADGES[sel.track]}{tags_str}")
-        elif c.ai_ecosystem in ECOSYSTEM_BADGES:
+        if c.ai_ecosystem in ECOSYSTEM_BADGES:
             meta_parts.append(ECOSYSTEM_BADGES[c.ai_ecosystem])
-        elif sel.maturity_label == "Золотой фонд":
-            meta_parts.append("🏆 База дня")
-        elif sel.maturity_label == "Крупное обновление":
-            meta_parts.append(f"🚀 Релиз {esc(c.latest_release)}" if c.latest_release else "🚀 Обновление")
 
-        if item.windows_support:
-            meta_parts.append(esc(item.windows_support))
-        elif c.reality_badge:
-            meta_parts.append(esc(c.reality_badge))
-
+        win_str = cls._clean_badges_text(item.windows_support)
+        if win_str:
+            meta_parts.append(win_str)
+        if item.pc_requirements:
+            meta_parts.append(cls._clean_badges_text(item.pc_requirements))
         if item.rf_access:
-            meta_parts.append(esc(item.rf_access))
+            meta_parts.append(cls._clean_badges_text(item.rf_access))
 
-        # Line 4: Duet deep-dive links (Phone Instant View + Desktop Web Hub + GitHub)
         action_links: list[str] = []
         if telegraph_url:
-            action_links.append(f'<a href="{esc(telegraph_url)}">⚡ Быстро (Телефон)</a>')
+            action_links.append(f'<a href="{esc(telegraph_url)}">📱 Кратко (1 мин)</a>')
         if web_hub_url:
-            action_links.append(f'<a href="{esc(web_hub_url)}">🖥 Разбор + запуск (ПК)</a>')
-        action_links.append(f'<a href="{esc(c.url)}">GitHub ↗</a>')
+            action_links.append(f'<a href="{esc(web_hub_url)}">💻 Подробно</a>')
+        action_links.append(f'<a href="{esc(c.url)}">GitHub</a>')
 
         line1 = f'<b>{idx}. <a href="{esc(c.url)}">{esc(c.full_name)}</a></b> — {esc(hook)}'
         line2 = " · ".join(meta_parts)
         line3 = f"⚙️ {esc(tech)}"
-        line4 = "🔗 " + "  ·  ".join(action_links)
+        if item.main_con:
+            line3 += f"\n👎 <i>Минус: {esc(cls._clean_badges_text(item.main_con))}</i>"
+        line4 = " · ".join(action_links)
         return f"{line1}\n<i>{line2}</i>\n{line3}\n{line4}"
+
+    @classmethod
+    def _format_compact_card(
+        cls,
+        idx: int,
+        sel: TriageSelection,
+        item: AnalyzedProject,
+        det: RepoDetails,
+        telegraph_url: str = "",
+        web_hub_url: str = "",
+    ) -> str:
+        c = det.candidate
+        hook = cls._clean_badges_text(item.one_liner or item.essence or c.description)
+        badge = TRACK_BADGES.get(sel.track, "🏆 База дня") if sel.bucket == "bonus" else (
+            f"🚀 {c.latest_release}" if sel.maturity_label == "Крупное обновление" and c.latest_release else "🏆 База дня"
+        )
+        action_links: list[str] = []
+        if telegraph_url:
+            action_links.append(f'<a href="{esc(telegraph_url)}">📱 Кратко</a>')
+        if web_hub_url:
+            action_links.append(f'<a href="{esc(web_hub_url)}">💻 Подробно</a>')
+        action_links.append(f'<a href="{esc(c.url)}">GitHub</a>')
+        return (
+            f'<b>{idx}. <a href="{esc(c.url)}">{esc(c.full_name)}</a></b> — {esc(hook)} '
+            f'<i>(⭐ {c.stars:,} · {esc(badge)})</i>\n'.replace(",", " ")
+            + " · ".join(action_links)
+        )
 
     def _deliver_weekly_posts(
         self,

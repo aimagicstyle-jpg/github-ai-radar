@@ -94,6 +94,9 @@ class AnalyzedProject(BaseModel):
     why_trending: str = ""
     windows_support: str = ""
     rf_access: str = ""
+    verdict_tag: str = ""
+    main_con: str = ""
+    pc_requirements: str = ""
     dossier: DossierContent = Field(default_factory=DossierContent)
 
 

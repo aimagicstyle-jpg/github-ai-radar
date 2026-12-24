@@ -1,4 +1,4 @@
-"""Interactive Dark-Mode Desktop Web Hub generator (GitHub Pages + local file:// compatible)."""
+"""Interactive Dark-Mode Desktop Web Hub generator (v3.4: GitHub Stars sync, NEW badges, 3 AI roles, 1-click ChatGPT)."""
 
 from __future__ import annotations
 
@@ -33,7 +33,9 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       --accent: #58a6ff;
       --accent-soft: rgba(88, 166, 255, 0.14);
       --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
       --amber: #d29922;
+      --red: #f85149;
       --purple: #bc8cff;
       --code-bg: #090d14;
     }
@@ -47,7 +49,9 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       --accent: #0969da;
       --accent-soft: rgba(9, 105, 218, 0.1);
       --green: #1a7f37;
+      --green-soft: rgba(26, 127, 55, 0.12);
       --amber: #9a6700;
+      --red: #cf222e;
       --purple: #8250df;
       --code-bg: #eef2f7;
     }
@@ -68,7 +72,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       padding: 14px 24px;
     }
     .topbar {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -77,24 +81,14 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       justify-content: space-between;
     }
     .brand {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .brand span.sub {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex: 1;
-      max-width: 520px;
-    }
+    .brand span.sub { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+    .controls { display: flex; gap: 10px; align-items: center; flex: 1; max-width: 520px; }
     input[type="search"] {
       flex: 1;
       padding: 9px 14px;
@@ -108,12 +102,12 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     input[type="search"]:focus { border-color: var(--accent); }
     .btn {
       cursor: pointer;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-hover);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
@@ -123,8 +117,9 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     }
     .btn:hover { border-color: var(--accent); }
     .btn.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn.green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
     .filters {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 12px auto 0;
       display: flex;
       flex-wrap: wrap;
@@ -137,19 +132,11 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
     }
-    .pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    main {
-      max-width: 1240px;
-      margin: 22px auto 60px;
-      padding: 0 24px;
-    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    main { max-width: 1260px; margin: 22px auto 60px; padding: 0 24px; }
     .weekly-banner {
       background: var(--surface);
       border: 1px solid var(--purple);
@@ -159,11 +146,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       display: none;
     }
     .weekly-banner.visible { display: block; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
-      gap: 16px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -172,47 +155,40 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.12s, border-color 0.12s;
     }
     .card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .repo-title {
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--accent);
-      cursor: pointer;
-      word-break: break-word;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .repo-title { font-size: 1.04rem; font-weight: 700; color: var(--accent); cursor: pointer; word-break: break-word; }
     .star-btn {
       background: transparent;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       cursor: pointer;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       white-space: nowrap;
     }
     .star-btn.saved { color: var(--amber); border-color: var(--amber); }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 2px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
     }
-    .badge.eco { color: var(--green); border-color: rgba(63, 185, 80, 0.4); }
-    .badge.hot { color: var(--amber); border-color: rgba(210, 153, 34, 0.4); }
+    .badge.new { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+    .badge.eco { color: var(--green); border-color: rgba(63, 185, 80, 0.45); }
+    .badge.hot { color: var(--amber); border-color: rgba(210, 153, 34, 0.45); }
+    .badge.verdict { color: var(--accent); border-color: rgba(88, 166, 255, 0.45); font-weight: 600; }
+    .badge.ghstar { color: var(--amber); border-color: var(--amber); font-weight: 600; }
     .hook { font-size: 0.93rem; color: var(--text); margin: 2px 0; }
-    .mech { font-size: 0.85rem; color: var(--muted); }
+    .mech { font-size: 0.85rem; color: var(--muted); margin: 4px 0; }
+    .con { font-size: 0.81rem; color: var(--red); margin: 4px 0 0; opacity: 0.9; }
     .card-actions {
       display: flex;
       justify-content: space-between;
@@ -221,11 +197,10 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       padding-top: 8px;
       border-top: 1px solid var(--border);
     }
-    /* Modal */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       display: none;
       align-items: center;
       justify-content: center;
@@ -237,19 +212,21 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      max-width: 860px;
+      max-width: 880px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       padding: 24px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.5);
     }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 8px 0 14px;
     }
     .tabs {
       display: flex;
@@ -267,43 +244,22 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       background: var(--bg);
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
-    .tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .flow {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin: 12px 0 16px;
-    }
-    .flow-step {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
+    .tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .role-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 16px; }
+    .flow-step { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; font-weight: 600; }
     pre {
       background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
       overflow-x: auto;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       white-space: pre-wrap;
     }
-    .ai-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
     .toast {
       position: fixed;
       bottom: 24px;
@@ -316,11 +272,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       display: none;
       z-index: 90;
     }
-    .empty {
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-    }
+    .empty { text-align: center; padding: 48px 20px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -331,20 +283,22 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         <span class="sub" id="updatedLabel">Windows 11 · Gemini · ChatGPT · Kimi</span>
       </div>
       <div class="controls">
-        <input type="search" id="searchInput" placeholder="Поиск по проектам, технологиям, Skydive, MCP, 1С..." />
+        <input type="search" id="searchInput" placeholder="Поиск: Skydive, Whisper, Telegram, MCP, 1С..." />
         <button class="btn" id="themeBtn" title="Переключить тему">🌗 Тема</button>
       </div>
     </div>
     <div class="filters" id="filterBar">
       <button class="pill active" data-filter="all">Все находки</button>
+      <button class="pill" data-filter="top3d">🔥 Топ за 3 дня (9+)</button>
+      <button class="pill" data-filter="ghstars" id="ghStarsBtn">⭐ Мои звёзды GitHub (0)</button>
       <button class="pill" data-filter="gemini">✨ Gemini</button>
-      <button class="pill" data-filter="chatgpt">🟢 ChatGPT / OpenAI</button>
+      <button class="pill" data-filter="chatgpt">🟢 ChatGPT</button>
       <button class="pill" data-filter="kimi">🌙 Kimi</button>
-      <button class="pill" data-filter="handsfree">🤚 Без мыши / Агенты</button>
+      <button class="pill" data-filter="handsfree">🤚 Без мыши</button>
       <button class="pill" data-filter="bonus">🏭 Полиграфия · 1С · РФ</button>
       <button class="pill" data-filter="evergreen">🏆 Золотой фонд</button>
       <button class="pill" data-filter="weekly">📅 Топ-10 недели</button>
-      <button class="pill" data-filter="saved" id="savedFilterBtn">⭐ На выходные (0)</button>
+      <button class="pill" data-filter="saved" id="savedFilterBtn">☆ Отложено (0)</button>
     </div>
   </header>
 
@@ -363,22 +317,30 @@ _INDEX_HTML = r"""<!DOCTYPE html>
   <script>
     const DATA = window.RADAR_CATALOG || { updated_at: "", items: [], weekly: [] };
     const SAVED_KEY = "radar_weekend_saved_v1";
+    const VISIT_KEY = "radar_prev_visit_iso_v1";
+    const prevVisitIso = localStorage.getItem(VISIT_KEY) || "";
+    const todayIso = new Date().toISOString().slice(0, 10);
+    setTimeout(() => localStorage.setItem(VISIT_KEY, todayIso), 4000);
+
     let savedSet = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
     let currentFilter = "all";
     let searchQuery = "";
     let activeItem = null;
     let activeTab = "arch";
+    let activeAiRole = "skeptic";
 
     function saveLocal() {
       localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet]));
-      document.getElementById("savedFilterBtn").textContent = `⭐ На выходные (${savedSet.size})`;
+      document.getElementById("savedFilterBtn").textContent = `☆ Отложено (${savedSet.size})`;
+      const ghCount = (DATA.items || []).filter(x => x.is_starred).length;
+      document.getElementById("ghStarsBtn").textContent = `⭐ Мои звёзды GitHub (${ghCount})`;
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2600);
+      setTimeout(() => { t.style.display = "none"; }, 2800);
     }
 
     function escHtml(s) {
@@ -395,8 +357,19 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       renderGrid();
     }
 
+    function daysOld(isoStr) {
+      if (!isoStr) return 999;
+      const dt = new Date(isoStr + "T00:00:00Z");
+      if (isNaN(dt.getTime())) return 999;
+      return Math.floor((Date.now() - dt.getTime()) / 86400000);
+    }
+
     function matchesFilter(it) {
       if (currentFilter === "saved" && !savedSet.has(it.id)) return false;
+      if (currentFilter === "ghstars" && !it.is_starred) return false;
+      if (currentFilter === "top3d") {
+        if (daysOld(it.shown_iso) > 4 || Number(it.score || 8) < 9) return false;
+      }
       if (currentFilter === "gemini" && !["gemini", "multi"].includes(it.ai_ecosystem)) return false;
       if (currentFilter === "chatgpt" && !["chatgpt", "multi"].includes(it.ai_ecosystem)) return false;
       if (currentFilter === "kimi" && !["kimi", "multi"].includes(it.ai_ecosystem)) return false;
@@ -405,7 +378,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       if (currentFilter === "evergreen" && it.bucket !== "evergreen") return false;
       if (currentFilter === "weekly" && !it.in_weekly) return false;
       if (searchQuery) {
-        const hay = `${it.full_name} ${it.hook} ${it.tech_mechanism} ${it.under_the_hood} ${it.language} ${it.trend_cluster} ${(it.onec_tags||[]).join(" ")}`.toLowerCase();
+        const hay = `${it.full_name} ${it.hook} ${it.tech_mechanism} ${it.under_the_hood} ${it.main_con || ""} ${it.language} ${it.trend_cluster} ${(it.onec_tags||[]).join(" ")}`.toLowerCase();
         if (!hay.includes(searchQuery)) return false;
       }
       return true;
@@ -418,6 +391,10 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         b.className = "weekly-banner visible";
         b.innerHTML = `<strong>☕ Воскресный отбор выживших хитов · ${escHtml(latestW.date_label)}</strong><br/>
           <span style="color:var(--muted)">${escHtml(latestW.intro || "Проекты с подтверждённым ростом за 7 дней.")}</span>`;
+      } else if (currentFilter === "ghstars") {
+        b.className = "weekly-banner visible";
+        b.innerHTML = `<strong>⭐ Общая полка между телефоном и ПК</strong><br/>
+          <span style="color:var(--muted)">Ставьте звёздочку ⭐ любому понравившемуся проекту на GitHub с телефона в метро — и на следующее утро он автоматически появится здесь и подскажет радару ваши вкусы.</span>`;
       } else {
         b.className = "weekly-banner";
       }
@@ -436,35 +413,41 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       empty.style.display = "none";
       grid.innerHTML = filtered.map(it => {
         const isSaved = savedSet.has(it.id);
+        const isNew = prevVisitIso && it.shown_iso && it.shown_iso > prevVisitIso;
         const ecoMap = { gemini: "✨ Gemini", chatgpt: "🟢 ChatGPT", kimi: "🌙 Kimi", multi: "⚡ Multi-AI" };
         const ecoBadge = ecoMap[it.ai_ecosystem] ? `<span class="badge eco">${ecoMap[it.ai_ecosystem]}</span>` : "";
         const deltaBadge = it.stars_today ? `<span class="badge hot">+${it.stars_today} ⭐/сут</span>` : "";
-        const clusterBadge = it.trend_cluster ? `<span class="badge">${escHtml(it.trend_cluster)}</span>` : "";
+        const verdictBadge = it.verdict_tag ? `<span class="badge verdict">${escHtml(it.verdict_tag)} · ${it.score || 8}/10</span>` : `<span class="badge verdict">${it.score || 8}/10</span>`;
+        const ghStarBadge = it.is_starred ? `<span class="badge ghstar">⭐ В моих звёздах</span>` : "";
+        const newBadge = isNew ? `<span class="badge new">NEW</span>` : "";
+        const conHtml = it.main_con ? `<p class="con">👎 ${escHtml(it.main_con)}</p>` : "";
         return `
           <article class="card">
             <div>
               <div class="card-head">
                 <div class="repo-title" onclick="openModal('${it.id}')">${escHtml(it.full_name)}</div>
                 <button class="star-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${it.id}', event)">
-                  ${isSaved ? "⭐ Отложено" : "☆ На выходные"}
+                  ${isSaved ? "⭐ Отложено" : "☆ На ПК"}
                 </button>
               </div>
               <div class="badges" style="margin: 8px 0;">
+                ${newBadge}
+                ${verdictBadge}
+                ${ghStarBadge}
                 <span class="badge">⭐ ${Number(it.stars || 0).toLocaleString('ru-RU')}</span>
                 ${deltaBadge}
                 ${ecoBadge}
-                ${it.windows_support ? `<span class="badge">${escHtml(it.windows_support)}</span>` : ""}
-                ${it.reality_badge ? `<span class="badge">${escHtml(it.reality_badge)}</span>` : ""}
-                ${clusterBadge}
+                ${it.pc_requirements ? `<span class="badge">${escHtml(it.pc_requirements)}</span>` : ""}
               </div>
               <p class="hook"><strong>${escHtml(it.hook)}</strong></p>
               <p class="mech">⚙️ ${escHtml(it.tech_mechanism)}</p>
+              ${conHtml}
             </div>
             <div class="card-actions">
               <span style="font-size:0.78rem;color:var(--muted)">${escHtml(it.shown_date)} · ${escHtml(it.rf_access || "")}</span>
               <div style="display:flex;gap:6px;">
-                ${it.telegraph_url ? `<a class="btn" href="${escHtml(it.telegraph_url)}" target="_blank" rel="noopener">⚡ Статья</a>` : ""}
-                <button class="btn primary" onclick="openModal('${it.id}')">🖥 Разбор</button>
+                ${it.telegraph_url ? `<a class="btn" href="${escHtml(it.telegraph_url)}" target="_blank" rel="noopener">📱 Статья</a>` : ""}
+                <button class="btn primary" onclick="openModal('${it.id}')">💻 Разбор</button>
               </div>
             </div>
           </article>
@@ -472,25 +455,47 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       }).join("");
     }
 
-    function buildAiPrompt(it) {
-      return `Разбери для меня GitHub-проект ${it.full_name} (${it.url}).
-Моё окружение: Windows 11 + Android, живу в РФ.
-Краткая сводка радара: ${it.hook}
-Технический принцип: ${it.under_the_hood}
-Быстрый старт из досье: ${it.windows_quickstart}
+    function buildAiPrompt(it, role) {
+      const factBlock = [
+        `Проект: ${it.full_name} (${it.url})`,
+        `Моё окружение: Windows 11 + Android, живу в РФ.`,
+        `Суть: ${it.hook}`,
+        `Архитектура: ${it.under_the_hood}`,
+        it.main_con ? `Известный минус: ${it.main_con}` : "",
+        it.top_issues && it.top_issues.length ? `Топ открытых Issues: ${it.top_issues.join(" | ")}` : "",
+        it.readme_excerpt ? `Фрагмент оригинального README:\n${it.readme_excerpt.slice(0, 1200)}` : ""
+      ].filter(Boolean).join("\n");
 
-Ответь коротко и по сути:
-1) Как именно устроена эта технология внутри и в чём её главная инженерная фишка?
-2) Как быстрее и безопаснее всего запустить её на Windows 11 (по шагам)?
-3) Какие подводные камни учесть и можно ли подключить к ней Gemini, ChatGPT или Kimi?`;
+      if (role === "compare") {
+        return `${factBlock}\n\nОтветь коротко и конкретно:\n1) Зачем мне ставить это на Windows 11, если у меня уже есть ChatGPT, Gemini и Kimi в браузере?\n2) В какой конкретной задаче этот инструмент выигрывает в разы, а где он не нужен?\n3) Есть ли более зрелый и простой аналог?`;
+      }
+      if (role === "setup") {
+        return `${factBlock}\n\nПроведи меня за руку:\n1) Как запустить этот проект на Windows 11 максимально чисто (в изолированной папке или готовым бинарником, без мусора в системе)?\n2) Какие ключи (Gemini / ChatGPT / Kimi / Ollama) нужны и сколько это стоит?\n3) Как полностью удалить проект за 10 секунд, если он мне не подойдёт?`;
+      }
+      return `${factBlock}\n\nВыступи жёстким скептиком без комплиментов:\n1) Это реально полезный рабочий инструмент или однодневный хайп / игрушка на 5 минут?\n2) Какие скрытые расходы (API, железо, баги на Windows) меня ждут?\n3) Итоговый вердикт: стоит ли тратить на него вечер?`;
     }
+
+    window.setAiRole = function(role) {
+      activeAiRole = role;
+      renderModal();
+    };
+
+    window.jumpToChatGptDirect = function(id) {
+      const it = (DATA.items || []).find(x => x.id === id);
+      if (!it) return;
+      const prompt = buildAiPrompt(it, activeAiRole);
+      navigator.clipboard.writeText(prompt).catch(() => {});
+      const shortQ = prompt.slice(0, 1400);
+      window.open("https://chatgpt.com/?q=" + encodeURIComponent(shortQ), "_blank", "noopener");
+      showToast("Открываю ChatGPT с готовым вопросом!");
+    };
 
     window.jumpToAi = function(id, targetUrl) {
       const it = (DATA.items || []).find(x => x.id === id);
       if (!it) return;
-      const prompt = buildAiPrompt(it);
+      const prompt = buildAiPrompt(it, activeAiRole);
       navigator.clipboard.writeText(prompt).then(() => {
-        showToast("Техпаспорт скопирован! Нажмите Ctrl+V в чате ИИ.");
+        showToast("Техпаспорт + README скопированы! Нажмите Ctrl+V в чате ИИ.");
         if (targetUrl) window.open(targetUrl, "_blank", "noopener");
       });
     };
@@ -513,6 +518,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       if (!it) return;
       activeItem = it;
       activeTab = "arch";
+      activeAiRole = "skeptic";
       history.replaceState(null, "", `#repo=${id}`);
       document.getElementById("modalOverlay").classList.add("open");
       renderModal();
@@ -530,10 +536,15 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       const steps = (it.how_it_works_steps && it.how_it_works_steps.length)
         ? `<div class="flow">${it.how_it_works_steps.map(s => `<div class="flow-step">${escHtml(s)}</div>`).join("<span>→</span>")}</div>`
         : "";
+      const previewUrl = `https://opengraph.githubassets.com/1/${it.full_name}`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent("📌 " + it.full_name + " — " + it.hook)}`;
 
       let bodyHtml = "";
       if (activeTab === "arch") {
         bodyHtml = `
+          <img class="preview-img" src="${escHtml(previewUrl)}" alt="${escHtml(it.full_name)}" loading="lazy" onerror="this.style.display='none'" />
+          ${it.main_con ? `<p class="con" style="margin-bottom:10px;"><strong>👎 Главный минус:</strong> ${escHtml(it.main_con)}</p>` : ""}
+          ${it.why_trending ? `<p style="font-size:0.88rem;color:var(--amber);margin:0 0 10px;"><strong>🔥 Почему сейчас:</strong> ${escHtml(it.why_trending)}</p>` : ""}
           ${steps}
           <h4 style="margin:10px 0 6px;">⚙️ Как устроена технология под капотом</h4>
           <p>${escHtml(it.under_the_hood)}</p>
@@ -543,7 +554,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       } else if (activeTab === "win") {
         bodyHtml = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>🪟 Инструкция и запуск на Windows 10/11 (${escHtml(it.rf_access || "проверьте ключи")})</strong>
+            <strong>💻 Запуск на Windows 10/11 (${escHtml(it.pc_requirements || "проверьте README")} · ${escHtml(it.rf_access || "")})</strong>
             <button class="btn primary" onclick="copyCmd('${it.id}')">📋 Копировать</button>
           </div>
           <pre>${escHtml(it.windows_quickstart)}</pre>
@@ -551,20 +562,24 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       } else if (activeTab === "anti") {
         bodyHtml = `
           <h4 style="margin:6px 0;">⚖️ Сравнение с аналогами</h4>
-          <p>${escHtml(it.alternatives_diff)}</p>
+          <p>${escHtml(it.alternatives_diff || "Аналоги в README не выделены.")}</p>
           <h4 style="margin:16px 0 6px;">⚠️ Честный анти-хайп (грабли и жалобы из GitHub Issues)</h4>
           <p>${escHtml(it.honest_drawbacks)}</p>
         `;
       } else if (activeTab === "ai") {
         bodyHtml = `
-          <p style="color:var(--muted);margin-top:0;">Нажмите кнопку — готовый техпаспорт проекта автоматически скопируется в буфер обмена и откроется выбранный ИИ (останется нажать <b>Ctrl+V</b>):</p>
-          <div class="ai-grid">
-            <button class="btn primary" onclick="jumpToAi('${it.id}', 'https://gemini.google.com/app')">✨ Открыть в Gemini</button>
-            <button class="btn primary" onclick="jumpToAi('${it.id}', 'https://chatgpt.com/')">🟢 Открыть в ChatGPT</button>
-            <button class="btn primary" onclick="jumpToAi('${it.id}', 'https://www.kimi.com/')">🌙 Открыть в Kimi</button>
-            <button class="btn" onclick="jumpToAi('${it.id}', '')">📋 Только скопировать промпт</button>
+          <div class="role-row">
+            <button class="pill ${activeAiRole==='skeptic'?'active':''}" onclick="setAiRole('skeptic')">🧐 Скептик: полезно или хайп?</button>
+            <button class="pill ${activeAiRole==='compare'?'active':''}" onclick="setAiRole('compare')">🆚 Чем лучше обычного чата?</button>
+            <button class="pill ${activeAiRole==='setup'?'active':''}" onclick="setAiRole('setup')">🛠 Чистый старт на Win 11</button>
           </div>
-          <pre style="margin-top:14px;">${escHtml(buildAiPrompt(it))}</pre>
+          <div class="ai-grid">
+            <button class="btn green" onclick="jumpToChatGptDirect('${it.id}')">🟢 Спросить ChatGPT (в 1 клик)</button>
+            <button class="btn primary" onclick="jumpToAi('${it.id}', 'https://gemini.google.com/app')">✨ Открыть в Gemini (Ctrl+V)</button>
+            <button class="btn primary" onclick="jumpToAi('${it.id}', 'https://www.kimi.com/')">🌙 Открыть в Kimi (Ctrl+V)</button>
+            <button class="btn" onclick="jumpToAi('${it.id}', '')">📋 Скопировать промпт</button>
+          </div>
+          <pre style="margin-top:14px;">${escHtml(buildAiPrompt(it, activeAiRole))}</pre>
         `;
       }
 
@@ -573,29 +588,29 @@ _INDEX_HTML = r"""<!DOCTYPE html>
           <div>
             <h2 style="margin:0 0 6px;">${escHtml(it.full_name)}</h2>
             <div class="badges">
+              <span class="badge verdict">${escHtml(it.verdict_tag || "Разбор")} · ${it.score || 8}/10</span>
               <span class="badge">⭐ ${Number(it.stars || 0).toLocaleString('ru-RU')}</span>
-              ${it.language ? `<span class="badge">${escHtml(it.language)}</span>` : ""}
+              ${it.pc_requirements ? `<span class="badge">${escHtml(it.pc_requirements)}</span>` : ""}
               ${it.windows_support ? `<span class="badge">${escHtml(it.windows_support)}</span>` : ""}
               ${it.rf_access ? `<span class="badge">${escHtml(it.rf_access)}</span>` : ""}
-              ${it.license ? `<span class="badge">⚖️ ${escHtml(it.license)}</span>` : ""}
             </div>
           </div>
-          <div style="display:flex;gap:8px;">
-            <a class="btn" href="${escHtml(it.url)}" target="_blank" rel="noopener">GitHub ↗</a>
-            <button class="btn" onclick="document.getElementById('modalOverlay').classList.remove('open');history.replaceState(null,'',window.location.pathname);">✕ Закрыть</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn" href="${escHtml(shareUrl)}" target="_blank" rel="noopener">📌 В Избранное TG</a>
+            <a class="btn" href="${escHtml(it.url)}" target="_blank" rel="noopener">GitHub</a>
+            <button class="btn" onclick="document.getElementById('modalOverlay').classList.remove('open');history.replaceState(null,'',window.location.pathname);">✕</button>
           </div>
         </div>
         <div class="tabs">
           <button class="tab ${activeTab==='arch'?'active':''}" onclick="switchTab('arch')">⚙️ Суть и схема</button>
-          <button class="tab ${activeTab==='win'?'active':''}" onclick="switchTab('win')">🪟 Запуск на Windows</button>
+          <button class="tab ${activeTab==='win'?'active':''}" onclick="switchTab('win')">💻 Запуск на Windows</button>
           <button class="tab ${activeTab==='anti'?'active':''}" onclick="switchTab('anti')">⚖️ Аналоги и грабли</button>
-          <button class="tab ${activeTab==='ai'?'active':''}" onclick="switchTab('ai')">🤖 Разобрать в Gemini / ChatGPT / Kimi</button>
+          <button class="tab ${activeTab==='ai'?'active':''}" onclick="switchTab('ai')">🤖 Спросить ИИ</button>
         </div>
         <div>${bodyHtml}</div>
       `;
     }
 
-    // Init events & deep-link routing
     document.getElementById("modalOverlay").addEventListener("click", e => {
       if (e.target.id === "modalOverlay") closeModal();
     });
@@ -632,6 +647,9 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       } else if (hash.startsWith("#weekly")) {
         const wBtn = document.querySelector('[data-filter="weekly"]');
         if (wBtn) wBtn.click();
+      } else if (hash.startsWith("#stars")) {
+        const sBtn = document.querySelector('[data-filter="ghstars"]');
+        if (sBtn) sBtn.click();
       }
     }
     handleRoute();
@@ -691,14 +709,23 @@ class WebHubGenerator:
         self,
         today: date,
         entries: list[tuple[TriageSelection, AnalyzedProject, RepoDetails, str]],
+        starred_repos: list[dict[str, Any]] | None = None,
         dry_run: bool = False,
         max_items: int = 250,
     ) -> None:
-        if dry_run or not entries:
+        if dry_run:
+            return
+        if not entries and not starred_repos:
             return
         catalog = self._load_catalog()
         by_id: dict[str, dict[str, Any]] = {it["id"]: it for it in catalog["items"] if it.get("id")}
         date_str = today.strftime("%d.%m.%Y")
+        date_iso = today.isoformat()
+
+        starred_by_id: dict[str, dict[str, Any]] = {}
+        for sr in starred_repos or []:
+            if sr.get("full_name"):
+                starred_by_id[repo_anchor_id(sr["full_name"])] = sr
 
         fresh_ids: list[str] = []
         for sel, item, det, telegraph_url in entries:
@@ -706,11 +733,18 @@ class WebHubGenerator:
             d = item.dossier
             rid = repo_anchor_id(c.full_name)
             fresh_ids.append(rid)
+            win_clean = (item.windows_support or "Win / Кроссплатформа").replace("🪟", "").strip()
             by_id[rid] = {
                 "id": rid,
                 "full_name": c.full_name,
                 "url": c.url,
                 "shown_date": date_str,
+                "shown_iso": date_iso,
+                "score": sel.score,
+                "verdict_tag": item.verdict_tag or ("Попробовать" if sel.score >= 9 else "В копилку"),
+                "why_trending": item.why_trending.strip(),
+                "main_con": item.main_con.strip(),
+                "pc_requirements": item.pc_requirements.strip(),
                 "bucket": sel.bucket,
                 "track": sel.track or c.track or "global",
                 "onec_tags": list(sel.onec_tags or c.onec_tags or []),
@@ -723,7 +757,7 @@ class WebHubGenerator:
                 "license": c.license_spdx if c.license_spdx != "NOASSERTION" else "",
                 "hook": (item.one_liner or item.essence or c.description).strip(),
                 "tech_mechanism": (item.tech_mechanism or item.benefit or item.essence).strip(),
-                "windows_support": item.windows_support or "🪟 Кроссплатформа / Проверьте README",
+                "windows_support": win_clean,
                 "rf_access": item.rf_access or "🟢 Открытый код",
                 "how_it_works_steps": list(d.how_it_works_steps or []),
                 "under_the_hood": (d.under_the_hood or d.why_useful or item.essence).strip(),
@@ -731,16 +765,65 @@ class WebHubGenerator:
                 "windows_quickstart": (d.windows_quickstart or d.setup_and_cost or item.entry_barrier).strip(),
                 "honest_drawbacks": (d.honest_drawbacks or d.feedback_from_issues or "Критических жалоб в Issues пока нет.").strip(),
                 "alternatives_diff": (d.alternatives_diff or d.releases_and_alternatives or "").strip(),
+                "readme_excerpt": (det.readme_text or "")[:1500],
+                "top_issues": [i.title for i in (det.issues or [])[:3]],
                 "telegraph_url": telegraph_url,
                 "in_weekly": by_id.get(rid, {}).get("in_weekly", False),
+                "is_starred": rid in starred_by_id,
             }
 
-        # Order newest first
+        # Sync GitHub Stars shelf across all items (Android <-> Windows 11)
+        if starred_repos is not None:
+            for rid, item_dict in by_id.items():
+                item_dict["is_starred"] = rid in starred_by_id
+            for rid, sr in starred_by_id.items():
+                if rid not in by_id:
+                    by_id[rid] = {
+                        "id": rid,
+                        "full_name": sr["full_name"],
+                        "url": sr["url"],
+                        "shown_date": date_str,
+                        "shown_iso": date_iso,
+                        "score": 9,
+                        "verdict_tag": "Отложено ⭐",
+                        "why_trending": "Отмечено вами звёздочкой на GitHub",
+                        "main_con": "",
+                        "pc_requirements": sr.get("language") or "",
+                        "bucket": "starred",
+                        "track": "global",
+                        "onec_tags": [],
+                        "ai_ecosystem": "",
+                        "reality_badge": "⭐ GitHub Star",
+                        "trend_cluster": "",
+                        "stars": sr.get("stars", 0),
+                        "stars_today": 0,
+                        "language": sr.get("language", ""),
+                        "license": sr.get("license", ""),
+                        "hook": sr.get("description") or sr["full_name"],
+                        "tech_mechanism": "Добавлено в общую полку из ваших звёзд GitHub. Откройте вкладку «Спросить ИИ» для быстрого разбора.",
+                        "windows_support": "Кроссплатформа",
+                        "rf_access": "🟢 Открытый код",
+                        "how_it_works_steps": [],
+                        "under_the_hood": sr.get("description") or "См. README на GitHub.",
+                        "practical_scenario": "Сохранённый вами проект со смартфона или ПК.",
+                        "windows_quickstart": f"git clone {sr['url']}.git",
+                        "honest_drawbacks": "Проверьте Issues на GitHub или спросите Скептика во вкладке «Спросить ИИ».",
+                        "alternatives_diff": "",
+                        "readme_excerpt": "",
+                        "top_issues": [],
+                        "telegraph_url": "",
+                        "in_weekly": False,
+                        "is_starred": True,
+                    }
+                    fresh_ids.append(rid)
+
         ordered = [by_id[rid] for rid in fresh_ids if rid in by_id]
+        seen_ids = set(fresh_ids)
         for old_it in catalog["items"]:
             oid = old_it.get("id")
-            if oid and oid not in set(fresh_ids) and oid in by_id:
+            if oid and oid not in seen_ids and oid in by_id:
                 ordered.append(by_id[oid])
+                seen_ids.add(oid)
 
         catalog["updated_at"] = date_str
         catalog["items"] = ordered[:max_items]
@@ -762,6 +845,7 @@ class WebHubGenerator:
         catalog = self._load_catalog()
         by_id: dict[str, dict[str, Any]] = {it["id"]: it for it in catalog["items"] if it.get("id")}
         date_str = today.strftime("%d.%m.%Y")
+        date_iso = today.isoformat()
 
         for it in by_id.values():
             it["in_weekly"] = False
@@ -780,11 +864,17 @@ class WebHubGenerator:
                     "full_name": rev.full_name,
                     "url": c.url if c else f"https://github.com/{rev.full_name}",
                     "shown_date": date_str,
+                    "shown_iso": date_iso,
+                    "score": 9,
+                    "verdict_tag": rev.verdict_badge or "Хит недели",
+                    "why_trending": rev.status_note,
+                    "main_con": "",
+                    "pc_requirements": "",
                     "bucket": "weekly",
                     "track": "global",
                     "onec_tags": [],
                     "ai_ecosystem": c.ai_ecosystem if c else "",
-                    "reality_badge": rev.verdict_badge or "📅 Хит недели",
+                    "reality_badge": rev.verdict_badge or "Хит недели",
                     "trend_cluster": "",
                     "stars": m.get("current_stars", 0),
                     "stars_today": m.get("stars_delta_7d", 0),
@@ -792,7 +882,7 @@ class WebHubGenerator:
                     "license": (c.license_spdx if (c and c.license_spdx != "NOASSERTION") else ""),
                     "hook": rev.essence,
                     "tech_mechanism": rev.status_note,
-                    "windows_support": rev.entry_barrier or "🪟 Кроссплатформа",
+                    "windows_support": (rev.entry_barrier or "Кроссплатформа").replace("🪟", "").strip(),
                     "rf_access": "🟢 Открытый код",
                     "how_it_works_steps": [],
                     "under_the_hood": rev.quick_dossier or rev.essence,
@@ -800,20 +890,23 @@ class WebHubGenerator:
                     "windows_quickstart": rev.windows_quickstart or rev.quick_dossier or "См. инструкции в README на GitHub.",
                     "honest_drawbacks": rev.status_note,
                     "alternatives_diff": "",
+                    "readme_excerpt": (det.readme_text or "")[:1500] if det else "",
+                    "top_issues": [i.title for i in (det.issues or [])[:3]] if det else [],
                     "telegraph_url": telegraph_url,
                     "in_weekly": True,
+                    "is_starred": False,
                 }
                 catalog["items"].insert(0, by_id[rid])
 
         weekly_record = {
-            "date_iso": today.isoformat(),
+            "date_iso": date_iso,
             "date_label": date_str,
             "intro": week_intro,
             "telegraph_url": telegraph_url,
             "top_count": len(top_reviews),
             "gems_count": len(gem_reviews),
         }
-        weekly_list = [w for w in catalog.get("weekly", []) if w.get("date_iso") != today.isoformat()]
+        weekly_list = [w for w in catalog.get("weekly", []) if w.get("date_iso") != date_iso]
         weekly_list.insert(0, weekly_record)
 
         catalog["updated_at"] = date_str

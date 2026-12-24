@@ -1,10 +1,11 @@
-"""Zero-cost Telegra.ph Instant View publisher for mobile-first deep dives (no secret storage in Git)."""
+"""Zero-cost Telegra.ph Instant View publisher for mobile-first deep dives (with 1-tap ChatGPT & Save-to-PC links)."""
 
 from __future__ import annotations
 
 import logging
 import os
 import re
+import urllib.parse
 from typing import Any
 
 import requests
@@ -29,6 +30,27 @@ def _h3(text: str) -> dict[str, Any]:
 
 def _h4(text: str) -> dict[str, Any]:
     return {"tag": "h4", "children": [text]}
+
+
+def build_chatgpt_prefill_url(full_name: str, repo_url: str, hook: str, main_con: str = "") -> str:
+    q = (
+        f"Оцени критически GitHub-проект {full_name} ({repo_url}) для работы на Windows 11 в РФ. "
+        f"Суть: {hook}. "
+        + (f"Заявленный минус: {main_con}. " if main_con else "")
+        + "Ответь коротко как скептик: 1) это реально полезный рабочий инструмент или игрушка на 5 минут? "
+        "2) чем лучше обычного ChatGPT/Gemini в браузере? 3) какие главные риски и требования к ПК?"
+    )
+    return "https://chatgpt.com/?q=" + urllib.parse.quote(q[:950], safe="")
+
+
+def build_tg_share_to_pc_url(target_url: str, full_name: str, hook: str) -> str:
+    text = f"📌 Глянуть дома на ПК: {full_name} — {hook}"
+    return (
+        "https://t.me/share/url?url="
+        + urllib.parse.quote(target_url, safe="")
+        + "&text="
+        + urllib.parse.quote(text[:240], safe="")
+    )
 
 
 class TelegraphPublisher:
@@ -103,15 +125,16 @@ class TelegraphPublisher:
         drawbacks = (d.honest_drawbacks or d.feedback_from_issues or "Явных критических жалоб в открытых Issues пока мало.").strip()
         alternatives = (d.alternatives_diff or d.releases_and_alternatives or "Прямые аналоги в README не выделены.").strip()
 
-        meta_bits = [f"⭐ {c.stars:,}".replace(",", " ")]
+        meta_bits = [f"Оценка {sel.score}/10"]
+        if item.verdict_tag:
+            meta_bits.append(item.verdict_tag)
+        meta_bits.append(f"⭐ {c.stars:,}".replace(",", " "))
         if c.stars_today:
             meta_bits.append(f"+{c.stars_today}/сут")
-        if c.language:
-            meta_bits.append(c.language)
-        if c.reality_badge:
-            meta_bits.append(c.reality_badge)
+        if item.pc_requirements:
+            meta_bits.append(item.pc_requirements)
         if item.windows_support:
-            meta_bits.append(item.windows_support)
+            meta_bits.append(item.windows_support.replace("🪟", "").strip())
         if item.rf_access:
             meta_bits.append(item.rf_access)
 
@@ -119,6 +142,11 @@ class TelegraphPublisher:
             {"tag": "p", "children": [{"tag": "i", "children": [f"{date_label} · {' · '.join(meta_bits)}"]}]},
             {"tag": "blockquote", "children": [hook]},
         ]
+
+        if item.main_con:
+            nodes.append({"tag": "p", "children": [{"tag": "b", "children": ["👎 Главный минус: "]}, item.main_con]})
+        if item.why_trending:
+            nodes.append({"tag": "p", "children": [{"tag": "b", "children": ["🔥 Почему сейчас: "]}, item.why_trending]})
 
         if d.how_it_works_steps:
             nodes.append(_h3("🔄 Схема работы (за 5 секунд)"))
@@ -131,7 +159,7 @@ class TelegraphPublisher:
                 _p(under_hood),
                 _h3("🎯 Практический сценарий (Было → Стало)"),
                 _p(scenario),
-                _h3("🪟 Запуск на Windows 10/11 и доступ из РФ"),
+                _h3("💻 Запуск на Windows 10/11 и доступ из РФ"),
                 {"tag": "pre", "children": [quickstart]},
                 _h3("⚖️ Чем отличается от аналогов"),
                 _p(alternatives),
@@ -141,14 +169,34 @@ class TelegraphPublisher:
             ]
         )
 
+        gpt_url = build_chatgpt_prefill_url(c.full_name, c.url, hook, item.main_con)
+        save_pc_url = build_tg_share_to_pc_url(web_hub_link or c.url, c.full_name, hook)
+
+        nodes.append(
+            {
+                "tag": "p",
+                "children": [
+                    {"tag": "a", "attrs": {"href": gpt_url}, "children": ["🤖 Спросить ChatGPT: полезно ли мне это?"]},
+                ],
+            }
+        )
+        nodes.append(
+            {
+                "tag": "p",
+                "children": [
+                    {"tag": "a", "attrs": {"href": save_pc_url}, "children": ["📌 Отправить эту карточку себе на ПК (в Избранное Telegram)"]},
+                ],
+            }
+        )
+
         footer_children: list[Any] = [
-            {"tag": "a", "attrs": {"href": c.url}, "children": ["🔗 Открыть репозиторий на GitHub"]},
+            {"tag": "a", "attrs": {"href": c.url}, "children": ["GitHub (поставьте ⭐ для синхронизации с ПК)"]},
         ]
         if web_hub_link:
             footer_children.extend(
                 [
                     "   ·   ",
-                    {"tag": "a", "attrs": {"href": web_hub_link}, "children": ["🖥 Открыть в Веб-хабе (ПК + архив)"]},
+                    {"tag": "a", "attrs": {"href": web_hub_link}, "children": ["💻 Открыть на ПК (Веб-хаб)"]},
                 ]
             )
         nodes.append({"tag": "p", "children": footer_children})
@@ -226,7 +274,7 @@ class TelegraphPublisher:
                 {
                     "tag": "p",
                     "children": [
-                        {"tag": "a", "attrs": {"href": web_hub_link}, "children": ["🖥 Открыть интерактивную таблицу недели на ПК →"]}
+                        {"tag": "a", "attrs": {"href": web_hub_link}, "children": ["💻 Открыть интерактивную таблицу недели на ПК"]}
                     ],
                 }
             )

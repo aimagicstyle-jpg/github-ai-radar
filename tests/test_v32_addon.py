@@ -40,10 +40,10 @@ def run_all() -> None:
     engine = TrackFilterEngine(config_dir=cfg_dir)
     settings = load_v32_settings(cfg_dir / "v32_settings.json")
 
-    # 1. Settings match user decisions
+    # 1. Settings match user decisions (v3.4: bonus on top + additive weekday rotation enabled)
     assert settings["bonus_policy"]["mode"] == "on_top"
     assert settings["bonus_policy"]["max_bonus_total"] == 5
-    assert settings["topic_rotation"]["use_weekly_rotation"] is False
+    assert settings["topic_rotation"]["use_weekly_rotation"] is True
 
     # 2. Trading / exchange noise MUST be blocked (all tracks, incl. Russian keywords)
     for repo, trk in [
@@ -163,11 +163,10 @@ def run_all() -> None:
     beacons = build_bonus_beacons(bonus)
     assert len(beacons) == 5 and "Полиграфия" in beacons[0] and "1С (UNF)" in beacons[1] and "Россия" in beacons[4], beacons
 
-    # 8. Rotation is DISABLED by default in v3.2 (topics.txt stays active)
-    rot_default = select_topics_for_weekday(cfg_dir / "topics_weekly_rotation.json", weekday_int=0)
-    assert rot_default["enabled"] is False and rot_default["topics"] == [], rot_default
-    rot_forced = select_topics_for_weekday(cfg_dir / "topics_weekly_rotation.json", weekday_int=5, ignore_enabled_flag=True)
-    assert rot_forced["enabled"] is True and len(rot_forced["topics"]) > 0, rot_forced
+    # 8. Additive weekday rotation is ENABLED in v3.4 across Mon..Sat (0..5)
+    for wd in range(6):
+        rot_day = select_topics_for_weekday(cfg_dir / "topics_weekly_rotation.json", weekday_int=wd)
+        assert rot_day["enabled"] is True and len(rot_day["topics"]) >= 2, (wd, rot_day)
 
     # 9. All query files are REST Search-safe (<= 4 OR, no paren-wrapped qualifiers) & compact (<= 18 total)
     total_q = 0

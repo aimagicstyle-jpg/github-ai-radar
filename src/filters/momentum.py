@@ -45,7 +45,11 @@ def infer_trend_cluster(candidate: CandidateDTO, ai_eco: str) -> str:
     return ""
 
 
-def score_momentum(candidate: CandidateDTO, today: date) -> CandidateDTO:
+def score_momentum(
+    candidate: CandidateDTO,
+    today: date,
+    starred_topics: set[str] | None = None,
+) -> CandidateDTO:
     age_days = 365
     if candidate.created_at:
         try:
@@ -70,6 +74,12 @@ def score_momentum(candidate: CandidateDTO, today: date) -> CandidateDTO:
     eco_bonus = 38.0 if ai_eco in {"gemini", "chatgpt", "kimi", "multi"} else 0.0
     win_bonus = 12.0 if "windows" in f"{candidate.description} {' '.join(candidate.topics)}".lower() else 0.0
 
+    taste_bonus = 0.0
+    if starred_topics:
+        repo_topics = {t.lower() for t in candidate.topics}
+        if repo_topics & starred_topics:
+            taste_bonus = 16.0
+
     score = (
         math.log1p(max(0, candidate.stars_today)) * 55.0
         + math.log1p(max(0.0, stars_per_day)) * 28.0
@@ -79,6 +89,7 @@ def score_momentum(candidate: CandidateDTO, today: date) -> CandidateDTO:
         + hn_bonus
         + eco_bonus
         + win_bonus
+        + taste_bonus
     )
     return candidate.model_copy(
         update={
@@ -91,7 +102,11 @@ def score_momentum(candidate: CandidateDTO, today: date) -> CandidateDTO:
     )
 
 
-def rank_by_momentum(candidates: list[CandidateDTO], today: date) -> list[CandidateDTO]:
-    scored = [score_momentum(c, today) for c in candidates]
+def rank_by_momentum(
+    candidates: list[CandidateDTO],
+    today: date,
+    starred_topics: set[str] | None = None,
+) -> list[CandidateDTO]:
+    scored = [score_momentum(c, today, starred_topics=starred_topics) for c in candidates]
     scored.sort(key=lambda c: c.momentum_score, reverse=True)
     return scored

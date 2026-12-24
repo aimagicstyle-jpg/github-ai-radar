@@ -1,78 +1,53 @@
 {
   "meta": {
-    "version": "3.2",
-    "note": "ВЫКЛЮЧЕНО ПО УМОЛЧАНИЮ (enabled: false). Сейчас используется ваш текущий config/topics.txt. Подключите позже, когда оцените удобство текущих выпусков.",
+    "version": "3.4",
+    "note": "ВКЛЮЧЕНО (enabled: true). Каждый день Пн–Сб к базовым темам config/topics.txt мягко добавляется 1 дополнительная категория дня.",
     "fallback_to_global_if_empty": true,
-    "daily_total_dossier_cap": 14,
-    "enabled": false,
+    "daily_total_dossier_cap": 10,
+    "enabled": true,
     "max_bonus_on_top": 5
   },
   "days": {
     "0": {
-      "label": "Понедельник — ИИ-агенты, навыки и MCP",
+      "label": "Понедельник — Голос, диктовка и конспекты созвонов без ботов (Whisper)",
       "topics": [
-        "agent-skills claude-skills skill-md",
-        "mcp mcp-server model-context-protocol",
-        "multi-agent agent-orchestration langgraph",
-        "agent-harness ai-agent-runtime",
-        "token-optimization context-engineering",
-        "llm-gateway model-routing ai-proxy",
-        "agent-memory local-memory knowledge-graph",
-        "prompts prompt-engineering system-prompts"
+        "whisper speech-to-text windows",
+        "meeting notes transcription local ai"
       ]
     },
     "1": {
-      "label": "Вторник — Локальный ИИ, голос, видео и графика",
+      "label": "Вторник — Сводки, фильтры и автоматизация Telegram",
       "topics": [
-        "local-llm ollama inference-engine",
-        "speech-to-text whisper meeting-notes transcription",
-        "text-to-speech voice-cloning video-dubbing",
-        "video-generation ai-video remotion ffmpeg",
-        "image-generation comfyui image-editing upscaling"
+        "telegram summary digest ai",
+        "telegram channel monitor bot python"
       ]
     },
     "2": {
-      "label": "Среда — Документы, RAG, базы знаний и аналитика",
+      "label": "Среда — Свой ИИ на ПК без облака и Второй мозг (Ollama, чат с файлами)",
       "topics": [
-        "ocr pdf-parser document-parsing docling",
-        "rag semantic-search document-qa",
-        "web-scraping web-crawler crawl4ai data-extraction",
-        "note-taking knowledge-base local-first second-brain",
-        "business-intelligence data-visualization spreadsheet dashboard",
-        "diagrams mermaid diagram-as-code presentations"
+        "ollama desktop client windows",
+        "local rag document chat desktop"
       ]
     },
     "3": {
-      "label": "Четверг — Автоматизация рутины, боты и бизнес-процессы",
+      "label": "Четверг — Утилиты Windows 11 нового поколения (Rust/Tauri, буфер обмена, лаунчеры)",
       "topics": [
-        "workflow-automation n8n dify no-code",
-        "browser-automation playwright computer-use",
-        "telegram-bot chatbot notification-system",
-        "email-automation scheduling calendar",
-        "crm project-management erp open-source-business"
+        "windows productivity launcher tauri rust",
+        "clipboard manager ai windows"
       ]
     },
     "4": {
-      "label": "Пятница — Разработка, CLI, безопасность и Self-Hosted",
+      "label": "Пятница — Видео/YouTube на автопилоте и связка Android ↔ Windows 11",
       "topics": [
-        "ai-coding coding-agent claude-code cursor",
-        "code-search codebase-indexing ast",
-        "cli terminal developer-tools productivity",
-        "testing code-review qa-automation",
-        "security privacy pentest secrets-scanner",
-        "self-hosted homelab immich media-server",
-        "vpn wireguard networking adblock",
-        "home-assistant smart-home iot desktop-app windows-tools tauri"
+        "youtube summary subtitle translate ai",
+        "android windows control sync ai"
       ]
     },
     "5": {
-      "label": "Суббота — Здоровье, спорт, личный бюджет и обучение",
+      "label": "Суббота — Браузерные ИИ-агенты, расширения Gemini/ChatGPT и API-шлюзы",
       "topics": [
-        "wearables health-tracking sleep-tracking fitness",
-        "quantified-self habit-tracker nutrition workout-tracker",
-        "personal-finance budgeting expense-tracker",
-        "resume job-search career-ops interview-preparation",
-        "spaced-repetition language-learning learning-resources"
+        "browser agent automation llm",
+        "llm gateway proxy openai gemini"
       ]
     }
   }
