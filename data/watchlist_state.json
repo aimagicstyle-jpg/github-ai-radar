@@ -3,8 +3,16 @@
     "last_announced_release": "1.0.12",
     "last_spotlight_at": "2026-12-23"
   },
+  "comfy-org/comfyui": {
+    "last_announced_release": "v0.50.0",
+    "last_spotlight_at": "2026-12-24"
+  },
   "danielmiessler/fabric": {
     "last_announced_release": "v1.4.625"
+  },
+  "ggml-org/llama.cpp": {
+    "last_announced_release": "v1.2.0",
+    "last_spotlight_at": "2026-12-24"
   },
   "google-gemini/gemini-cli": {
     "last_announced_release": "v0.74.1",

@@ -79,6 +79,16 @@
     "score": 8,
     "url": "https://github.com/codeWithNitish01/OpenUltron"
   },
+  "comfy-org/comfyui": {
+    "bucket": "evergreen",
+    "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+    "full_name": "Comfy-Org/ComfyUI",
+    "last_release_tag": "v0.50.0",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 152734,
+    "score": 9,
+    "url": "https://github.com/Comfy-Org/ComfyUI"
+  },
   "danielmiessler/fabric": {
     "bucket": "evergreen",
     "description": "Fabric is an open-source framework for augmenting humans using AI. It provides a modular system for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.",
@@ -108,6 +118,26 @@
     "last_shown_stars": 130981,
     "score": 9,
     "url": "https://github.com/debpalash/VoiceStudio"
+  },
+  "delucis/starlight-theme-flexoki": {
+    "bucket": "bonus",
+    "description": "Starlight theme based on the Flexoki colour palette",
+    "full_name": "delucis/starlight-theme-flexoki",
+    "last_release_tag": "starlight-theme-flexoki@0.3.0",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 42,
+    "score": 9,
+    "url": "https://github.com/delucis/starlight-theme-flexoki"
+  },
+  "dollarkillerx/nexadesk": {
+    "bucket": "personal",
+    "description": "Open-source remote desktop for macOS and Windows: low-latency HEVC/H.264, control from any browser, LAN / Tailscale / self-hosted, and AI agents over MCP",
+    "full_name": "dollarkillerx/NexaDesk",
+    "last_release_tag": "v0.1.54",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 120,
+    "score": 7,
+    "url": "https://github.com/dollarkillerx/NexaDesk"
   },
   "erictechpro/jarvis": {
     "bucket": "personal",
@@ -149,6 +179,16 @@
     "score": 7,
     "url": "https://github.com/germondai/trawl"
   },
+  "ggml-org/llama.cpp": {
+    "bucket": "evergreen",
+    "description": "LLM inference in C/C++",
+    "full_name": "ggml-org/llama.cpp",
+    "last_release_tag": "v1.2.0",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 140436,
+    "score": 9,
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
   "google-gemini/gemini-cli": {
     "bucket": "evergreen",
     "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
@@ -188,6 +228,16 @@
     "last_shown_stars": 238,
     "score": 8,
     "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite"
+  },
+  "jd-opensource/anydive": {
+    "bucket": "mainstream",
+    "description": "A unified Anything-Use Agent (AUA) framework by Joy Future Academy for real-time, interruptible voice control of computers, phones, and robots.",
+    "full_name": "jd-opensource/AnyDive",
+    "last_release_tag": "macos-pr-32-8a89510",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 638,
+    "score": 8,
+    "url": "https://github.com/jd-opensource/AnyDive"
   },
   "kcgdz/mcp-print": {
     "bucket": "bonus",
@@ -249,6 +299,16 @@
     "score": 10,
     "url": "https://github.com/markusthiel/lumio"
   },
+  "mig-nju/miniskydive": {
+    "bucket": "mainstream",
+    "description": "✨✨MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+    "full_name": "MiG-NJU/MiniSkydive",
+    "last_release_tag": "v0.2.0",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 958,
+    "score": 9,
+    "url": "https://github.com/MiG-NJU/MiniSkydive"
+  },
   "mr-karan/paraph": {
     "bucket": "personal",
     "description": "Google Docs-style collaboration for Markdown, self-hosted. Real-time co-editing, comments, suggest mode and approvals, with MCP for AI agents. One Rust binary.",
@@ -279,6 +339,16 @@
     "score": 8,
     "url": "https://github.com/narmi924/slipwing"
   },
+  "nroi/flexo": {
+    "bucket": "bonus",
+    "description": "a central pacman cache",
+    "full_name": "nroi/flexo",
+    "last_release_tag": "1.6.10",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 197,
+    "score": 9,
+    "url": "https://github.com/nroi/flexo"
+  },
   "nvidia/noca": {
     "bucket": "mainstream",
     "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
@@ -299,6 +369,16 @@
     "score": 9,
     "url": "https://github.com/ollama/ollama"
   },
+  "omgovich/colord": {
+    "bucket": "bonus",
+    "description": "👑 A tiny yet powerful JavaScript library for high-performance color manipulations and conversions",
+    "full_name": "omgovich/colord",
+    "last_release_tag": "v2.14.1",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 1913,
+    "score": 9,
+    "url": "https://github.com/omgovich/colord"
+  },
   "open-webui/open-webui": {
     "bucket": "evergreen",
     "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
@@ -318,6 +398,16 @@
     "last_shown_stars": 96071,
     "score": 9,
     "url": "https://github.com/OpenHands/OpenHands"
+  },
+  "pibotspace/pibot": {
+    "bucket": "personal",
+    "description": "Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code & Codex as Bots, computer use, browser, MCP. Open source, no telemetry.",
+    "full_name": "pibotspace/PiBot",
+    "last_release_tag": "v0.3.0",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 1043,
+    "score": 8,
+    "url": "https://github.com/pibotspace/PiBot"
   },
   "qwinkletee/fastsh": {
     "bucket": "personal",
@@ -349,6 +439,16 @@
     "score": 7,
     "url": "https://github.com/SevenBT/nemo-assistant"
   },
+  "side-codes/anycolorpicker": {
+    "bucket": "bonus",
+    "description": "🎨 Color picker for KMP and CMP — Kotlin Multiplatform, Compose Multiplatform, and Jetpack Compose. Supports Android, iOS, desktop, and web. OKLCH, OKHSL, OKLab, HSL, HSV, HWB, Lab, LCH, RGB, Display P3, and CMYK with CSS Color 4 gamut mapping.",
+    "full_name": "side-codes/anyColorPicker",
+    "last_release_tag": "v2.0.0",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 328,
+    "score": 9,
+    "url": "https://github.com/side-codes/anyColorPicker"
+  },
   "sol1560/captae": {
     "bucket": "personal",
     "description": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
@@ -358,6 +458,16 @@
     "last_shown_stars": 2568,
     "score": 7,
     "url": "https://github.com/sol1560/Captae"
+  },
+  "tecnickcom/tc-lib-color": {
+    "bucket": "bonus",
+    "description": "PHP library to manipulate various color representations",
+    "full_name": "tecnickcom/tc-lib-color",
+    "last_release_tag": "3.3.1",
+    "last_shown_at": "2026-12-24",
+    "last_shown_stars": 27,
+    "score": 9,
+    "url": "https://github.com/tecnickcom/tc-lib-color"
   },
   "web-casa/divemakeup": {
     "bucket": "mainstream",

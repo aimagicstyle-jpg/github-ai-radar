@@ -60,5 +60,24 @@
     ],
     "sent_at": "2026-12-23T17:54:35+00:00",
     "status": "sent"
+  },
+  "daily:2026-12-24": {
+    "digest_date": "2026-12-24",
+    "digest_type": "daily",
+    "items": [
+      "MiG-NJU/MiniSkydive",
+      "jd-opensource/AnyDive",
+      "pibotspace/PiBot",
+      "dollarkillerx/NexaDesk",
+      "Comfy-Org/ComfyUI",
+      "ggml-org/llama.cpp",
+      "omgovich/colord",
+      "side-codes/anyColorPicker",
+      "nroi/flexo",
+      "delucis/starlight-theme-flexoki",
+      "tecnickcom/tc-lib-color"
+    ],
+    "sent_at": "2026-12-24T03:26:01+00:00",
+    "status": "sent"
   }
 }
