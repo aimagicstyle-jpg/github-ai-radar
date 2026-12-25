@@ -39,6 +39,16 @@
     "score": 9,
     "url": "https://github.com/artificia1/recto-studio"
   },
+  "bedonassar018-prog/kimi-k3-desktop-ai": {
+    "bucket": "mainstream",
+    "description": "Kimi K3 Desktop AI: 200K-Context Client with GitHub Integration and Bilingual Output",
+    "full_name": "bedonassar018-prog/kimi-k3-desktop-ai",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-25",
+    "last_shown_stars": 162,
+    "score": 8,
+    "url": "https://github.com/bedonassar018-prog/kimi-k3-desktop-ai"
+  },
   "bot-hari-01/opendive": {
     "bucket": "personal",
     "description": "Open-source Skydive alternative: a voice and screen desktop agent for Linux, macOS, and Windows. Gemini Live, OpenAI Realtime, OpenRouter, local Whisper. TypeScript + Electron.",
@@ -309,6 +319,16 @@
     "score": 9,
     "url": "https://github.com/MiG-NJU/MiniSkydive"
   },
+  "modelcontextprotocol/servers": {
+    "bucket": "evergreen",
+    "description": "Model Context Protocol Reference Servers",
+    "full_name": "modelcontextprotocol/servers",
+    "last_release_tag": "v2.9.0",
+    "last_shown_at": "2026-12-25",
+    "last_shown_stars": 93154,
+    "score": 9,
+    "url": "https://github.com/modelcontextprotocol/servers"
+  },
   "mr-karan/paraph": {
     "bucket": "personal",
     "description": "Google Docs-style collaboration for Markdown, self-hosted. Real-time co-editing, comments, suggest mode and approvals, with MCP for AI agents. One Rust binary.",
@@ -399,6 +419,16 @@
     "score": 9,
     "url": "https://github.com/OpenHands/OpenHands"
   },
+  "peteroooooooo/remote-control": {
+    "bucket": "personal",
+    "description": "Account-free cross-platform remote desktop, terminal and AI Agent control (Windows, macOS, Linux, Android, iOS).",
+    "full_name": "Peteroooooooo/remote-control",
+    "last_release_tag": "v1.5.0",
+    "last_shown_at": "2026-12-25",
+    "last_shown_stars": 825,
+    "score": 8,
+    "url": "https://github.com/Peteroooooooo/remote-control"
+  },
   "pibotspace/pibot": {
     "bucket": "personal",
     "description": "Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code & Codex as Bots, computer use, browser, MCP. Open source, no telemetry.",
@@ -468,6 +498,26 @@
     "last_shown_stars": 27,
     "score": 9,
     "url": "https://github.com/tecnickcom/tc-lib-color"
+  },
+  "walidboulanouar/freefall": {
+    "bucket": "mainstream",
+    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+    "full_name": "walidboulanouar/freefall",
+    "last_release_tag": "v0.3.1",
+    "last_shown_at": "2026-12-25",
+    "last_shown_stars": 42833,
+    "score": 9,
+    "url": "https://github.com/walidboulanouar/freefall"
+  },
+  "wealthyv/openchatx-mcp": {
+    "bucket": "personal",
+    "description": "Turn ChatGPT into a local agent runtime. Operate your computer, use local tools, discover MCP servers, and delegate work to your own models through one MCP connection.",
+    "full_name": "WealthyV/openchatx-mcp",
+    "last_release_tag": "v1.6.0",
+    "last_shown_at": "2026-12-25",
+    "last_shown_stars": 403,
+    "score": 8,
+    "url": "https://github.com/WealthyV/openchatx-mcp"
   },
   "web-casa/divemakeup": {
     "bucket": "mainstream",

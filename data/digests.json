@@ -79,5 +79,18 @@
     ],
     "sent_at": "2026-12-24T03:26:01+00:00",
     "status": "sent"
+  },
+  "daily:2026-12-25": {
+    "digest_date": "2026-12-25",
+    "digest_type": "daily",
+    "items": [
+      "walidboulanouar/freefall",
+      "bedonassar018-prog/kimi-k3-desktop-ai",
+      "WealthyV/openchatx-mcp",
+      "Peteroooooooo/remote-control",
+      "modelcontextprotocol/servers"
+    ],
+    "sent_at": "2026-12-25T03:22:40+00:00",
+    "status": "sent"
   }
 }
