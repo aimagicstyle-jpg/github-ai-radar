@@ -112,7 +112,15 @@ class RadarService:
                 rot = select_topics_for_weekday(rot_path, weekday_int=today.weekday())
                 if rot.get("enabled") and rot.get("topics"):
                     day_theme = str(rot.get("label") or "Тема дня")
-                    translated_map[day_theme] = list(rot["topics"])
+                    rot_queries = list(rot["topics"])
+                    if len(rot_queries) <= 2:
+                        translated_map[day_theme] = rot_queries
+                    else:
+                        # collect_topic_candidates uses queries[0..1] per key, so split into pairs
+                        for idx in range(0, len(rot_queries), 2):
+                            chunk = rot_queries[idx : idx + 2]
+                            key = day_theme if idx == 0 else f"{day_theme} (#{idx // 2 + 1})"
+                            translated_map[key] = chunk
             except Exception as exc:
                 logger.warning("Weekly topic rotation check failed (%s); using topics.txt only", exc)
         return translated_map, stop_words, day_theme

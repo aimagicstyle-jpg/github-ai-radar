@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "3.4",
-    "note": "ВКЛЮЧЕНО (enabled: true). Каждый день Пн–Сб к базовым темам config/topics.txt мягко добавляется 1 дополнительная категория дня.",
+    "note": "ВКЛЮЧЕНО (enabled: true). Каждый день Пн–Сб к базовым ежедневным темам (Gemini, ChatGPT, Kimi, управление ПК без мыши, здоровье, 1С, Россия) добавляются 2 тематических кластера дня (4 поисковых запроса).",
     "fallback_to_global_if_empty": true,
     "daily_total_dossier_cap": 10,
     "enabled": true,
@@ -9,45 +9,57 @@
   },
   "days": {
     "0": {
-      "label": "Понедельник — Голос, диктовка и конспекты созвонов без ботов (Whisper)",
+      "label": "Понедельник — Память ИИ-агентов, фоновый мониторинг и автоматизация без кода (n8n/Dify)",
       "topics": [
-        "whisper speech-to-text windows",
-        "meeting notes transcription local ai"
+        "ai agent long term memory knowledge graph",
+        "scheduled ai agent monitor alerts",
+        "n8n dify workflow automation ai",
+        "no-code visual ai workflow self-hosted"
       ]
     },
     "1": {
-      "label": "Вторник — Сводки, фильтры и автоматизация Telegram",
+      "label": "Вторник — Автоматизация Telegram, связка Android ↔ Windows 11 и локальный ИИ на Android",
       "topics": [
-        "telegram summary digest ai",
-        "telegram channel monitor bot python"
+        "telegram channel summary digest ai",
+        "telegram bot monitor filter archive",
+        "android windows sync clipboard scrcpy",
+        "android local llm ai automation"
       ]
     },
     "2": {
-      "label": "Среда — Свой ИИ на ПК без облака и Второй мозг (Ollama, чат с файлами)",
+      "label": "Среда — «Второй мозг» (Obsidian/Logseq), выжимки YouTube/подкастов и база опыта",
       "topics": [
-        "ollama desktop client windows",
-        "local rag document chat desktop"
+        "obsidian logseq local ai knowledge graph",
+        "personal knowledge base ai notes",
+        "youtube podcast summary timestamps ai",
+        "video lecture transcript summary local"
       ]
     },
     "3": {
-      "label": "Четверг — Утилиты Windows 11 нового поколения (Rust/Tauri, буфер обмена, лаунчеры)",
+      "label": "Четверг — Утилиты Windows 11: быстрые лаунчеры, умный ИИ-буфер и менеджеры окон",
       "topics": [
-        "windows productivity launcher tauri rust",
-        "clipboard manager ai windows"
+        "windows launcher command palette rust",
+        "windows tiling window manager multi-monitor",
+        "clipboard manager ai hotkey windows",
+        "ai text rewrite translate hotkey desktop"
       ]
     },
     "4": {
-      "label": "Пятница — Видео/YouTube на автопилоте и связка Android ↔ Windows 11",
+      "label": "Пятница — Квантование моделей (8–16 ГБ), мониторинг ПК/GPU и локальный «умный дом»",
       "topics": [
-        "youtube summary subtitle translate ai",
-        "android windows control sync ai"
+        "llm quantization gguf local inference",
+        "gpu system monitor self-hosted lightweight",
+        "home assistant local llm voice",
+        "offline smart home voice assistant"
       ]
     },
     "5": {
-      "label": "Суббота — Браузерные ИИ-агенты, расширения Gemini/ChatGPT и API-шлюзы",
+      "label": "Суббота — Личные трекеры задач/фокуса, бюджет и чеки (без трейдинга) и биометрия",
       "topics": [
-        "browser agent automation llm",
-        "llm gateway proxy openai gemini"
+        "personal task time tracker ai",
+        "focus productivity planner self-hosted",
+        "personal finance expense receipt tracker self-hosted",
+        "quantified self health sleep dashboard"
       ]
     }
   }

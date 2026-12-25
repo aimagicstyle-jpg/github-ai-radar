@@ -3,16 +3,59 @@
 # 2) Дополнительно бот берёт 1 ещё не разобранный проект в день в рубрику «База дня» (без повторов 180 дней).
 # Вы можете добавлять или убирать строки прямо с телефона.
 
+# --- Базовый стек ИИ, локальные рантаймы и клиенты для Windows ---
 ollama/ollama
 open-webui/open-webui
 google-gemini/gemini-cli
+ggml-org/llama.cpp
+CherryHQ/cherry-studio
+janhq/jan
+Mintplex-Labs/anything-llm
+BerriAI/litellm
+vllm-project/vllm
+
+# --- Голос, диктовка и конспекты созвонов без ботов ---
+ggml-org/whisper.cpp
+SYSTRAN/faster-whisper
+pipecat-ai/pipecat
+livekit/agents
+jamiepine/voicebox
+Zackriya-Solutions/meetily
+
+# --- ИИ-агенты, память, MCP, браузер и визуальная автоматизация ---
 n8n-io/n8n
 langgenius/dify
 browser-use/browser-use
 OpenHands/OpenHands
-ggml-org/llama.cpp
 modelcontextprotocol/servers
+openai/openai-agents-python
+microsoft/playwright-mcp
+langchain-ai/langgraph
+mem0ai/mem0
+ag-ui-protocol/ag-ui
+
+# --- Документы, PDF, парсинг и «Второй мозг» ---
 khoj-ai/khoj
-Comfy-Org/ComfyUI
 danielmiessler/fabric
+docling-project/docling
+datalab-to/marker
+unclecode/crawl4ai
+Stirling-Tools/Stirling-PDF
+logseq/logseq
+usememos/memos
+
+# --- Супер-утилиты Windows 11, медиа, генерация и связка с Android ---
+Comfy-Org/ComfyUI
 yt-dlp/yt-dlp
+microsoft/PowerToys
+Flow-Launcher/Flow.Launcher
+Genymobile/scrcpy
+localsend/localsend
+rustdesk/rustdesk
+immich-app/immich
+syncthing/syncthing
+
+# --- Сеть, приватность и мониторинг домашних сервисов ---
+AdguardTeam/AdGuardHome
+tailscale/tailscale
+louislam/uptime-kuma
