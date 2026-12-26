@@ -39,6 +39,16 @@
     "score": 9,
     "url": "https://github.com/artificia1/recto-studio"
   },
+  "arufahc/negicc": {
+    "bucket": "bonus",
+    "description": "ICC Profile for Color Negative Film",
+    "full_name": "arufahc/negicc",
+    "last_release_tag": "latest",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 34,
+    "score": 9,
+    "url": "https://github.com/arufahc/negicc"
+  },
   "bedonassar018-prog/kimi-k3-desktop-ai": {
     "bucket": "mainstream",
     "description": "Kimi K3 Desktop AI: 200K-Context Client with GitHub Integration and Bilingual Output",
@@ -68,6 +78,16 @@
     "last_shown_stars": 124141,
     "score": 9,
     "url": "https://github.com/browser-use/browser-use"
+  },
+  "ccch1mneyyy/dsh-go": {
+    "bucket": "mainstream",
+    "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+    "full_name": "ccch1mneyyy/dsh-Go",
+    "last_release_tag": "v2.3.3",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 77931,
+    "score": 8,
+    "url": "https://github.com/ccch1mneyyy/dsh-Go"
   },
   "clipy-recorder/clipy": {
     "bucket": "personal",
@@ -179,6 +199,16 @@
     "score": 8,
     "url": "https://github.com/Fernandob1985/micro"
   },
+  "frontsail-ai/aspicio": {
+    "bucket": "bonus",
+    "description": "DXF and vector-PDF viewer for the web and AI agents — TypeScript parse→tessellate→render engine with a WebGL viewer, React/Vue/Svelte/web-component bindings, HTTP API, MCP server, and an in-chat viewer for ChatGPT & Claude (MCP Apps)",
+    "full_name": "frontsail-ai/aspicio",
+    "last_release_tag": "v0.13.2",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 7,
+    "score": 9,
+    "url": "https://github.com/frontsail-ai/aspicio"
+  },
   "germondai/trawl": {
     "bucket": "personal",
     "description": "Web scraping engine with apps for macOS, Windows, Linux and Android. CLI, TypeScript SDK, Docker, MCP and a FlareSolverr-compatible API.",
@@ -228,6 +258,16 @@
     "last_shown_stars": 122793,
     "score": 9,
     "url": "https://github.com/immich-app/immich"
+  },
+  "itsab1989/chromiq": {
+    "bucket": "bonus",
+    "description": "GUI for RGB printer ICC profiling — guided 5-step ArgyllCMS workflow, 3D gamut viewer, quality refinement · macOS, Windows and Linux (Beta)",
+    "full_name": "itsab1989/ChromIQ",
+    "last_release_tag": "v4.3.130",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 38,
+    "score": 9,
+    "url": "https://github.com/itsab1989/ChromIQ"
   },
   "itsflownium/mercury-hermes-rust-rewrite": {
     "bucket": "personal",
@@ -318,6 +358,16 @@
     "last_shown_stars": 958,
     "score": 9,
     "url": "https://github.com/MiG-NJU/MiniSkydive"
+  },
+  "mm2/little-cms": {
+    "bucket": "bonus",
+    "description": "A free, open source, CMM engine. It provides fast transforms between ICC profiles.",
+    "full_name": "mm2/Little-CMS",
+    "last_release_tag": "lcms2.20",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 772,
+    "score": 9,
+    "url": "https://github.com/mm2/Little-CMS"
   },
   "modelcontextprotocol/servers": {
     "bucket": "evergreen",
@@ -419,6 +469,16 @@
     "score": 9,
     "url": "https://github.com/OpenHands/OpenHands"
   },
+  "pacxio-dev/pacxio": {
+    "bucket": "bonus",
+    "description": "AI packaging design from concept to layered .ai & print-ready PDF — boxes, pouches & labels. Free MIT dielines & 3D, plus CMYK PDF/X-4 & finishes via MCP.",
+    "full_name": "pacxio-dev/pacxio",
+    "last_release_tag": "v0.0.20",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 19,
+    "score": 9,
+    "url": "https://github.com/pacxio-dev/pacxio"
+  },
   "peteroooooooo/remote-control": {
     "bucket": "personal",
     "description": "Account-free cross-platform remote desktop, terminal and AI Agent control (Windows, macOS, Linux, Android, iOS).",
@@ -439,6 +499,16 @@
     "score": 8,
     "url": "https://github.com/pibotspace/PiBot"
   },
+  "putramartins6/opencode-ai": {
+    "bucket": "mainstream",
+    "description": "Opencode AI; terminal-based AI coding agent for Windows desktop; multi-model routing, repo-aware edits and scripted task automation. Developers and DevOps teams.",
+    "full_name": "putramartins6/opencode-ai",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 279,
+    "score": 8,
+    "url": "https://github.com/putramartins6/opencode-ai"
+  },
   "qwinkletee/fastsh": {
     "bucket": "personal",
     "description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
@@ -448,6 +518,16 @@
     "last_shown_stars": 2782,
     "score": 8,
     "url": "https://github.com/QwinkleTee/fastsh"
+  },
+  "qybaihe/skyphone": {
+    "bucket": "mainstream",
+    "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+    "full_name": "qybaihe/skyphone",
+    "last_release_tag": "v0.3.2",
+    "last_shown_at": "2026-12-26",
+    "last_shown_stars": 1160,
+    "score": 9,
+    "url": "https://github.com/qybaihe/skyphone"
   },
   "saadkamal/opensky": {
     "bucket": "mainstream",

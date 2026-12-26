@@ -92,5 +92,21 @@
     ],
     "sent_at": "2026-12-25T03:22:40+00:00",
     "status": "sent"
+  },
+  "daily:2026-12-26": {
+    "digest_date": "2026-12-26",
+    "digest_type": "daily",
+    "items": [
+      "qybaihe/skyphone",
+      "putramartins6/opencode-ai",
+      "ccch1mneyyy/dsh-Go",
+      "mm2/Little-CMS",
+      "itsab1989/ChromIQ",
+      "arufahc/negicc",
+      "pacxio-dev/pacxio",
+      "frontsail-ai/aspicio"
+    ],
+    "sent_at": "2026-12-26T03:29:34+00:00",
+    "status": "sent"
   }
 }
