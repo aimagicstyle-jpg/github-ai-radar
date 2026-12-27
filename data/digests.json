@@ -108,5 +108,28 @@
     ],
     "sent_at": "2026-12-26T03:29:34+00:00",
     "status": "sent"
+  },
+  "weekly:2026-12-27": {
+    "digest_date": "2026-12-27",
+    "digest_type": "weekly",
+    "items": [
+      "walidboulanouar/freefall",
+      "antirez/ds4",
+      "markusthiel/lumio",
+      "kcgdz/mcp-print",
+      "imgly/codesign",
+      "affaan-m/ECC",
+      "MiG-NJU/MiniSkydive",
+      "artificia1/recto-studio",
+      "BOT-HARI-01/opendive",
+      "arufahc/negicc",
+      "google/GNM",
+      "kalil0321/reverse-api-engineer",
+      "yetone/alma",
+      "future-agi/omega",
+      "openhackai/OpenHack"
+    ],
+    "sent_at": "2026-12-27T11:15:11+00:00",
+    "status": "sent"
   }
 }
