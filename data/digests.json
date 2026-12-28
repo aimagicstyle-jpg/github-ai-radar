@@ -109,6 +109,24 @@
     "sent_at": "2026-12-26T03:29:34+00:00",
     "status": "sent"
   },
+  "daily:2026-12-28": {
+    "digest_date": "2026-12-28",
+    "digest_type": "daily",
+    "items": [
+      "google-gemini/demolab",
+      "opendatalab/MinerU",
+      "agentes-chat/agentes-chat",
+      "AFK-surf/Comma",
+      "CherryHQ/cherry-studio",
+      "TheJarv1s/CorelX",
+      "rsilvabr/jxl-photo",
+      "pablonavarrob/horizon-film-lab",
+      "HornBoxerFlourish/Display-ICC-Gamma-LUT-Loader",
+      "damt-xyz/laydown"
+    ],
+    "sent_at": "2026-12-28T03:25:31+00:00",
+    "status": "sent"
+  },
   "weekly:2026-12-27": {
     "digest_date": "2026-12-27",
     "digest_type": "weekly",

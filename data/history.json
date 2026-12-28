@@ -9,6 +9,26 @@
     "score": 9,
     "url": "https://github.com/affaan-m/ECC"
   },
+  "afk-surf/comma": {
+    "bucket": "personal",
+    "description": "Best free & open source super agent. Always-on, proactive, sessionless. Browser, computer use, files, remote control. Compatible with ChatGPT/codex and claude code. Selfhost your open source alternative to Muse, Dots and Town. Built with Go/Elixir/Lean.",
+    "full_name": "AFK-surf/Comma",
+    "last_release_tag": "android-v0.2.0-314",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 863,
+    "score": 8,
+    "url": "https://github.com/AFK-surf/Comma"
+  },
+  "agentes-chat/agentes-chat": {
+    "bucket": "personal",
+    "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGP",
+    "full_name": "agentes-chat/agentes-chat",
+    "last_release_tag": "v0.1.41",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 2485,
+    "score": 8,
+    "url": "https://github.com/agentes-chat/agentes-chat"
+  },
   "andrewngcanton-gif/mcp-superassistant-g": {
     "bucket": "mainstream",
     "description": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP — read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP SuperAssistant fork with WebCodex & RTK support.",
@@ -89,6 +109,16 @@
     "score": 8,
     "url": "https://github.com/ccch1mneyyy/dsh-Go"
   },
+  "cherryhq/cherry-studio": {
+    "bucket": "evergreen",
+    "description": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.",
+    "full_name": "CherryHQ/cherry-studio",
+    "last_release_tag": "v2.2.12",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 54871,
+    "score": 9,
+    "url": "https://github.com/CherryHQ/cherry-studio"
+  },
   "clipy-recorder/clipy": {
     "bucket": "personal",
     "description": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
@@ -118,6 +148,16 @@
     "last_shown_stars": 152734,
     "score": 9,
     "url": "https://github.com/Comfy-Org/ComfyUI"
+  },
+  "damt-xyz/laydown": {
+    "bucket": "bonus",
+    "description": "Lay PDF pages out on the press sheet — n-up, booklets, printer marks, trim and bleed. Free, open source, runs on your machine. Windows, macOS, Linux.",
+    "full_name": "damt-xyz/laydown",
+    "last_release_tag": "v0.4.7",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 13,
+    "score": 8,
+    "url": "https://github.com/damt-xyz/laydown"
   },
   "danielmiessler/fabric": {
     "bucket": "evergreen",
@@ -229,6 +269,16 @@
     "score": 9,
     "url": "https://github.com/ggml-org/llama.cpp"
   },
+  "google-gemini/demolab": {
+    "bucket": "mainstream",
+    "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+    "full_name": "google-gemini/demolab",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 11391,
+    "score": 9,
+    "url": "https://github.com/google-gemini/demolab"
+  },
   "google-gemini/gemini-cli": {
     "bucket": "evergreen",
     "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
@@ -238,6 +288,16 @@
     "last_shown_stars": 110206,
     "score": 9,
     "url": "https://github.com/google-gemini/gemini-cli"
+  },
+  "hornboxerflourish/display-icc-gamma-lut-loader": {
+    "bucket": "bonus",
+    "description": "Hardware ICC Profile & Gamma LUT Keeper for Windows 10/11: Keep calibrated ICC color profiles and shadow-lift gamma curves locked so fullscreen apps never reset monitor colors.",
+    "full_name": "HornBoxerFlourish/Display-ICC-Gamma-LUT-Loader",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 19,
+    "score": 8,
+    "url": "https://github.com/HornBoxerFlourish/Display-ICC-Gamma-LUT-Loader"
   },
   "imgly/codesign": {
     "bucket": "bonus",
@@ -459,6 +519,16 @@
     "score": 9,
     "url": "https://github.com/open-webui/open-webui"
   },
+  "opendatalab/mineru": {
+    "bucket": "mainstream",
+    "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+    "full_name": "opendatalab/MinerU",
+    "last_release_tag": "mineru-4.5.6-released",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 87369,
+    "score": 9,
+    "url": "https://github.com/opendatalab/MinerU"
+  },
   "openhands/openhands": {
     "bucket": "evergreen",
     "description": "🙌 OpenHands: AI-Driven Development",
@@ -468,6 +538,16 @@
     "last_shown_stars": 96071,
     "score": 9,
     "url": "https://github.com/OpenHands/OpenHands"
+  },
+  "pablonavarrob/horizon-film-lab": {
+    "bucket": "bonus",
+    "description": "A macOS app for inverting scanned colour negatives and printing them the way a minilab would. Feed it raw captures from whatever you're scanning with, and it does the density inversion, film-base subtraction, exposure, tone, and colour balance, then sends the result through either a built-in RA-4-st",
+    "full_name": "pablonavarrob/horizon-film-lab",
+    "last_release_tag": "0.1.0",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 17,
+    "score": 8,
+    "url": "https://github.com/pablonavarrob/horizon-film-lab"
   },
   "pacxio-dev/pacxio": {
     "bucket": "bonus",
@@ -529,6 +609,16 @@
     "score": 9,
     "url": "https://github.com/qybaihe/skyphone"
   },
+  "rsilvabr/jxl-photo": {
+    "bucket": "bonus",
+    "description": "JPEG XL toolkit for photographers. Full ICC profile and 16-bit depth preservation — lossless or lossy. TIFF↔JXL, JPEG↔JXL, JXL→JXL recompression, JXL→PNG with EXIF/XMP. Multiple folder modes for Capture One and Lightroom.",
+    "full_name": "rsilvabr/jxl-photo",
+    "last_release_tag": "v3.0.0-beta1",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 26,
+    "score": 9,
+    "url": "https://github.com/rsilvabr/jxl-photo"
+  },
   "saadkamal/opensky": {
     "bucket": "mainstream",
     "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
@@ -578,6 +668,16 @@
     "last_shown_stars": 27,
     "score": 9,
     "url": "https://github.com/tecnickcom/tc-lib-color"
+  },
+  "thejarv1s/corelx": {
+    "bucket": "bonus",
+    "description": "Automate CorelDRAW on Windows through MCP, a batch CLI and a loopback HTTP API. Built on the official v26 COM API.",
+    "full_name": "TheJarv1s/CorelX",
+    "last_release_tag": "v0.6.0",
+    "last_shown_at": "2026-12-28",
+    "last_shown_stars": 3,
+    "score": 9,
+    "url": "https://github.com/TheJarv1s/CorelX"
   },
   "walidboulanouar/freefall": {
     "bucket": "mainstream",
