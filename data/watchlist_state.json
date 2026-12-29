@@ -1,4 +1,8 @@
 {
+  "ag-ui-protocol/ag-ui": {
+    "last_announced_release": "release/2026-12-28",
+    "last_spotlight_at": "2026-12-29"
+  },
   "browser-use/browser-use": {
     "last_announced_release": "1.0.12",
     "last_spotlight_at": "2026-12-23"
@@ -21,6 +25,10 @@
   "google-gemini/gemini-cli": {
     "last_announced_release": "v0.74.1",
     "last_spotlight_at": "2026-12-23"
+  },
+  "janhq/jan": {
+    "last_announced_release": "v0.8.8",
+    "last_spotlight_at": "2026-12-29"
   },
   "khoj-ai/khoj": {
     "last_announced_release": "2.0.0"

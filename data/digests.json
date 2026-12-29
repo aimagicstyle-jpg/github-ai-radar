@@ -127,6 +127,21 @@
     "sent_at": "2026-12-28T03:25:31+00:00",
     "status": "sent"
   },
+  "daily:2026-12-29": {
+    "digest_date": "2026-12-29",
+    "digest_type": "daily",
+    "items": [
+      "ag-ui-protocol/ag-ui",
+      "janhq/jan",
+      "imprimo-imposition/imprimo",
+      "Psychnix/spork-imposer",
+      "Untru/1c-mcp",
+      "egordoronchenko/kd-rules-mcp",
+      "Desko77/ai-edt"
+    ],
+    "sent_at": "2026-12-29T03:29:21+00:00",
+    "status": "sent"
+  },
   "weekly:2026-12-27": {
     "digest_date": "2026-12-27",
     "digest_type": "weekly",

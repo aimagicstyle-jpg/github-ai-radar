@@ -19,6 +19,16 @@
     "score": 8,
     "url": "https://github.com/AFK-surf/Comma"
   },
+  "ag-ui-protocol/ag-ui": {
+    "bucket": "evergreen",
+    "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+    "full_name": "ag-ui-protocol/ag-ui",
+    "last_release_tag": "release/2026-12-28",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 24074,
+    "score": 9,
+    "url": "https://github.com/ag-ui-protocol/ag-ui"
+  },
   "agentes-chat/agentes-chat": {
     "bucket": "personal",
     "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGP",
@@ -199,6 +209,16 @@
     "score": 9,
     "url": "https://github.com/delucis/starlight-theme-flexoki"
   },
+  "desko77/ai-edt": {
+    "bucket": "bonus",
+    "description": "MCP-сервер внутри 1C:EDT: дает AI-агентам семантический доступ к проекту - код BSL, метаданные, валидация и живая отладка",
+    "full_name": "Desko77/ai-edt",
+    "last_release_tag": "v1.5.0",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 33,
+    "score": 9,
+    "url": "https://github.com/Desko77/ai-edt"
+  },
   "dollarkillerx/nexadesk": {
     "bucket": "personal",
     "description": "Open-source remote desktop for macOS and Windows: low-latency HEVC/H.264, control from any browser, LAN / Tailscale / self-hosted, and AI agents over MCP",
@@ -208,6 +228,16 @@
     "last_shown_stars": 120,
     "score": 7,
     "url": "https://github.com/dollarkillerx/NexaDesk"
+  },
+  "egordoronchenko/kd-rules-mcp": {
+    "bucket": "bonus",
+    "description": "MCP-сервер правил обмена 1С через агента: «Конвертация данных» 2 и 3 (EnterpriseData) — разбор, сопоставление, правка и проверка правил",
+    "full_name": "egordoronchenko/kd-rules-mcp",
+    "last_release_tag": "v1.20.0",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 47,
+    "score": 9,
+    "url": "https://github.com/egordoronchenko/kd-rules-mcp"
   },
   "erictechpro/jarvis": {
     "bucket": "personal",
@@ -319,6 +349,16 @@
     "score": 9,
     "url": "https://github.com/immich-app/immich"
   },
+  "imprimo-imposition/imprimo": {
+    "bucket": "bonus",
+    "description": "Free PDF imposition for print – business cards, booklets, creasing, posters in pieces, gang runs, PDF/X and preflight. Windows, macOS, Linux.",
+    "full_name": "imprimo-imposition/imprimo",
+    "last_release_tag": "v0.9.1-beta.1",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 10,
+    "score": 8,
+    "url": "https://github.com/imprimo-imposition/imprimo"
+  },
   "itsab1989/chromiq": {
     "bucket": "bonus",
     "description": "GUI for RGB printer ICC profiling — guided 5-step ArgyllCMS workflow, 3D gamut viewer, quality refinement · macOS, Windows and Linux (Beta)",
@@ -338,6 +378,16 @@
     "last_shown_stars": 238,
     "score": 8,
     "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite"
+  },
+  "janhq/jan": {
+    "bucket": "evergreen",
+    "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+    "full_name": "janhq/jan",
+    "last_release_tag": "v0.8.8",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 46941,
+    "score": 9,
+    "url": "https://github.com/janhq/jan"
   },
   "jd-opensource/anydive": {
     "bucket": "mainstream",
@@ -579,6 +629,16 @@
     "score": 8,
     "url": "https://github.com/pibotspace/PiBot"
   },
+  "psychnix/spork-imposer": {
+    "bucket": "bonus",
+    "description": "Freies Ausschießprogramm für die Druckvorstufe: Desktop-App, Kommandozeile und Hotfolder-Dienst · Free prepress imposition software in Rust for Windows, macOS and Linux",
+    "full_name": "Psychnix/spork-imposer",
+    "last_release_tag": "v0.5.0",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 3,
+    "score": 8,
+    "url": "https://github.com/Psychnix/spork-imposer"
+  },
   "putramartins6/opencode-ai": {
     "bucket": "mainstream",
     "description": "Opencode AI; terminal-based AI coding agent for Windows desktop; multi-model routing, repo-aware edits and scripted task automation. Developers and DevOps teams.",
@@ -678,6 +738,16 @@
     "last_shown_stars": 3,
     "score": 9,
     "url": "https://github.com/TheJarv1s/CorelX"
+  },
+  "untru/1c-mcp": {
+    "bucket": "bonus",
+    "description": "Curated list of MCP servers for 1C:Enterprise ecosystem | Каталог MCP-серверов для экосистемы 1С:Предприятие",
+    "full_name": "Untru/1c-mcp",
+    "last_release_tag": "v2026.09.28",
+    "last_shown_at": "2026-12-29",
+    "last_shown_stars": 282,
+    "score": 9,
+    "url": "https://github.com/Untru/1c-mcp"
   },
   "walidboulanouar/freefall": {
     "bucket": "mainstream",
