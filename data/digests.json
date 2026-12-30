@@ -142,6 +142,21 @@
     "sent_at": "2026-12-29T03:29:21+00:00",
     "status": "sent"
   },
+  "daily:2026-12-30": {
+    "digest_date": "2026-12-30",
+    "digest_type": "daily",
+    "items": [
+      "anycua/kalino",
+      "starixs/StarDive",
+      "mik12358/selphyC1500print",
+      "BigShoots/TPGC",
+      "groschenheld/passermark",
+      "NightMean/HEIC-To-JPG",
+      "yoya/IO_ICC"
+    ],
+    "sent_at": "2026-12-30T03:28:58+00:00",
+    "status": "sent"
+  },
   "weekly:2026-12-27": {
     "digest_date": "2026-12-27",
     "digest_type": "weekly",

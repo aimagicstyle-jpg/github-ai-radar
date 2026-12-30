@@ -59,6 +59,16 @@
     "score": 9,
     "url": "https://github.com/antirez/ds4"
   },
+  "anycua/kalino": {
+    "bucket": "mainstream",
+    "description": "The open-source Skydive: talk to your computer and it clicks, types and opens things. A full-duplex voice agent for macOS, Windows and Linux, with ChatGPT, Claude, DeepSeek or a self-hosted Qwen4.",
+    "full_name": "anycua/kalino",
+    "last_release_tag": "v0.2.3",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 323,
+    "score": 9,
+    "url": "https://github.com/anycua/kalino"
+  },
   "artificia1/recto-studio": {
     "bucket": "bonus",
     "description": "Open-source desktop publishing for books, magazines, and catalogs. Design locally, export PDF and EPUB, exchange IDML, and automate publishing with MCP.",
@@ -88,6 +98,16 @@
     "last_shown_stars": 162,
     "score": 8,
     "url": "https://github.com/bedonassar018-prog/kimi-k3-desktop-ai"
+  },
+  "bigshoots/tpgc": {
+    "bucket": "bonus",
+    "description": "Desktop app for generating test patterns, measuring displays, and building ICC profiles and 3D LUTs.",
+    "full_name": "BigShoots/TPGC",
+    "last_release_tag": "v0.8.3",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 4,
+    "score": 8,
+    "url": "https://github.com/BigShoots/TPGC"
   },
   "bot-hari-01/opendive": {
     "bucket": "personal",
@@ -319,6 +339,16 @@
     "score": 9,
     "url": "https://github.com/google-gemini/gemini-cli"
   },
+  "groschenheld/passermark": {
+    "bucket": "bonus",
+    "description": "Advanced document manipulation with Linux/windows -> Printing and prepress - Naturally, it is primarily geared towards print workflows, automated sequences, and preflighting; However, the type of functions also depends on the ability to process the nonsense that customers deliver.",
+    "full_name": "groschenheld/passermark",
+    "last_release_tag": "v1.21.7",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 3,
+    "score": 8,
+    "url": "https://github.com/groschenheld/passermark"
+  },
   "hornboxerflourish/display-icc-gamma-lut-loader": {
     "bucket": "bonus",
     "description": "Hardware ICC Profile & Gamma LUT Keeper for Windows 10/11: Keep calibrated ICC color profiles and shadow-lift gamma curves locked so fullscreen apps never reset monitor colors.",
@@ -469,6 +499,16 @@
     "score": 9,
     "url": "https://github.com/MiG-NJU/MiniSkydive"
   },
+  "mik12358/selphyc1500print": {
+    "bucket": "bonus",
+    "description": "macOS app that pre-corrects and prints photos for the Canon SELPHY CP1500. ICC profile provided by https://www.farbenwerk.com",
+    "full_name": "mik12358/selphyC1500print",
+    "last_release_tag": "v2.1.1_macos14-26",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 5,
+    "score": 8,
+    "url": "https://github.com/mik12358/selphyC1500print"
+  },
   "mm2/little-cms": {
     "bucket": "bonus",
     "description": "A free, open source, CMM engine. It provides fast transforms between ICC profiles.",
@@ -518,6 +558,16 @@
     "last_shown_stars": 160,
     "score": 8,
     "url": "https://github.com/narmi924/slipwing"
+  },
+  "nightmean/heic-to-jpg": {
+    "bucket": "bonus",
+    "description": "Python HEIC/HEIF to JPG converter that preserves ICC profile and EXIF metadata made entirely by using free ChatGPT-4o.",
+    "full_name": "NightMean/HEIC-To-JPG",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 3,
+    "score": 8,
+    "url": "https://github.com/NightMean/HEIC-To-JPG"
   },
   "nroi/flexo": {
     "bucket": "bonus",
@@ -719,6 +769,16 @@
     "score": 7,
     "url": "https://github.com/sol1560/Captae"
   },
+  "starixs/stardive": {
+    "bucket": "mainstream",
+    "description": "Open-source OpenAI Skydive & Freefall alternative for macOS & Windows.",
+    "full_name": "starixs/StarDive",
+    "last_release_tag": "v0.0.30",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 1440,
+    "score": 8,
+    "url": "https://github.com/starixs/StarDive"
+  },
   "tecnickcom/tc-lib-color": {
     "bucket": "bonus",
     "description": "PHP library to manipulate various color representations",
@@ -788,5 +848,15 @@
     "last_shown_stars": 34344,
     "score": 8,
     "url": "https://github.com/wrong-nebula/sculta"
+  },
+  "yoya/io_icc": {
+    "bucket": "bonus",
+    "description": "ICC Profile Binary I/O",
+    "full_name": "yoya/IO_ICC",
+    "last_release_tag": "v2.1.1",
+    "last_shown_at": "2026-12-30",
+    "last_shown_stars": 3,
+    "score": 8,
+    "url": "https://github.com/yoya/IO_ICC"
   }
 }
