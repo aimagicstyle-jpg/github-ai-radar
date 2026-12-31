@@ -157,6 +157,25 @@
     "sent_at": "2026-12-30T03:28:58+00:00",
     "status": "sent"
   },
+  "daily:2026-12-31": {
+    "digest_date": "2026-12-31",
+    "digest_type": "daily",
+    "items": [
+      "saadkamal/opensky",
+      "andrew-babo/gflow4ai",
+      "AliSharjeell/BUADive",
+      "badlogic/pi-roam-computer-use",
+      "BerriAI/litellm",
+      "Mintplex-Labs/anything-llm",
+      "pimcore/web2print-tools",
+      "fisyuk/if-pdf-engine",
+      "evilbruce666/1c-odata-mcp",
+      "akim-kaneyev/1c-erp-diagnostics",
+      "ruslan-hut/onec-mcp"
+    ],
+    "sent_at": "2026-12-31T03:24:09+00:00",
+    "status": "sent"
+  },
   "weekly:2026-12-27": {
     "digest_date": "2026-12-27",
     "digest_type": "weekly",

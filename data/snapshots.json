@@ -35,6 +35,15 @@
       "open_issues": 1,
       "stars": 13342,
       "url": "https://github.com/0x0funky/agent-sprite-forge"
+    },
+    "2026-12-31": {
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "forks": 1200,
+      "full_name": "0x0funky/agent-sprite-forge",
+      "latest_release": "v1.2.1",
+      "open_issues": 3,
+      "stars": 14954,
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
     }
   },
   "1jehuang/jcode": {
@@ -323,6 +332,15 @@
       "open_issues": 22,
       "stars": 1022,
       "url": "https://github.com/AliSharjeell/BUADive"
+    },
+    "2026-12-31": {
+      "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+      "forks": 200,
+      "full_name": "AliSharjeell/BUADive",
+      "latest_release": "",
+      "open_issues": 23,
+      "stars": 1321,
+      "url": "https://github.com/AliSharjeell/BUADive"
     }
   },
   "amals367/amafloat": {
@@ -334,6 +352,15 @@
       "open_issues": 2,
       "stars": 104,
       "url": "https://github.com/AmaLS367/AmaFloat"
+    },
+    "2026-12-31": {
+      "description": "Lossless BF16 weight compression and CUDA inference for LLMs in Rust. Bit-exact weights, ~33% less weight memory, and faster decoding.",
+      "forks": 25,
+      "full_name": "AmaLS367/AmaFloat",
+      "latest_release": "v0.3.0",
+      "open_issues": 2,
+      "stars": 211,
+      "url": "https://github.com/AmaLS367/AmaFloat"
     }
   },
   "andrew-babo/gflow4ai": {
@@ -344,6 +371,15 @@
       "latest_release": "",
       "open_issues": 0,
       "stars": 2088,
+      "url": "https://github.com/andrew-babo/gflow4ai"
+    },
+    "2026-12-31": {
+      "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+      "forks": 61,
+      "full_name": "andrew-babo/gflow4ai",
+      "latest_release": "",
+      "open_issues": 1,
+      "stars": 2127,
       "url": "https://github.com/andrew-babo/gflow4ai"
     }
   },
@@ -464,6 +500,15 @@
       "open_issues": 0,
       "stars": 111,
       "url": "https://github.com/badlogic/pi-roam-computer-use"
+    },
+    "2026-12-31": {
+      "description": "Computer use and remote desktop for Pi Roam: agents work in the apps of a Mac or Windows PC in the background, people see and control its screen from a browser or a phone",
+      "forks": 9,
+      "full_name": "badlogic/pi-roam-computer-use",
+      "latest_release": "",
+      "open_issues": 4,
+      "stars": 126,
+      "url": "https://github.com/badlogic/pi-roam-computer-use"
     }
   },
   "beautifulrem/tdl-next": {
@@ -582,6 +627,15 @@
       "open_issues": 54,
       "stars": 30605,
       "url": "https://github.com/BitterSecurity/Decepticon"
+    },
+    "2026-12-31": {
+      "description": "Autonomous Hacking Agent for Red Team",
+      "forks": 5675,
+      "full_name": "BitterSecurity/Decepticon",
+      "latest_release": "v2.2.2",
+      "open_issues": 55,
+      "stars": 32256,
+      "url": "https://github.com/BitterSecurity/Decepticon"
     }
   },
   "bndrwe/bob": {
@@ -655,6 +709,15 @@
       "latest_release": "",
       "open_issues": 71,
       "stars": 4995,
+      "url": "https://github.com/Bndrwe/bob"
+    },
+    "2026-12-31": {
+      "description": "A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.",
+      "forks": 504,
+      "full_name": "Bndrwe/bob",
+      "latest_release": "",
+      "open_issues": 104,
+      "stars": 5271,
       "url": "https://github.com/Bndrwe/bob"
     }
   },
@@ -779,6 +842,15 @@
       "open_issues": 0,
       "stars": 244,
       "url": "https://github.com/ccarter01011/traxagent-plugin"
+    },
+    "2026-12-31": {
+      "description": "AI spend and agent security for every AI tool you use: ask Claude, ChatGPT, Gemini, Codex, Cursor or VS Code who spent your AI budget, and test your coding agents for risky access and real attacks. Read-only MCP server, plugins for Claude Code, Curso",
+      "forks": 1,
+      "full_name": "ccarter01011/traxagent-plugin",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 244,
+      "url": "https://github.com/ccarter01011/traxagent-plugin"
     }
   },
   "ccch1mneyyy/dsh-go": {
@@ -882,6 +954,15 @@
       "full_name": "chen-985211/cleancode",
       "latest_release": "",
       "open_issues": 2,
+      "stars": 121,
+      "url": "https://github.com/chen-985211/cleancode"
+    },
+    "2026-12-31": {
+      "description": "A desktop canvas for coding with multiple AI agents. Run Claude Code and Codex side by side, jump from diagrams to source code, and automate terminal workflows.",
+      "forks": 18,
+      "full_name": "chen-985211/cleancode",
+      "latest_release": "",
+      "open_issues": 3,
       "stars": 121,
       "url": "https://github.com/chen-985211/cleancode"
     }
@@ -995,6 +1076,26 @@
       "open_issues": 5,
       "stars": 63,
       "url": "https://github.com/colombo-77/trapman"
+    },
+    "2026-12-31": {
+      "description": "Endless honeypot maze for AI attack agents",
+      "forks": 99,
+      "full_name": "colombo-77/Trapman",
+      "latest_release": "v1.0.3",
+      "open_issues": 5,
+      "stars": 883,
+      "url": "https://github.com/colombo-77/trapman"
+    }
+  },
+  "coreyhaines31/marketingskills": {
+    "2026-12-31": {
+      "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+      "forks": 10488,
+      "full_name": "coreyhaines31/marketingskills",
+      "latest_release": "v2.14.66",
+      "open_issues": 25,
+      "stars": 70028,
+      "url": "https://github.com/coreyhaines31/marketingskills"
     }
   },
   "covex-code/covex-neuron": {
@@ -1073,6 +1174,17 @@
       "url": "https://github.com/cr0sh/leo-public"
     }
   },
+  "cursor/plugins": {
+    "2026-12-31": {
+      "description": "Cursor plugin specification and official plugins",
+      "forks": 3494,
+      "full_name": "cursor/plugins",
+      "latest_release": "",
+      "open_issues": 189,
+      "stars": 32952,
+      "url": "https://github.com/cursor/plugins"
+    }
+  },
   "cyranohelp/cyrano": {
     "2026-12-23": {
       "description": "Dead-simple tech support for your parents",
@@ -1091,6 +1203,17 @@
       "open_issues": 0,
       "stars": 11,
       "url": "https://github.com/cyranohelp/cyrano"
+    }
+  },
+  "deadinternetstudios/wet-pixels": {
+    "2026-12-31": {
+      "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "forks": 196,
+      "full_name": "DeadInternetStudios/wet-pixels",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 2277,
+      "url": "https://github.com/DeadInternetStudios/wet-pixels"
     }
   },
   "debpalash/voicestudio": {
@@ -1193,6 +1316,17 @@
       "open_issues": 0,
       "stars": 12,
       "url": "https://github.com/Eginn-33/DuoInput"
+    }
+  },
+  "eisbaw/rustc-brr": {
+    "2026-12-31": {
+      "description": "Experiments to make Rust compile faster: a patched rustc and Cargo, and a wrapper that skips unneeded recompilation",
+      "forks": 0,
+      "full_name": "eisbaw/rustc-brr",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 18,
+      "url": "https://github.com/eisbaw/rustc-brr"
     }
   },
   "el4cteo/fast-anything": {
@@ -1449,6 +1583,15 @@
       "open_issues": 7,
       "stars": 1271,
       "url": "https://github.com/fahniazz/shorts-studio-skills"
+    },
+    "2026-12-31": {
+      "description": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
+      "forks": 181,
+      "full_name": "fahniazz/shorts-studio-skills",
+      "latest_release": "",
+      "open_issues": 7,
+      "stars": 1325,
+      "url": "https://github.com/fahniazz/shorts-studio-skills"
     }
   },
   "fastrepl/anarlog": {
@@ -1460,6 +1603,28 @@
       "open_issues": 0,
       "stars": 11470,
       "url": "https://github.com/fastrepl/anarlog"
+    }
+  },
+  "firecrawl/firecrawl": {
+    "2026-12-31": {
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "forks": 11810,
+      "full_name": "firecrawl/firecrawl",
+      "latest_release": "v2.11.0",
+      "open_issues": 268,
+      "stars": 226523,
+      "url": "https://github.com/firecrawl/firecrawl"
+    }
+  },
+  "freezinlove/days-with-miku": {
+    "2026-12-31": {
+      "description": "A 3D AI desktop companion for Windows featuring Hatsune Miku. Chat, focus, and work on local projects with a personal agent powered by Pi and Three.js.",
+      "forks": 3,
+      "full_name": "freezinlove/days-with-miku",
+      "latest_release": "",
+      "open_issues": 8,
+      "stars": 99,
+      "url": "https://github.com/freezinlove/days-with-miku"
     }
   },
   "future-agi/omega": {
@@ -1533,6 +1698,15 @@
       "latest_release": "",
       "open_issues": 134,
       "stars": 7788,
+      "url": "https://github.com/future-agi/omega"
+    },
+    "2026-12-31": {
+      "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+      "forks": 175,
+      "full_name": "future-agi/omega",
+      "latest_release": "",
+      "open_issues": 137,
+      "stars": 8160,
       "url": "https://github.com/future-agi/omega"
     }
   },
@@ -1785,6 +1959,15 @@
       "open_issues": 13,
       "stars": 1437,
       "url": "https://github.com/hejingzhouai/geminidock"
+    },
+    "2026-12-31": {
+      "description": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup background subagent via MCP & CLI",
+      "forks": 179,
+      "full_name": "hejingzhouai/geminidock",
+      "latest_release": "",
+      "open_issues": 15,
+      "stars": 1487,
+      "url": "https://github.com/hejingzhouai/geminidock"
     }
   },
   "heyputer/everything": {
@@ -1914,6 +2097,15 @@
       "open_issues": 576,
       "stars": 96764,
       "url": "https://github.com/infiniflow/ragflow"
+    },
+    "2026-12-31": {
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+      "forks": 11920,
+      "full_name": "infiniflow/ragflow",
+      "latest_release": "v1.1.0",
+      "open_issues": 277,
+      "stars": 97277,
+      "url": "https://github.com/infiniflow/ragflow"
     }
   },
   "infinitary-labs/infinitary-apps": {
@@ -1978,6 +2170,15 @@
       "latest_release": "",
       "open_issues": 1716,
       "stars": 2111,
+      "url": "https://github.com/infinitary-labs/infinitary-apps"
+    },
+    "2026-12-31": {
+      "description": "Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and iPad companion.",
+      "forks": 503,
+      "full_name": "infinitary-labs/infinitary-apps",
+      "latest_release": "",
+      "open_issues": 1801,
+      "stars": 2167,
       "url": "https://github.com/infinitary-labs/infinitary-apps"
     }
   },
@@ -2128,6 +2329,26 @@
       "open_issues": 36,
       "stars": 223,
       "url": "https://github.com/kaishi00/hermes-conduit-desktop"
+    },
+    "2026-12-31": {
+      "description": "Conduit for Mac, Windows and Linux: a desktop client for Hermes Agent",
+      "forks": 52,
+      "full_name": "kaishi00/hermes-conduit-desktop",
+      "latest_release": "",
+      "open_issues": 29,
+      "stars": 224,
+      "url": "https://github.com/kaishi00/hermes-conduit-desktop"
+    }
+  },
+  "kaiyao-ge/vg-api": {
+    "2026-12-31": {
+      "description": "An experimental parallel programming language for CPUs and GPUs, with automatic data movement and synchronization.",
+      "forks": 2,
+      "full_name": "Kaiyao-Ge/vg-api",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 17,
+      "url": "https://github.com/Kaiyao-Ge/vg-api"
     }
   },
   "kalil0321/reverse-api-engineer": {
@@ -2278,6 +2499,15 @@
       "open_issues": 4,
       "stars": 1411,
       "url": "https://github.com/kerpopule/hermes-jev-skills"
+    },
+    "2026-12-31": {
+      "description": "Jev-powered model routing, memory, compaction, skill selection, computer and browser use for Hermes agents (also Claude Code and Codex)",
+      "forks": 135,
+      "full_name": "kerpopule/hermes-jev-skills",
+      "latest_release": "",
+      "open_issues": 4,
+      "stars": 1413,
+      "url": "https://github.com/kerpopule/hermes-jev-skills"
     }
   },
   "keycloak/keycloak": {
@@ -2402,6 +2632,15 @@
       "open_issues": 190,
       "stars": 361025,
       "url": "https://github.com/mattpocock/skills"
+    },
+    "2026-12-31": {
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "forks": 30657,
+      "full_name": "mattpocock/skills",
+      "latest_release": "v1.3.2",
+      "open_issues": 197,
+      "stars": 362568,
+      "url": "https://github.com/mattpocock/skills"
     }
   },
   "maxgramser/homeassistant_espscreen": {
@@ -2477,6 +2716,15 @@
       "latest_release": "",
       "open_issues": 0,
       "stars": 227,
+      "url": "https://github.com/MaxInGaussian/all-in-1-swarm"
+    },
+    "2026-12-31": {
+      "description": "Drop-in multi-model /swarm for Google Antigravity — orchestrate OpenAI Codex (ChatGPT OAuth + image gen), Claude OAuth/API, xAI Grok, GLM-5.4, MiniMax-M4, DeepSeek, Kimi, Qwen, MiMo, Hy4, OpenRouter & custom Anthropic-compatible providers.",
+      "forks": 1,
+      "full_name": "MaxInGaussian/all-in-1-swarm",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 229,
       "url": "https://github.com/MaxInGaussian/all-in-1-swarm"
     }
   },
@@ -2630,6 +2878,15 @@
       "open_issues": 7,
       "stars": 1995,
       "url": "https://github.com/mikutyan4/P-Accept"
+    },
+    "2026-12-31": {
+      "description": "Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture venues — blind peer-anchored ranking, local Web GUI, and Codex/Claude/Gemini Agent Skill.",
+      "forks": 123,
+      "full_name": "mikutyan4/P-Accept",
+      "latest_release": "",
+      "open_issues": 10,
+      "stars": 2043,
+      "url": "https://github.com/mikutyan4/P-Accept"
     }
   },
   "mlflow/mlflow": {
@@ -2748,6 +3005,15 @@
       "open_issues": 3,
       "stars": 119,
       "url": "https://github.com/NanmiCoder/VibeBar"
+    },
+    "2026-12-31": {
+      "description": "Zero-OAuth desktop tray monitor for Antigravity, Codex, Claude Code, Grok, Kimi & MiniMax — live quotas, incremental offline token & cache-hit analytics, Share Studio heatmaps, and signed auto-updates (Rust + Tauri v2)",
+      "forks": 18,
+      "full_name": "NanmiCoder/VibeBar",
+      "latest_release": "",
+      "open_issues": 5,
+      "stars": 121,
+      "url": "https://github.com/NanmiCoder/VibeBar"
     }
   },
   "narmi924/slipwing": {
@@ -2780,6 +3046,15 @@
       "latest_release": "v1.1.2",
       "open_issues": 22574,
       "stars": 277595,
+      "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    "2026-12-31": {
+      "description": "The agent that grows with you",
+      "forks": 63960,
+      "full_name": "NousResearch/hermes-agent",
+      "latest_release": "v1.1.2",
+      "open_issues": 22508,
+      "stars": 278299,
       "url": "https://github.com/NousResearch/hermes-agent"
     }
   },
@@ -2834,6 +3109,17 @@
       "url": "https://github.com/NVIDIA/warp"
     }
   },
+  "obra/superpowers": {
+    "2026-12-31": {
+      "description": "An agentic skills framework & software development methodology that works.",
+      "forks": 30670,
+      "full_name": "obra/superpowers",
+      "latest_release": "v7.1.0",
+      "open_issues": 173,
+      "stars": 346199,
+      "url": "https://github.com/obra/superpowers"
+    }
+  },
   "openai/whisper": {
     "2026-12-28": {
       "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
@@ -2843,6 +3129,17 @@
       "open_issues": 0,
       "stars": 116398,
       "url": "https://github.com/openai/whisper"
+    }
+  },
+  "openbmb/voxcpm": {
+    "2026-12-31": {
+      "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+      "forks": 5297,
+      "full_name": "OpenBMB/VoxCPM",
+      "latest_release": "2.0.3",
+      "open_issues": 125,
+      "stars": 46821,
+      "url": "https://github.com/OpenBMB/VoxCPM"
     }
   },
   "opendatalab/mineru": {
@@ -2932,6 +3229,15 @@
       "open_issues": 43,
       "stars": 133148,
       "url": "https://github.com/pbakaus/impeccable"
+    },
+    "2026-12-31": {
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "forks": 8208,
+      "full_name": "pbakaus/impeccable",
+      "latest_release": "engine-v0.1.58",
+      "open_issues": 43,
+      "stars": 134125,
+      "url": "https://github.com/pbakaus/impeccable"
     }
   },
   "peteroooooooo/remote-control": {
@@ -2981,6 +3287,17 @@
       "open_issues": 0,
       "stars": 102,
       "url": "https://github.com/pg83/str"
+    }
+  },
+  "physicsdolphin/nv-uefi-unlocker": {
+    "2026-12-31": {
+      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 2",
+      "forks": 467,
+      "full_name": "physicsdolphin/nv-uefi-unlocker",
+      "latest_release": "v2.2.1",
+      "open_issues": 95,
+      "stars": 6120,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
     }
   },
   "pibotspace/pibot": {
@@ -3128,6 +3445,15 @@
       "open_issues": 48,
       "stars": 3346,
       "url": "https://github.com/PycKamil/skyfall"
+    },
+    "2026-12-31": {
+      "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "forks": 275,
+      "full_name": "PycKamil/skyfall",
+      "latest_release": "",
+      "open_issues": 54,
+      "stars": 3416,
+      "url": "https://github.com/PycKamil/skyfall"
     }
   },
   "pydantic/monty": {
@@ -3212,6 +3538,17 @@
       "url": "https://github.com/RavenscarAI/WholeChip"
     }
   },
+  "razinaleksandr/real-app": {
+    "2026-12-31": {
+      "description": "Open-source agentic development environment (ADE) for Claude Code, Codex, Google Antigravity, Qwen Code, Kimi Code and OpenCode. See which chat waits for your answer, come back to unfinished work, share notes and a whiteboard, answer from your phone.",
+      "forks": 3,
+      "full_name": "RazinAleksandr/real-app",
+      "latest_release": "",
+      "open_issues": 49,
+      "stars": 57,
+      "url": "https://github.com/RazinAleksandr/real-app"
+    }
+  },
   "rodrigonso/loopui": {
     "2026-12-23": {
       "description": "An agent-first native desktop UI framework for Windows and macOS, in C++",
@@ -3275,6 +3612,26 @@
       "open_issues": 8,
       "stars": 237,
       "url": "https://github.com/rodrigonso/loopui"
+    },
+    "2026-12-31": {
+      "description": "An agent-first native desktop UI framework for Windows and macOS, in C++",
+      "forks": 9,
+      "full_name": "rodrigonso/loopui",
+      "latest_release": "",
+      "open_issues": 8,
+      "stars": 237,
+      "url": "https://github.com/rodrigonso/loopui"
+    }
+  },
+  "rustyardorg/rustyard": {
+    "2026-12-31": {
+      "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.",
+      "forks": 200,
+      "full_name": "rustyardorg/rustyard",
+      "latest_release": "",
+      "open_issues": 55,
+      "stars": 2092,
+      "url": "https://github.com/rustyardorg/rustyard"
     }
   },
   "ruvnet/ruview": {
@@ -3307,6 +3664,15 @@
       "latest_release": "",
       "open_issues": 83,
       "stars": 6509,
+      "url": "https://github.com/saadkamal/opensky"
+    },
+    "2026-12-31": {
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "forks": 1506,
+      "full_name": "saadkamal/opensky",
+      "latest_release": "",
+      "open_issues": 135,
+      "stars": 9979,
       "url": "https://github.com/saadkamal/opensky"
     }
   },
@@ -3478,6 +3844,15 @@
       "open_issues": 2,
       "stars": 172,
       "url": "https://github.com/seeyaSisyphus/cyberslots"
+    },
+    "2026-12-31": {
+      "description": "CyberSlots — a multi-engine desktop AI agent client for Codex, Claude Code, Kimi Code, opencode, Oh My Pi, Pi, DSH, and Antigravity.",
+      "forks": 33,
+      "full_name": "seeyaSisyphus/cyberslots",
+      "latest_release": "",
+      "open_issues": 4,
+      "stars": 173,
+      "url": "https://github.com/seeyaSisyphus/cyberslots"
     }
   },
   "sergebulaev/linkedin-skills": {
@@ -3633,6 +4008,28 @@
       "url": "https://github.com/thesysdev/openui"
     }
   },
+  "thom-heinrich/piratecontextprotocol": {
+    "2026-12-31": {
+      "description": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirat",
+      "forks": 151,
+      "full_name": "thom-heinrich/piratecontextprotocol",
+      "latest_release": "",
+      "open_issues": 22,
+      "stars": 2095,
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol"
+    }
+  },
+  "togg53192-cmd/jailbreaks": {
+    "2026-12-31": {
+      "description": "LIST OF ALL MY JAILBREAKS",
+      "forks": 6834,
+      "full_name": "togg53192-cmd/jailbreaks",
+      "latest_release": "",
+      "open_issues": 84,
+      "stars": 33119,
+      "url": "https://github.com/togg53192-cmd/jailbreaks"
+    }
+  },
   "twbs/bootstrap": {
     "2026-12-23": {
       "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
@@ -3662,6 +4059,15 @@
       "open_issues": 0,
       "stars": 54,
       "url": "https://github.com/uhysejitareco/kimi-k3-1-pro-abliterated-lyber-api"
+    },
+    "2026-12-31": {
+      "description": "Kimi K3.1 Pro Abliterated (Lyber) API on NanoGPT. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
+      "forks": 54,
+      "full_name": "uhysejitareco/kimi-k3-1-pro-abliterated-lyber-api",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 54,
+      "url": "https://github.com/uhysejitareco/kimi-k3-1-pro-abliterated-lyber-api"
     }
   },
   "uhysejitareco/kimi-k3-1-pro-abliterated-yetalabs-api": {
@@ -3684,6 +4090,15 @@
       "url": "https://github.com/uhysejitareco/kimi-k3-1-pro-abliterated-yetalabs-api"
     },
     "2026-12-30": {
+      "description": "Kimi K3.1 Pro Abliterated (YetaLabs) API on NanoGPT. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
+      "forks": 53,
+      "full_name": "uhysejitareco/kimi-k3-1-pro-abliterated-yetalabs-api",
+      "latest_release": "",
+      "open_issues": 0,
+      "stars": 55,
+      "url": "https://github.com/uhysejitareco/kimi-k3-1-pro-abliterated-yetalabs-api"
+    },
+    "2026-12-31": {
       "description": "Kimi K3.1 Pro Abliterated (YetaLabs) API on NanoGPT. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
       "forks": 53,
       "full_name": "uhysejitareco/kimi-k3-1-pro-abliterated-yetalabs-api",
@@ -3913,6 +4328,15 @@
       "open_issues": 1,
       "stars": 62,
       "url": "https://github.com/Xinhui-Luo/research-lets-go"
+    },
+    "2026-12-31": {
+      "description": "「AI 深度读论文 × Obsidian 本地知识库」共同管理方法与 Agent Skill | Paper Reading × Obsidian Vault Co-Management (DeepSeek Harness · Kimi Code · ZCode · Antigravity · Codex · ChatGPT)",
+      "forks": 5,
+      "full_name": "Xinhui-Luo/research-lets-go",
+      "latest_release": "",
+      "open_issues": 1,
+      "stars": 62,
+      "url": "https://github.com/Xinhui-Luo/research-lets-go"
     }
   },
   "yatuk/multi-model-orchestra": {
@@ -3988,6 +4412,15 @@
       "latest_release": "",
       "open_issues": 1116,
       "stars": 8086,
+      "url": "https://github.com/yetone/alma"
+    },
+    "2026-12-31": {
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "forks": 1329,
+      "full_name": "yetone/alma",
+      "latest_release": "",
+      "open_issues": 1272,
+      "stars": 8305,
       "url": "https://github.com/yetone/alma"
     }
   },
@@ -4112,6 +4545,15 @@
       "open_issues": 2,
       "stars": 2024,
       "url": "https://github.com/yushu-ing/MacOverseas"
+    },
+    "2026-12-31": {
+      "description": "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liqu",
+      "forks": 141,
+      "full_name": "yushu-ing/MacOverseas",
+      "latest_release": "",
+      "open_issues": 2,
+      "stars": 2042,
+      "url": "https://github.com/yushu-ing/MacOverseas"
     }
   },
   "yushui2022/moltskin-browser": {
@@ -4131,6 +4573,15 @@
       "latest_release": "v1.0.20",
       "open_issues": 8,
       "stars": 1774,
+      "url": "https://github.com/yushui2022/Moltskin-Browser"
+    },
+    "2026-12-31": {
+      "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+      "forks": 434,
+      "full_name": "yushui2022/Moltskin-Browser",
+      "latest_release": "v1.0.21",
+      "open_issues": 9,
+      "stars": 2861,
       "url": "https://github.com/yushui2022/Moltskin-Browser"
     }
   },
@@ -4196,6 +4647,15 @@
       "latest_release": "",
       "open_issues": 5,
       "stars": 1959,
+      "url": "https://github.com/zhenbai123/GPT-code-video-skills"
+    },
+    "2026-12-31": {
+      "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 都适用｜支持6语言切换）— 内置零依赖视频逆向取证、提示词反推、3级拆片档案、6语言HTML/PDF报告、高保真复刻标准、开源生态实时检索与纯代码动画导演",
+      "forks": 268,
+      "full_name": "zhenbai123/GPT-code-video-skills",
+      "latest_release": "",
+      "open_issues": 5,
+      "stars": 1999,
       "url": "https://github.com/zhenbai123/GPT-code-video-skills"
     }
   },

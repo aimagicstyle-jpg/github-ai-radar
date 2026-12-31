@@ -3,6 +3,10 @@
     "last_announced_release": "release/2026-12-28",
     "last_spotlight_at": "2026-12-29"
   },
+  "berriai/litellm": {
+    "last_announced_release": "v1.116.0",
+    "last_spotlight_at": "2026-12-31"
+  },
   "browser-use/browser-use": {
     "last_announced_release": "1.0.12",
     "last_spotlight_at": "2026-12-23"
@@ -36,6 +40,10 @@
   "langgenius/dify": {
     "last_announced_release": "1.21.0",
     "last_spotlight_at": "2026-12-22"
+  },
+  "mintplex-labs/anything-llm": {
+    "last_announced_release": "v1.21.0",
+    "last_spotlight_at": "2026-12-31"
   },
   "modelcontextprotocol/servers": {
     "last_announced_release": "v2.9.0",

@@ -39,6 +39,36 @@
     "score": 8,
     "url": "https://github.com/agentes-chat/agentes-chat"
   },
+  "akim-kaneyev/1c-erp-diagnostics": {
+    "bucket": "bonus",
+    "description": "Evidence-first 1C:ERP diagnostics — dynamic Gate 0–10 orchestration and a verified Unica/1C Skills companion ecosystem.",
+    "full_name": "akim-kaneyev/1c-erp-diagnostics",
+    "last_release_tag": "v0.3.10",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 11,
+    "score": 9,
+    "url": "https://github.com/akim-kaneyev/1c-erp-diagnostics"
+  },
+  "alisharjeell/buadive": {
+    "bucket": "personal",
+    "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+    "full_name": "AliSharjeell/BUADive",
+    "last_release_tag": "v5.0.0",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 1321,
+    "score": 9,
+    "url": "https://github.com/AliSharjeell/BUADive"
+  },
+  "andrew-babo/gflow4ai": {
+    "bucket": "mainstream",
+    "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+    "full_name": "andrew-babo/gflow4ai",
+    "last_release_tag": "",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 2127,
+    "score": 8,
+    "url": "https://github.com/andrew-babo/gflow4ai"
+  },
   "andrewngcanton-gif/mcp-superassistant-g": {
     "bucket": "mainstream",
     "description": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP — read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP SuperAssistant fork with WebCodex & RTK support.",
@@ -89,6 +119,16 @@
     "score": 9,
     "url": "https://github.com/arufahc/negicc"
   },
+  "badlogic/pi-roam-computer-use": {
+    "bucket": "personal",
+    "description": "Computer use and remote desktop for Pi Roam: agents work in the apps of a Mac or Windows PC in the background, people see and control its screen from a browser or a phone",
+    "full_name": "badlogic/pi-roam-computer-use",
+    "last_release_tag": "driver-v9",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 126,
+    "score": 8,
+    "url": "https://github.com/badlogic/pi-roam-computer-use"
+  },
   "bedonassar018-prog/kimi-k3-desktop-ai": {
     "bucket": "mainstream",
     "description": "Kimi K3 Desktop AI: 200K-Context Client with GitHub Integration and Bilingual Output",
@@ -98,6 +138,16 @@
     "last_shown_stars": 162,
     "score": 8,
     "url": "https://github.com/bedonassar018-prog/kimi-k3-desktop-ai"
+  },
+  "berriai/litellm": {
+    "bucket": "evergreen",
+    "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+    "full_name": "BerriAI/litellm",
+    "last_release_tag": "v1.116.0",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 66445,
+    "score": 9,
+    "url": "https://github.com/BerriAI/litellm"
   },
   "bigshoots/tpgc": {
     "bucket": "bonus",
@@ -269,6 +319,16 @@
     "score": 8,
     "url": "https://github.com/EricTechPro/jarvis"
   },
+  "evilbruce666/1c-odata-mcp": {
+    "bucket": "bonus",
+    "description": "MCP-сервер для 1С через OData: Claude, ChatGPT или Cursor отвечают по Бухгалтерии 3.0, УТ 11, Рознице 3.0 и КА 2.6 без доработки конфигурации. По умолчанию только читает. | 1C MCP server (1C:Enterprise) over OData.",
+    "full_name": "evilbruce666/1c-odata-mcp",
+    "last_release_tag": "v1.8.0",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 78,
+    "score": 10,
+    "url": "https://github.com/evilbruce666/1c-odata-mcp"
+  },
   "fastrepl/anarlog": {
     "bucket": "mainstream",
     "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
@@ -288,6 +348,16 @@
     "last_shown_stars": 190,
     "score": 8,
     "url": "https://github.com/Fernandob1985/micro"
+  },
+  "fisyuk/if-pdf-engine": {
+    "bucket": "bonus",
+    "description": "Open prepress PDF engine in Rust: plates per ink, file information without rendering, writing and editing PDF, PDF/X and PDF/A, a Ghostscript-compatible command line",
+    "full_name": "fisyuk/if-pdf-engine",
+    "last_release_tag": "nightly",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 3,
+    "score": 8,
+    "url": "https://github.com/fisyuk/if-pdf-engine"
   },
   "frontsail-ai/aspicio": {
     "bucket": "bonus",
@@ -509,6 +579,16 @@
     "score": 8,
     "url": "https://github.com/mik12358/selphyC1500print"
   },
+  "mintplex-labs/anything-llm": {
+    "bucket": "evergreen",
+    "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
+    "full_name": "Mintplex-Labs/anything-llm",
+    "last_release_tag": "v1.21.0",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 69814,
+    "score": 9,
+    "url": "https://github.com/Mintplex-Labs/anything-llm"
+  },
   "mm2/little-cms": {
     "bucket": "bonus",
     "description": "A free, open source, CMM engine. It provides fast transforms between ICC profiles.",
@@ -679,6 +759,16 @@
     "score": 8,
     "url": "https://github.com/pibotspace/PiBot"
   },
+  "pimcore/web2print-tools": {
+    "bucket": "bonus",
+    "description": "Web-to-print Tools community bundle adds some additional tools for web-to-print use cases to Pimcore.",
+    "full_name": "pimcore/web2print-tools",
+    "last_release_tag": "v6.1.1",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 17,
+    "score": 8,
+    "url": "https://github.com/pimcore/web2print-tools"
+  },
   "psychnix/spork-imposer": {
     "bucket": "bonus",
     "description": "Freies Ausschießprogramm für die Druckvorstufe: Desktop-App, Kommandozeile und Hotfolder-Dienst · Free prepress imposition software in Rust for Windows, macOS and Linux",
@@ -729,14 +819,24 @@
     "score": 9,
     "url": "https://github.com/rsilvabr/jxl-photo"
   },
+  "ruslan-hut/onec-mcp": {
+    "bucket": "bonus",
+    "description": "A gateway service between LLM client and 1C ERP",
+    "full_name": "ruslan-hut/onec-mcp",
+    "last_release_tag": "v1.0.0",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 6,
+    "score": 9,
+    "url": "https://github.com/ruslan-hut/onec-mcp"
+  },
   "saadkamal/opensky": {
     "bucket": "mainstream",
     "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
     "full_name": "saadkamal/opensky",
-    "last_release_tag": "v0.9.7",
-    "last_shown_at": "2026-12-20",
-    "last_shown_stars": 6509,
-    "score": 8,
+    "last_release_tag": "v0.9.22",
+    "last_shown_at": "2026-12-31",
+    "last_shown_stars": 9979,
+    "score": 9,
     "url": "https://github.com/saadkamal/opensky"
   },
   "sevenbt/nemo-assistant": {
