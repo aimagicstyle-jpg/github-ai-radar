@@ -41,6 +41,10 @@
     "last_announced_release": "1.21.0",
     "last_spotlight_at": "2026-12-22"
   },
+  "livekit/agents": {
+    "last_announced_release": "livekit-agents@1.9.8",
+    "last_spotlight_at": "2027-01-01"
+  },
   "mintplex-labs/anything-llm": {
     "last_announced_release": "v1.21.0",
     "last_spotlight_at": "2026-12-31"
@@ -63,5 +67,9 @@
   },
   "openhands/openhands": {
     "last_announced_release": "v1.58.0"
+  },
+  "vllm-project/vllm": {
+    "last_announced_release": "v0.36.0",
+    "last_spotlight_at": "2027-01-01"
   }
 }

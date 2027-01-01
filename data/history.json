@@ -129,6 +129,16 @@
     "score": 8,
     "url": "https://github.com/badlogic/pi-roam-computer-use"
   },
+  "bayselonarrend/openintegrations": {
+    "bucket": "bonus",
+    "description": "Набор инструментов интеграции с популярными сервисами и технологиями для 1С:Предприятие, OneScript и CLI+MCP (Telegram, VK, Bitrix24, Google, Яндекс, S3, PostgreSQL, SQLite, MySQL и др.)",
+    "full_name": "Bayselonarrend/OpenIntegrations",
+    "last_release_tag": "2.3.0",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 706,
+    "score": 8,
+    "url": "https://github.com/Bayselonarrend/OpenIntegrations"
+  },
   "bedonassar018-prog/kimi-k3-desktop-ai": {
     "bucket": "mainstream",
     "description": "Kimi K3 Desktop AI: 200K-Context Client with GitHub Integration and Bilingual Output",
@@ -229,6 +239,16 @@
     "score": 9,
     "url": "https://github.com/Comfy-Org/ComfyUI"
   },
+  "comol/ai_rules_1c": {
+    "bucket": "bonus",
+    "description": "Rules\\skills\\subagens for vibecoding in 1C(bsl)",
+    "full_name": "comol/ai_rules_1c",
+    "last_release_tag": "",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 590,
+    "score": 8,
+    "url": "https://github.com/comol/ai_rules_1c"
+  },
   "damt-xyz/laydown": {
     "bucket": "bonus",
     "description": "Lay PDF pages out on the press sheet — n-up, booklets, printer marks, trim and bleed. Free, open source, runs on your machine. Windows, macOS, Linux.",
@@ -279,6 +299,16 @@
     "score": 9,
     "url": "https://github.com/delucis/starlight-theme-flexoki"
   },
+  "deshmukhsheng74/koboldcpp": {
+    "bucket": "mainstream",
+    "description": "Koboldcpp; single-file GGUF LLM inference engine for Windows and Linux; quantized model loading, CPU and GPU offload, OpenAI-compatible API server. Local AI hobbyists and developers.",
+    "full_name": "deshmukhsheng74/koboldcpp",
+    "last_release_tag": "",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 593,
+    "score": 9,
+    "url": "https://github.com/deshmukhsheng74/koboldcpp"
+  },
   "desko77/ai-edt": {
     "bucket": "bonus",
     "description": "MCP-сервер внутри 1C:EDT: дает AI-агентам семантический доступ к проекту - код BSL, метаданные, валидация и живая отладка",
@@ -328,6 +358,16 @@
     "last_shown_stars": 78,
     "score": 10,
     "url": "https://github.com/evilbruce666/1c-odata-mcp"
+  },
+  "fahniazz/shorts-studio-skills": {
+    "bucket": "personal",
+    "description": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
+    "full_name": "fahniazz/shorts-studio-skills",
+    "last_release_tag": "v0.1.0",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 1380,
+    "score": 8,
+    "url": "https://github.com/fahniazz/shorts-studio-skills"
   },
   "fastrepl/anarlog": {
     "bucket": "mainstream",
@@ -459,6 +499,16 @@
     "score": 8,
     "url": "https://github.com/imprimo-imposition/imprimo"
   },
+  "ingvarconsulting/unica": {
+    "bucket": "bonus",
+    "description": "Unica (Юника) — плагин для разработки на 1С:Предприятии в Claude Code, Codex, ZCode и DeepSeek Harness.",
+    "full_name": "IngvarConsulting/unica",
+    "last_release_tag": "v0.19.0-alpha.2",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 312,
+    "score": 8,
+    "url": "https://github.com/IngvarConsulting/unica"
+  },
   "itsab1989/chromiq": {
     "bucket": "bonus",
     "description": "GUI for RGB printer ICC profiling — guided 5-step ArgyllCMS workflow, 3D gamut viewer, quality refinement · macOS, Windows and Linux (Beta)",
@@ -479,6 +529,16 @@
     "score": 8,
     "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite"
   },
+  "ivanarama/onebase": {
+    "bucket": "bonus",
+    "description": "Открытая бизнес-платформа со знакомым DSL для учётных задач, написанная на Go — open business platform with a familiar DSL, in Go",
+    "full_name": "ivanarama/onebase",
+    "last_release_tag": "v0.16.0",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 160,
+    "score": 9,
+    "url": "https://github.com/ivanarama/onebase"
+  },
   "janhq/jan": {
     "bucket": "evergreen",
     "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
@@ -498,6 +558,16 @@
     "last_shown_stars": 638,
     "score": 8,
     "url": "https://github.com/jd-opensource/AnyDive"
+  },
+  "kaishi00/hermes-conduit-desktop": {
+    "bucket": "personal",
+    "description": "Conduit for Mac, Windows and Linux: a desktop client for Hermes Agent",
+    "full_name": "kaishi00/hermes-conduit-desktop",
+    "last_release_tag": "v1.2.6",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 225,
+    "score": 8,
+    "url": "https://github.com/kaishi00/hermes-conduit-desktop"
   },
   "kcgdz/mcp-print": {
     "bucket": "bonus",
@@ -538,6 +608,16 @@
     "last_shown_stars": 7293,
     "score": 8,
     "url": "https://github.com/Leonxlnx/cinetic"
+  },
+  "livekit/agents": {
+    "bucket": "evergreen",
+    "description": "A framework for building realtime voice AI agents 🤖🎙️📹 ",
+    "full_name": "livekit/agents",
+    "last_release_tag": "livekit-agents@1.9.8",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 16147,
+    "score": 9,
+    "url": "https://github.com/livekit/agents"
   },
   "lymvista/deskdive": {
     "bucket": "mainstream",
@@ -839,6 +919,16 @@
     "score": 9,
     "url": "https://github.com/saadkamal/opensky"
   },
+  "sc117-labs/plinth": {
+    "bucket": "mainstream",
+    "description": "One-click local LLM inference for Windows and Linux: pick a Hugging Face model, Plinth picks the engine (llama.cpp, Strata, PolyStrata, Basalt) and serves OpenAI- and Anthropic-compatible APIs",
+    "full_name": "sc117-labs/plinth",
+    "last_release_tag": "v0.2.8",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 276,
+    "score": 8,
+    "url": "https://github.com/sc117-labs/plinth"
+  },
   "sevenbt/nemo-assistant": {
     "bucket": "personal",
     "description": "Local-first floating desktop AI assistant for Windows — selection actions, OCR, notes, and a tool-calling agent.",
@@ -908,6 +998,16 @@
     "last_shown_stars": 282,
     "score": 9,
     "url": "https://github.com/Untru/1c-mcp"
+  },
+  "vllm-project/vllm": {
+    "bucket": "evergreen",
+    "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+    "full_name": "vllm-project/vllm",
+    "last_release_tag": "v0.36.0",
+    "last_shown_at": "2027-01-01",
+    "last_shown_stars": 99974,
+    "score": 9,
+    "url": "https://github.com/vllm-project/vllm"
   },
   "walidboulanouar/freefall": {
     "bucket": "mainstream",
