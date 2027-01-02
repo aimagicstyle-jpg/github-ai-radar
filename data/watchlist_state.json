@@ -26,6 +26,10 @@
     "last_announced_release": "v1.2.0",
     "last_spotlight_at": "2026-12-24"
   },
+  "ggml-org/whisper.cpp": {
+    "last_announced_release": "v1.9.6",
+    "last_spotlight_at": "2027-01-02"
+  },
   "google-gemini/gemini-cli": {
     "last_announced_release": "v0.74.1",
     "last_spotlight_at": "2026-12-23"

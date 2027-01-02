@@ -194,6 +194,19 @@
     "sent_at": "2027-01-01T03:25:45+00:00",
     "status": "sent"
   },
+  "daily:2027-01-02": {
+    "digest_date": "2027-01-02",
+    "digest_type": "daily",
+    "items": [
+      "ggml-org/whisper.cpp",
+      "stablyai/orca",
+      "heygen-com/hyperframes",
+      "feenlace/mcp-1c",
+      "yellow-hammer/vscode-1c-platform-tools"
+    ],
+    "sent_at": "2027-01-02T03:29:35+00:00",
+    "status": "sent"
+  },
   "weekly:2026-12-27": {
     "digest_date": "2026-12-27",
     "digest_type": "weekly",

@@ -379,6 +379,16 @@
     "score": 8,
     "url": "https://github.com/fastrepl/anarlog"
   },
+  "feenlace/mcp-1c": {
+    "bucket": "bonus",
+    "description": "MCP server for 1С:Enterprise — AI assistant sees your configuration and generates accurate BSL code. One binary, zero dependencies, 19 tools.",
+    "full_name": "feenlace/mcp-1c",
+    "last_release_tag": "v1.31.0",
+    "last_shown_at": "2027-01-02",
+    "last_shown_stars": 291,
+    "score": 8,
+    "url": "https://github.com/feenlace/mcp-1c"
+  },
   "fernandob1985/micro": {
     "bucket": "personal",
     "description": "Tracks activity, calories and sleep with a minimalist interface in the Windows fitness app Micro.",
@@ -429,6 +439,16 @@
     "score": 9,
     "url": "https://github.com/ggml-org/llama.cpp"
   },
+  "ggml-org/whisper.cpp": {
+    "bucket": "evergreen",
+    "description": "Port of OpenAI's Whisper model in C/C++",
+    "full_name": "ggml-org/whisper.cpp",
+    "last_release_tag": "v1.9.6",
+    "last_shown_at": "2027-01-02",
+    "last_shown_stars": 56669,
+    "score": 9,
+    "url": "https://github.com/ggml-org/whisper.cpp"
+  },
   "google-gemini/demolab": {
     "bucket": "mainstream",
     "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
@@ -458,6 +478,16 @@
     "last_shown_stars": 3,
     "score": 8,
     "url": "https://github.com/groschenheld/passermark"
+  },
+  "heygen-com/hyperframes": {
+    "bucket": "bonus",
+    "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+    "full_name": "heygen-com/hyperframes",
+    "last_release_tag": "v0.10.86",
+    "last_shown_at": "2027-01-02",
+    "last_shown_stars": 118299,
+    "score": 8,
+    "url": "https://github.com/heygen-com/hyperframes"
   },
   "hornboxerflourish/display-icc-gamma-lut-loader": {
     "bucket": "bonus",
@@ -959,6 +989,16 @@
     "score": 7,
     "url": "https://github.com/sol1560/Captae"
   },
+  "stablyai/orca": {
+    "bucket": "bonus",
+    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+    "full_name": "stablyai/orca",
+    "last_release_tag": "android-v0.0.90",
+    "last_shown_at": "2027-01-02",
+    "last_shown_stars": 230078,
+    "score": 8,
+    "url": "https://github.com/stablyai/orca"
+  },
   "starixs/stardive": {
     "bucket": "mainstream",
     "description": "Open-source OpenAI Skydive & Freefall alternative for macOS & Windows.",
@@ -1048,6 +1088,16 @@
     "last_shown_stars": 34344,
     "score": 8,
     "url": "https://github.com/wrong-nebula/sculta"
+  },
+  "yellow-hammer/vscode-1c-platform-tools": {
+    "bucket": "bonus",
+    "description": "Расширение Visual Studio Code (Cursor, Windsurf, VSCodium): проекты 1C:Конфигуратор, 1C:EDT и OneScript, метаданные, отладка, тестирование, автоматизация и MCP.",
+    "full_name": "yellow-hammer/vscode-1c-platform-tools",
+    "last_release_tag": "v0.9.50",
+    "last_shown_at": "2027-01-02",
+    "last_shown_stars": 268,
+    "score": 8,
+    "url": "https://github.com/yellow-hammer/vscode-1c-platform-tools"
   },
   "yoya/io_icc": {
     "bucket": "bonus",
